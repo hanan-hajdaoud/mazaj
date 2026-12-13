@@ -1,7 +1,7 @@
-import Mug from "./pages/mugs";
+import MugAccessories from "./pages/mug-accessories";
 
 function App() {
-  return <Mug />;
+  return <MugAccessories />;
 }
 
 export default App;
