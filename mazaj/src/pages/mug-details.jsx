@@ -1,3 +1,4 @@
+import { useCart } from "../hooks/useCart";
 import { useEffect, useState } from "react";
 import { fetchProductById } from "../api/mockApi";
 
@@ -52,6 +53,8 @@ export default function MugDetails({ productId = "solstice-morning-mug" }) {
   const [selectedGlaze, setSelectedGlaze] = useState("");
   const [qty, setQty] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
+
+  const { addToCart, totalCount } = useCart();
 
   const [cart, setCart] = useState(() => {
     try {
@@ -186,6 +189,7 @@ export default function MugDetails({ productId = "solstice-morning-mug" }) {
   const activeImageAlt =
     currentThumbnail?.alt || `${product.name} - ${activeGlaze}`;
   const totalPrice = (product.price || 0) * qty;
+
 
   return (
     <main className="max-w-6xl mx-auto px-6 py-10">
@@ -349,7 +353,10 @@ export default function MugDetails({ productId = "solstice-morning-mug" }) {
               <button
                 className="add-to-cart-btn flex-1 bg-[#9A4728] text-white text-xs font-medium py-3 px-6 rounded-xl flex items-center justify-center gap-2 hover:bg-[#7E381E]"
                 type="button"
-                onClick={handleAddToCart}
+                onClick={() => {
+                  handleAddToCart();
+                  addToCart({ ...product, glaze: activeGlaze }, qty || 1);
+                }}
               >
                 {addedFeedback
                   ? `Added (${qty}) ✓`

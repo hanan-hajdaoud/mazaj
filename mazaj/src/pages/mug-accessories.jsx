@@ -1,3 +1,4 @@
+import { useCart } from "../hooks/useCart";
 import { useEffect, useState } from "react";
 import { fetchProducts } from "../api/mockApi";
 
@@ -7,14 +8,7 @@ export default function MugAccessories() {
   const [error, setError] = useState("");
   const [addedItemId, setAddedItemId] = useState(null);
 
-  const [cart, setCart] = useState(() => {
-    try {
-      const saved = localStorage.getItem("mazaj_cart");
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const { addToCart } = useCart();
 
   useEffect(() => {
     let active = true;
@@ -38,37 +32,8 @@ export default function MugAccessories() {
     };
   }, []);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem("mazaj_cart", JSON.stringify(cart));
-    } catch {}
-  }, [cart]);
-
   function handleAddAccessory(item) {
-    setCart((prev) => {
-      const existing = prev.find(
-        (cartItem) => cartItem.id === item.id && cartItem.glaze === "Standard"
-      );
-      if (existing) {
-        return prev.map((cartItem) =>
-          cartItem.id === item.id && cartItem.glaze === "Standard"
-            ? { ...cartItem, qty: cartItem.qty + 1 }
-            : cartItem
-        );
-      }
-
-      return [
-        ...prev,
-        {
-          id: item.id,
-          name: item.name,
-          price: item.price,
-          glaze: "Standard",
-          size: "Accessory",
-          qty: 1,
-        },
-      ];
-    });
+    addToCart({ ...item, glaze: "Standard", size: "Accessory" }, 1);
 
     setAddedItemId(item.id);
     setTimeout(() => {
@@ -93,7 +58,7 @@ export default function MugAccessories() {
             <p className="max-w-sm text-xs leading-relaxed text-[#6E6259]">
               Thoughtful tactile pairings crafted to retain heat, protect
               <br />
-              surfaces,and elevate your daily brew.
+              surfaces, and elevate your daily brew.
             </p>
           </div>
         </div>

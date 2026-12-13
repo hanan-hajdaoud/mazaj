@@ -1,3 +1,4 @@
+import { useCart } from "../hooks/useCart";
 import { useEffect, useState } from "react";
 import { fetchProducts } from "../api/mockApi";
 
@@ -143,6 +144,11 @@ export default function Mugs() {
     "bg-[#2C221E] border-[#2C221E] text-white text-xs px-3 py-1 rounded-full flex items-center gap-1.5";
   const idleFilterClass =
     "bg-white border border-[#E6DCD3]  text-[#2C221E] text-xs px-3 py-1 rounded-full flex items-center gap-1.5 hover:border-[#9A4728]";
+
+
+
+ const { addToCart, totalCount } = useCart();
+
 
   return (
     <main className="max-w-6xl mx-auto px-6 py-10">
@@ -337,7 +343,10 @@ export default function Mugs() {
                   <button
                     className="quick-add-btn bg-[#F5EDE4] text-xs font-medium px-3 py-1 rounded-md hover:bg-[#2C221E] hover:text-white"
                     type="button"
-                    onClick={() => handleQuickAdd(mug, activeGlaze)}
+                    onClick={() => {
+                      handleQuickAdd(mug, activeGlaze);
+                      addToCart({ ...mug, glaze: activeGlaze }, 1);
+                    }}
                   >
                     {addedMugId === mug.id ? "Added ✓" : "Quick Add"}
                   </button>

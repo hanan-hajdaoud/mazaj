@@ -122,7 +122,7 @@ category: "mug-accessories",
 tag: "HEAT RETENTION",
 name:"Fitted Wooden & Ceramic Lids",
 description:
-"Precision-turned American walnut or matching stoneware lid that doubles as a tea bag rest.",
+"Precision-turned American walnut or matchigit add .ng stoneware lid that doubles as a tea bag rest.",
 price:18,
 buttonLabel:"Add Lid",
 imgSrc:"img/fitted wooden.jpg",
