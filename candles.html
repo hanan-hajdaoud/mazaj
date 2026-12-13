@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scented Candles | MAZAJ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        window.tailwind = window.tailwind || {};
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FCF8F5',
+                        blush: '#F8EFEA',
+                        terracotta: '#9E4722',
+                        terracottaDark: '#7D3618',
+                        espresso: '#2C1E16',
+                        mocha: '#6E5A4F',
+                        sand: '#EADCD3',
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased">
+
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-sand">
+        <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+            <a href="candles.html" class="font-serif text-2xl font-semibold text-espresso">MAZAJ</a>
+
+            <nav class="hidden md:block">
+                <ul class="flex items-center gap-7 text-sm font-medium text-mocha">
+                    <li><a href="candles.html" class="text-terracotta font-semibold border-b-2 border-terracotta pb-1">Scented Candles</a></li>
+                    <li><a href="candle-details.html" class="hover:text-terracotta transition">Scent Details</a></li>
+                    <li><a href="gift-box.html" class="hover:text-terracotta transition">Gift Box Builder</a></li>
+                </ul>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <span>🔍</span>
+                <span>♡</span>
+                <a href="gift-box.html">🛍️</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="py-14">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div class="max-w-xl">
+                        <span class="block text-xs font-semibold tracking-widest uppercase text-terracotta mb-2">01 / SMALL BATCH APOTHECARY</span>
+                        <h1 class="font-serif text-4xl md:text-5xl text-espresso mb-3">Botanical Wax, <em class="italic font-medium">Fired Earth</em></h1>
+                        <p class="text-sm md:text-base text-mocha leading-relaxed">Hand-poured in small batches into wheel-thrown stoneware vessels. Designed to burn cleanly for 60 hours.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 lg:max-w-md">
+                        <button type="button" class="px-4 py-2 rounded-full text-xs font-medium bg-terracotta text-white transition">All Scents</button>
+                        <button type="button" class="px-4 py-2 rounded-full text-xs font-medium bg-blush text-mocha border border-sand hover:bg-terracotta hover:text-white transition">Spiced Cinnamon</button>
+                        <button type="button" class="px-4 py-2 rounded-full text-xs font-medium bg-blush text-mocha border border-sand hover:bg-terracotta hover:text-white transition">Smoked Vanilla</button>
+                        <button type="button" class="px-4 py-2 rounded-full text-xs font-medium bg-blush text-mocha border border-sand hover:bg-terracotta hover:text-white transition">Atlas Cedarwood</button>
+                        <button type="button" class="px-4 py-2 rounded-full text-xs font-medium bg-blush text-mocha border border-sand hover:bg-terracotta hover:text-white transition">Roasted Fig</button>
+                        <button type="button" class="px-4 py-2 rounded-full text-xs font-medium bg-blush text-mocha border border-sand hover:bg-terracotta hover:text-white transition">Amber & Clove</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <article class="bg-blush rounded-2xl overflow-hidden border border-sand hover:-translate-y-1.5 hover:shadow-md transition duration-300">
+                        <div class="relative h-64 bg-[#E6D5C8]">
+                            <span class="absolute top-3 left-3 bg-white/90 text-espresso text-[11px] font-semibold px-3 py-1 rounded-full">60 Hr Burn</span>
+                            <img src="images/cinnamon.jpg" alt="Spiced Cinnamon Candle" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="font-serif text-xl font-semibold text-espresso">Spiced Cinnamon</h3>
+                                <span class="font-semibold text-espresso">₪ 35</span>
+                            </div>
+                            <p class="text-xs text-mocha mb-4">Ceylon Bark • Crushed Cardamom • Warm Amber</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-sand">
+                                <span class="text-xs text-mocha">8 oz / 225g</span>
+                                <button type="button" class="bg-[#EFE0D6] hover:bg-terracotta hover:text-white text-espresso text-xs font-semibold px-4 py-2 rounded-lg transition">🛍️ Add to Bag</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    
+                    <article class="bg-blush rounded-2xl overflow-hidden border border-sand hover:-translate-y-1.5 hover:shadow-md transition duration-300">
+                        <div class="relative h-64 bg-[#E6D5C8]">
+                            <span class="absolute top-3 left-3 bg-white/90 text-espresso text-[11px] font-semibold px-3 py-1 rounded-full">60 Hr Burn</span>
+                            <img src="images/vanilla.jpg" alt="Smoked Vanilla Candle" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="font-serif text-xl font-semibold text-espresso">Smoked Vanilla</h3>
+                                <span class="font-semibold text-espresso">₪ 40</span>
+                            </div>
+                            <p class="text-xs text-mocha mb-4">Madagascar Bean • Charred Birch • Tonka Bean</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-sand">
+                                <span class="text-xs text-mocha">8 oz / 225g</span>
+                                <button type="button" class="bg-[#EFE0D6] hover:bg-terracotta hover:text-white text-espresso text-xs font-semibold px-4 py-2 rounded-lg transition">🛍️ Add to Bag</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    
+                    <article class="bg-blush rounded-2xl overflow-hidden border border-sand hover:-translate-y-1.5 hover:shadow-md transition duration-300">
+                        <div class="relative h-64 bg-[#E6D5C8]">
+                            <span class="absolute top-3 left-3 bg-white/90 text-espresso text-[11px] font-semibold px-3 py-1 rounded-full">60 Hr Burn</span>
+                            <img src="images/cedarwood.jpg" alt="Atlas Cedarwood Candle" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="font-serif text-xl font-semibold text-espresso">Atlas Cedarwood</h3>
+                                <span class="font-semibold text-espresso">₪ 45</span>
+                            </div>
+                            <p class="text-xs text-mocha mb-4">Moroccan Cedar • Wild Vetiver • Smoked Moss</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-sand">
+                                <span class="text-xs text-mocha">8 oz / 225g</span>
+                                <button type="button" class="bg-[#EFE0D6] hover:bg-terracotta hover:text-white text-espresso text-xs font-semibold px-4 py-2 rounded-lg transition">🛍️ Add to Bag</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#F5EAE4] border-t border-sand py-12">
+        <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 md:grid-cols-12 gap-8">
+            <div class="md:col-span-6 space-y-3">
+                <h3 class="font-serif text-xl font-semibold text-espresso">MAZAJ</h3>
+                <p class="text-xs text-mocha max-w-sm leading-relaxed">Small-batch artisanal ceramics, tactile tableware, and hand-poured botanical candles.</p>
+                <form class="flex gap-2 max-w-sm pt-2">
+                    <input type="email" placeholder="Join our studio journal..." required class="flex-1 px-3.5 py-2 rounded-lg bg-white border border-[#D8C2B5] text-xs focus:outline-none focus:border-terracotta">
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold transition">Subscribe</button>
+                </form>
+            </div>
+
+            <div class="md:col-span-3 space-y-2">
+                <h4 class="text-sm font-semibold text-espresso">Store</h4>
+                <ul class="space-y-1.5 text-xs text-mocha">
+                    <li><a href="candles.html" class="hover:text-terracotta">Scented Candles</a></li>
+                    <li><a href="candle-details.html" class="hover:text-terracotta">Scent Details</a></li>
+                    <li><a href="gift-box.html" class="hover:text-terracotta">Gift Box Builder</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-3 space-y-2">
+                <h4 class="text-sm font-semibold text-espresso">Care & Studio</h4>
+                <ul class="space-y-1.5 text-xs text-mocha">
+                    <li><a href="candle-details.html" class="hover:text-terracotta">Vessel Care Guide</a></li>
+                    <li><a href="gift-box.html" class="hover:text-terracotta">Custom Gift Box</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
