@@ -8,7 +8,7 @@ import { useCart } from "./hooks/useCart";
 
 export default function App() {
   const [selectedCandleId, setSelectedCandleId] = useState("fig");
-  const { addToCart } = useCart();
+  const { items, addToCart, removeFromCart, clearCart } = useCart();
 
   const handleAddToBag = (item, quantity = 1) => {
     const numericPrice = Number(String(item.price).replace(/[^0-9.]/g, "")) || 0;
@@ -23,7 +23,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-cream text-espresso font-sans antialiased">
-      <Header />
+      <Header
+        bagItems={items}
+        onRemoveItem={removeFromCart}
+        onClearBag={clearCart}
+      />
 
       <Candles
         onAddToBag={handleAddToBag}
