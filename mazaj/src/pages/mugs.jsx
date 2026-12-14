@@ -318,7 +318,6 @@ export default function Mugs() {
                     </h3>
                     <span className="product-price text-sm font-semibold text-[#2C221E]">
                       {mug.price + "₪"}
-
                     </span>
                   </div>
                   <p className="product-specs text-[11px] text-[#7A6F67] px-1 mt-0.5 mb-4">
@@ -331,7 +330,7 @@ export default function Mugs() {
                   <Link
                     to={`/mug-details/${mug.id}`}
                     className="text-xs font-medium text-[#9A4728] hover:underline"
-                 >
+                  >
                     Inspect Details
                   </Link>
 
