@@ -1,16 +1,16 @@
 import { Outlet } from "react-router-dom";
+import Footer from "../pages/Footer";
 
-export default function Layout() {
+export default function Layout({ headerSlot = null }) {
   return (
-    <div className="min-h-screen flex flex-col">
-      { }
-      { }
+    <div className="min-h-screen flex flex-col bg-cream text-espresso">
+      {headerSlot}
 
       <main className="flex-1">
         <Outlet />
       </main>
 
-      { }
+      <Footer />
     </div>
   );
 }
