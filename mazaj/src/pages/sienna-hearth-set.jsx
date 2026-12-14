@@ -135,7 +135,7 @@ export default function SiennaHearthSet({
         <button
           type="button"
           onClick={() => navigate("/plates")}
-          className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#FBF6F0] border border-[#E5D7C6] text-[#2C241E] hover:bg-[#C85A3C] hover:text-white hover:border-[#C85A3C] transition text-sm font-medium"
+          className="flex items-center gap-2 px-4 py-2 text-[#2C241E] text-sm font-medium cursor-pointer"
           title="Back to Plates"
         >
           <span aria-hidden="true">←</span>
@@ -145,7 +145,7 @@ export default function SiennaHearthSet({
         <button
           type="button"
           onClick={() => navigate("/styling-inspiration")}
-          className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#FBF6F0] border border-[#E5D7C6] text-[#2C241E] hover:bg-[#C85A3C] hover:text-white hover:border-[#C85A3C] transition text-sm font-medium"
+          className="flex items-center gap-2 px-4 py-2 text-[#2C241E] text-sm font-medium cursor-pointer"
           title="Next to Styling Inspiration"
         >
           <span>Styling Inspiration</span>
