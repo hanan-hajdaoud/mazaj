@@ -1,10 +1,33 @@
-import { useState } from "react";
-
-const SET_PRICE = 320;
+import { useEffect, useState } from "react";
+import { fetchProductById } from "../api/mockApi";
 
 export default function SiennaHearthSet() {
+  const [product, setProduct] = useState(null);
   const [qty, setQty] = useState(1);
   const [statusMsg, setStatusMsg] = useState("");
+
+  useEffect(function () {
+    fetchProductById("sienna-hearth-12-piece-set")
+      .then(function (data) {
+        setProduct(data);
+      })
+      .catch(function () {
+        setProduct(null);
+      });
+  }, []);
+
+  const unitPrice = product && product.price ? product.price : 250;
+  const productName =
+    product && product.name ? product.name : "Sienna Hearth 12-Piece Set";
+  const productDescription =
+    product && product.description
+      ? product.description
+      : "Four dinner plates, four salad plates, and four deep cereal bowls finished in our signature iron-speckled terracotta glaze.";
+  const productImage =
+    product && product.imgSrc ? product.imgSrc : "img/sienna-hearth-set.jpg";
+  const productAlt = product && product.alt ? product.alt : productName;
+  const productBadge =
+    product && product.badge ? product.badge : "12-PIECE DINNERWARE SET";
 
   function decreaseQty() {
     if (qty > 1) {
@@ -30,39 +53,41 @@ export default function SiennaHearthSet() {
 
   function addToCart(event) {
     event.preventDefault();
-    const totalPrice = SET_PRICE * qty;
-    setStatusMsg("Added " + qty + " set(s) to your cart - Total: " + totalPrice + " ₪");
+    const totalPrice = unitPrice * qty;
+    setStatusMsg(
+      "Added " + qty + " set(s) to your cart - Total: " + totalPrice + " ₪"
+    );
   }
 
   return (
     <main className="max-w-6xl mx-auto my-10 bg-[#FBF6F0] border border-[#E5D7C6] rounded-3xl overflow-hidden flex flex-col lg:flex-row">
       <section className="relative w-full lg:w-1/2 min-h-[380px] lg:min-h-[520px] group overflow-hidden">
         <img
-          src="img/dinnerware-set.jpg"
-          alt="Dinnerware set"
+          src={productImage}
+          alt={productAlt}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <p className="absolute bottom-4 left-4 bg-white text-[#2C241E] text-xs font-medium p-3 rounded-full">
-          Modern Taupe Stoneware Set
+          {productName}
         </p>
       </section>
 
       <section className="w-full lg:w-1/2 p-6 sm:p-10 flex flex-col justify-between gap-6 text-[#2C241E]">
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs tracking-wider text-[#7A6A58]">
-            <p>12-PIECE DINNERWARE SET</p>
+            <p>{productBadge}</p>
             <p className="font-medium">● In Stock • Ready to Ship</p>
           </div>
 
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <p className="text-2xl sm:text-3xl font-semibold">
-              Modern Taupe Stoneware Dinnerware Set
+            <p className="text-2xl sm:text-3xl font-semibold">{productName}</p>
+            <p className="text-xl font-semibold text-[#C85A32]">
+              {unitPrice * qty} ₪
             </p>
-            <p className="text-xl font-semibold text-[#C85A32]">{SET_PRICE * qty} ₪</p>
           </div>
 
           <p className="text-sm sm:text-base leading-relaxed text-[#5C4F42]">
-            Smooth, minimalist dinner plates and bowls in a warm taupe finish, styled on a natural wood surface with soft light. Clean lines and a glossy neutral glaze give the table a calm, modern look that pairs effortlessly with warm and cozy lighting
+            {productDescription}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
