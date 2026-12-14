@@ -87,28 +87,28 @@ function showReviews() {
   const products = [
     {
       name: "Classic Mug",
-      price: 15,
+      price: 50,
       category: "Mugs",
       image: "images/mug1.png",
       description: "A simple ceramic mug for your daily coffee."
     },
     {
       name: "Cozy Mug",
-      price: 20,
+      price: 65,
       category: "Mugs",
       image: "images/mug2.png",
       description: "A warm and comfortable design for tea lovers."
     },
     {
       name: "Vanilla Candle",
-      price: 18,
+      price: 60,
       category: "Candles",
       image: "images/candle.png",
       description: "A soft vanilla scent for relaxing evenings."
     },
     {
       name: "Cozy Gift Box",
-      price: 35,
+      price: 115,
       category: "Gifts",
       image: "images/gift1.png",
       description: "A lovely mug and candle in one special box."
@@ -174,7 +174,7 @@ function showReviews() {
             </p>
 
             <p className="text-[#A33E19] font-bold text-lg mt-2">
-              ${product.price}
+             ₪{product.price}
             </p>
 
             <button
@@ -313,7 +313,7 @@ function showReviews() {
           </p>
 
           <p className="font-bold text-[#A33E19]">
-            Total: ${calculateTotal()}
+            Total: ₪{calculateTotal()}
           </p>
 
           <button type="button"
