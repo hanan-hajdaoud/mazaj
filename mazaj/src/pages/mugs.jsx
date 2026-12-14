@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-import { Link } from "react-router-dom";
-=======
 import { Link, useSearchParams } from "react-router-dom";
->>>>>>> 342ffb645d43a28f8521bf7947640a1d5884540b
 import { useCart } from "../hooks/useCart";
 import { useEffect, useState } from "react";
 import { fetchProducts } from "../api/mockApi";
