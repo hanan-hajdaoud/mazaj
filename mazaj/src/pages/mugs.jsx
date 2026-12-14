@@ -331,7 +331,7 @@ export default function Mugs() {
                   <Link
                     to={`/mug-details/${mug.id}`}
                     className="text-xs font-medium text-[#9A4728] hover:underline"
-                  >
+                 >
                     Inspect Details
                   </Link>
 

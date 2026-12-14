@@ -5,6 +5,10 @@ import Mugs from "./pages/mugs";
 import MugDetails from "./pages/mug-details";
 import MugAccessories from "./pages/mug-accessories";
 
+import PlatesIndex from "./pages/index";
+import SiennaHearth from "./pages/sienna-hearth-set";
+import StylingInspiration from "./pages/styling-inspiration";
+
 import Checkout from "./pages/checkout";
 import Wishlist from "./pages/wishlist";
 import Account from "./pages/account";
@@ -23,6 +27,10 @@ export default function App() {
           <Route path="mug-details/:id" element={<MugDetails />} />
           <Route path="mug-accessories" element={<MugAccessories />} />
 
+          <Route path="/plates" element={<PlatesIndex />} />
+          <Route path="/sienna-hearth" element={<SiennaHearth />} />
+          <Route path="/styling-inspiration" element={<StylingInspiration />} />
+
           <Route path="checkout" element={<Checkout />} />
           <Route path="wishlist" element={<Wishlist />} />
           <Route path="account" element={<Account />} />
@@ -31,7 +39,6 @@ export default function App() {
           <Route path="/candle-details" element={<CandleDetails />} />
           <Route path="/candle-details/:id" element={<CandleDetails />} />
           <Route path="/gift-box" element={<GiftBox />} />
-
           <Route path="*" element={<Mugs />} />
         </Route>
       </Routes>
