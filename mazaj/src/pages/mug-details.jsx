@@ -1,6 +1,7 @@
 import { useCart } from "../hooks/useCart";
 import { useEffect, useState } from "react";
 import { fetchProductById } from "../api/mockApi";
+import { Link } from "react-router-dom";
 
 const DEFAULT_THUMBNAILS = [
   {
@@ -189,6 +190,23 @@ export default function MugDetails({ productId = "solstice-morning-mug" }) {
 
   return (
     <main className="max-w-6xl mx-auto px-6 py-10">
+      <div className="flex items-center justify-between mb-6 text-sm">
+    <Link
+      to="/mugs"
+      className="inline-flex items-center gap-1.5 text-[#3b2314] hover:text-[#9c5a3c] transition-colors"
+    >
+      <span>←</span>
+      <span>Back to Mugs</span>
+    </Link>
+
+    <Link
+      to="/mug-accessories"
+      className="inline-flex items-center gap-1.5 text-[#3b2314] hover:text-[#9c5a3c] transition-colors"
+    >
+      <span>Mug Accessories</span>
+      <span>→</span>
+    </Link>
+     </div>
       <section className="spotlight-section bg-[#F6EFE9] border border-[#EDE3DA] rounded-3xl p-6 md:p-10">
         <p className="section-subtitle text-[11px] font-semibold tracking-wider text-[#9A4728] uppercase mb-6">
           02/FEATURED SPOTLIGHT ــــــSignature Studio Piece
