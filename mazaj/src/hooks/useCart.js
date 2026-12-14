@@ -17,18 +17,15 @@ function loadInitialCart() {
 export function useCart() {
   const [items, setItems] = useState(loadInitialCart);
 
-  // حفظ التعديلات وإشعار باقي المكونات فوراً
   function persistAndNotify(nextItems) {
     setItems(nextItems);
     try {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(nextItems));
       window.dispatchEvent(new Event(CART_SYNC_EVENT));
     } catch {
-      // تجاهل أخطاء التخزين إن وجدت
     }
   }
 
-  // الاستماع لأي تحديث يطرأ على السلة من مكون آخر أو تبويب آخر
   useEffect(() => {
     function handleSync() {
       setItems(loadInitialCart());
