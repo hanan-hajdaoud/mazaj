@@ -61,7 +61,7 @@ const CANDLES = [
     image: "/images/amber.jpg",
     alt: "Amber & Clove Candle",
   },
-    {
+  {
     id: "pillar-trio",
     name: "Fluted Pillar Trio",
     price: "₪ 70",
@@ -72,7 +72,6 @@ const CANDLES = [
     alt: "Fluted Pillar Trio Candle",
     objectPosition: "object-center",
   },
-
 ];
 
 export default function Candles({ onAddToBag, onSelectCandle }) {
@@ -86,18 +85,27 @@ export default function Candles({ onAddToBag, onSelectCandle }) {
 
   const handleAdd = (candle) => {
     if (onAddToBag) {
-      onAddToBag({ name: candle.name, price: candle.price });
+      onAddToBag(
+        {
+          id: candle.id,
+          name: candle.name,
+          price: candle.price,
+          scent: candle.name,
+          size: candle.size,
+          image: candle.image,
+        },
+        1
+      );
     }
     setAddedId(candle.id);
     setTimeout(() => {
       setAddedId("");
     }, 900);
   };
+
   return (
     <main className="max-w-6xl mx-auto px-6 py-10">
-      return (
-  <section id="candles-section" className="max-w-6xl mx-auto px-6 py-12">
-
+      <section id="candles-section" className="max-w-6xl mx-auto px-6 py-12">
         <div className="max-w-6xl mx-auto px-5">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-xl">
@@ -137,18 +145,18 @@ export default function Candles({ onAddToBag, onSelectCandle }) {
             {visibleCandles.map((candle) => (
               <article
                 key={candle.id}
-                className="bg-blush rounded-2xl overflow-hidden border border-sand hover:-translate-y-1.5 hover:shadow-md transition duration-300"
+                onClick={() => onSelectCandle && onSelectCandle(candle.id)}
+                className="bg-blush rounded-2xl overflow-hidden border border-sand hover:-translate-y-1.5 hover:shadow-md transition duration-300 cursor-pointer"
               >
                 <div className="relative h-64 bg-[#E6D5C8]">
                   <span className="absolute top-3 left-3 bg-white/90 text-espresso text-[11px] font-semibold px-3 py-1 rounded-full">
                     {candle.burnTime}
                   </span>
                   <img
-  src={candle.image}
-  alt={candle.alt}
-  className={`w-full h-full object-cover ${candle.objectPosition || "object-center"}`}
-/>
-
+                    src={candle.image}
+                    alt={candle.alt}
+                    className={`w-full h-full object-cover ${candle.objectPosition || "object-center"}`}
+                  />
                 </div>
                 <div className="p-5">
                   <div className="flex items-center justify-between mb-1">
@@ -163,13 +171,15 @@ export default function Candles({ onAddToBag, onSelectCandle }) {
                   <div className="flex items-center justify-between pt-3 border-t border-sand">
                     <span className="text-xs text-mocha">{candle.size}</span>
                     <button
-  type="button"
-  onClick={() => handleAdd(candle)}
-  className="bg-[#EFE0D6] hover:bg-terracotta hover:text-white text-espresso text-xs font-semibold px-4 py-2 rounded-lg transition"
->
-  {addedId === candle.id ? "✓ Added" : "🛍️ Add to Bag"}
-</button>
-
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleAdd(candle);
+                      }}
+                      className="bg-[#EFE0D6] hover:bg-terracotta hover:text-white text-espresso text-xs font-semibold px-4 py-2 rounded-lg transition"
+                    >
+                      {addedId === candle.id ? "✓ Added" : "🛍️ Add to Bag"}
+                    </button>
                   </div>
                 </div>
               </article>

@@ -4,44 +4,35 @@ import Candles from "./pages/Candles";
 import CandleDetails from "./pages/Candle-details";
 import GiftBox from "./pages/Gift-box";
 import Footer from "./pages/Footer";
+import { useCart } from "./hooks/useCart";
 
 export default function App() {
-  const [bagItems, setBagItems] = useState([]);
   const [selectedCandleId, setSelectedCandleId] = useState("fig");
+  const { addToCart } = useCart();
 
-  const handleAddToBag = (item) => {
+  const handleAddToBag = (item, quantity = 1) => {
     const numericPrice = Number(String(item.price).replace(/[^0-9.]/g, "")) || 0;
-    setBagItems((prev) => [
-      ...prev,
+    addToCart(
       {
-        id: Date.now() + Math.random(),
-        name: item.name,
+        ...item,
         price: numericPrice,
       },
-    ]);
-  };
-
-  const handleRemoveItem = (id) => {
-    setBagItems((prev) => prev.filter((item) => item.id !== id));
-  };
-
-  const handleClearBag = () => {
-    setBagItems([]);
+      quantity
+    );
   };
 
   return (
     <div className="min-h-screen bg-cream text-espresso font-sans antialiased">
-      <Header
-        bagItems={bagItems}
-        onRemoveItem={handleRemoveItem}
-        onClearBag={handleClearBag}
-      />
+      <Header />
 
       <Candles
         onAddToBag={handleAddToBag}
         onSelectCandle={(id) => setSelectedCandleId(id)}
       />
-      <CandleDetails selectedCandleId={selectedCandleId} />
+      <CandleDetails
+        selectedCandleId={selectedCandleId}
+        onAddToBag={handleAddToBag}
+      />
       <GiftBox onAddToBag={handleAddToBag} />
       <Footer />
     </div>

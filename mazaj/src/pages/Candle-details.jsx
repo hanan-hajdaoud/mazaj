@@ -4,6 +4,8 @@ const DETAILS_ITEMS = [
   {
     id: "fig",
     name: "Roasted Fig",
+    price: "₪ 40",
+    size: "8 oz / 225g",
     image: "/images/featured-fig.jpg",
     alt: "Roasted Fig & Sandalwood",
     firstLight: "3-4 hrs",
@@ -16,6 +18,8 @@ const DETAILS_ITEMS = [
   {
     id: "cinnamon",
     name: "Spiced Cinnamon",
+    price: "₪ 35",
+    size: "8 oz / 225g",
     image: "/images/cinnamon.jpg",
     alt: "Spiced Cinnamon Candle",
     firstLight: "3-4 hrs",
@@ -28,6 +32,8 @@ const DETAILS_ITEMS = [
   {
     id: "vanilla",
     name: "Smoked Vanilla",
+    price: "₪ 30",
+    size: "8 oz / 225g",
     image: "/images/vanilla.jpg",
     alt: "Smoked Vanilla Candle",
     firstLight: "3-4 hrs",
@@ -40,6 +46,8 @@ const DETAILS_ITEMS = [
   {
     id: "cedarwood",
     name: "Atlas Cedarwood",
+    price: "₪ 50",
+    size: "8 oz / 225g",
     image: "/images/cedarwood.jpg",
     alt: "Atlas Cedarwood Candle",
     firstLight: "3-4 hrs",
@@ -52,6 +60,8 @@ const DETAILS_ITEMS = [
   {
     id: "amber",
     name: "Amber & Clove",
+    price: "₪ 65",
+    size: "8 oz / 225g",
     image: "/images/amber.jpg",
     alt: "Amber & Clove Candle",
     firstLight: "3-4 hrs",
@@ -63,8 +73,9 @@ const DETAILS_ITEMS = [
   },
 ];
 
-export default function CandleDetails({ selectedCandleId = "fig" }) {
+export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) {
   const [activeId, setActiveId] = useState(selectedCandleId);
+  const [added, setAdded] = useState(false);
 
   useEffect(() => {
     if (selectedCandleId) {
@@ -75,6 +86,24 @@ export default function CandleDetails({ selectedCandleId = "fig" }) {
   const current =
     DETAILS_ITEMS.find((item) => item.id === activeId) || DETAILS_ITEMS[0];
 
+  const handleAddCurrent = () => {
+    if (onAddToBag) {
+      onAddToBag(
+        {
+          id: current.id,
+          name: current.name,
+          price: current.price,
+          scent: current.name,
+          size: current.size,
+          image: current.image,
+        },
+        1
+      );
+      setAdded(true);
+      setTimeout(() => setAdded(false), 900);
+    }
+  };
+
   return (
     <main className="max-w-6xl mx-auto px-6 py-10">
       <section className="py-16 bg-[#F5EAE4] rounded-2xl" id="details-section">
@@ -83,7 +112,7 @@ export default function CandleDetails({ selectedCandleId = "fig" }) {
             <img
               src={current.image}
               alt={current.alt}
-              className="w-full h-[105] object-cover rounded-2xl shadow-sm"
+              className="w-full h-96 object-cover rounded-2xl shadow-sm"
             />
           </div>
 
@@ -108,9 +137,20 @@ export default function CandleDetails({ selectedCandleId = "fig" }) {
               <span className="block text-xs font-semibold tracking-widest uppercase text-terracotta mb-1">
                 02 / ANATOMY OF A POUR — {current.name}
               </span>
-              <h1 className="font-serif text-3xl md:text-4xl text-espresso">
-                60 Hours of Slow-Burn Craft
-              </h1>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <h1 className="font-serif text-3xl md:text-4xl text-espresso">
+                  60 Hours of Slow-Burn Craft
+                </h1>
+                {onAddToBag && (
+                  <button
+                    type="button"
+                    onClick={handleAddCurrent}
+                    className="bg-terracotta hover:opacity-90 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition"
+                  >
+                    {added ? "✓ Added" : `🛍️ Add to Bag — ${current.price}`}
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="bg-cream p-4 rounded-xl border border-sand flex flex-col sm:flex-row items-center gap-5">

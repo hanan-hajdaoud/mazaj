@@ -48,10 +48,18 @@ export default function GiftBox({ onAddToBag }) {
     setLimitNotice("");
     setAddedToBag(true);
     if (onAddToBag) {
-      onAddToBag({
-        name: `Gift Box (${ribbon})`,
-        price: 118,
-      });
+      onAddToBag(
+        {
+          id: `gift-box-${ribbon.toLowerCase()}-${selectedScents.join("-")}`,
+          name: `Gift Box (${ribbon})`,
+          price: 118,
+          scent: selectedScents.join(" + "),
+          scents: selectedScents,
+          ribbon,
+          size: "3-Candle Trio",
+        },
+        1
+      );
     }
   };
 
@@ -124,34 +132,32 @@ export default function GiftBox({ onAddToBag }) {
                   2. Choose Linen Ribbon
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
-                
-  {RIBBONS.map((item) => {
-    const isActive = ribbon === item.id;
-    const activeClasses =
-      item.id === "Sage"
-        ? "p-3 rounded-xl bg-cream border-2 border-[#6B7F6E] font-semibold text-sm text-[#6B7F6E]"
-        : "p-3 rounded-xl bg-cream border-2 border-terracotta font-semibold text-sm text-terracotta";
+                  {RIBBONS.map((item) => {
+                    const isActive = ribbon === item.id;
+                    const activeClasses =
+                      item.id === "Sage"
+                        ? "p-3 rounded-xl bg-cream border-2 border-[#6B7F6E] font-semibold text-sm text-[#6B7F6E]"
+                        : "p-3 rounded-xl bg-cream border-2 border-terracotta font-semibold text-sm text-terracotta";
 
-    return (
-      <button
-        key={item.id}
-        type="button"
-        onClick={() => {
-          setRibbon(item.id);
-          setAddedToBag(false);
-        }}
-        className={
-          isActive
-            ? activeClasses
-            : "p-3 rounded-xl bg-cream border border-sand text-sm text-mocha hover:border-terracotta transition"
-        }
-      >
-        {item.label}
-      </button>
-    );
-  })}
-</div>
-
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          setRibbon(item.id);
+                          setAddedToBag(false);
+                        }}
+                        className={
+                          isActive
+                            ? activeClasses
+                            : "p-3 rounded-xl bg-cream border border-sand text-sm text-mocha hover:border-terracotta transition"
+                        }
+                      >
+                        {item.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
