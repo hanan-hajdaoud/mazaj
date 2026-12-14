@@ -1,1 +1,9 @@
 @import "tailwindcss";
+input,
+select,
+textarea,
+.bg-white,
+div[class*="rounded-xl"],
+div[class*="rounded-2xl"] {
+  border: 1px solid #d8cbb8 !important;
+}
