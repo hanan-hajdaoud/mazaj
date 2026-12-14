@@ -30,13 +30,10 @@ export default function App() {
           <Route path="/plates" element={<PlatesIndex />} />
           <Route path="/sienna-hearth" element={<SiennaHearth />} />
           <Route path="/styling-inspiration" element={<StylingInspiration />} />
+
           <Route path="candles" element={<Candles />} />
           <Route path="candle-details/:id" element={<CandleDetails />} />
           <Route path="gift-box" element={<GiftBox />} />
-
-          <Route path="plates" element={<PlatesIndex />} />
-          <Route path="sienna-hearth-set" element={<SiennaHearthSet />} />
-          <Route path="styling-inspiration" element={<StylingInspiration />} />
 
           <Route path="checkout" element={<Checkout />} />
           <Route path="wishlist" element={<Wishlist />} />
