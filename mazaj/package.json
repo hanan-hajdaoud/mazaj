@@ -7,7 +7,6 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    
     "preview": "vite preview"
   },
   "dependencies": {
@@ -18,9 +17,6 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    
-    
-    
     "oxlint": "^1.94.0",
     "@eslint/js": "^10.0.1",
     "@types/react": "^19.3.0",

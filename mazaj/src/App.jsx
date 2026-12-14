@@ -22,7 +22,7 @@ import CandleDetails from "./pages/Candle-details";
 import GiftBox from "./pages/Gift-box";
 
 import PlatesIndex from "./pages/index";
-import SiennaHearthSet from "./pages/sienna-hearth-set";
+import SiennaHearth from "./pages/sienna-hearth-set";
 import StylingInspiration from "./pages/styling-inspiration";
 
 import Checkout from "./pages/checkout";
@@ -88,7 +88,8 @@ export default function App() {
           <Route path="accessories" element={<MugAccessories />} />
 
           <Route path="plates" element={<PlatesIndex />} />
-          <Route path="sienna-hearth-set" element={<SiennaHearthSet />} />
+          <Route path="sienna-hearth" element={<SiennaHearth />} />
+          <Route path="sienna-hearth-set" element={<SiennaHearth />} />
           <Route path="styling-inspiration" element={<StylingInspiration />} />
 
           <Route path="candles" element={<Candles />} />
