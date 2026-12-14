@@ -10,7 +10,6 @@ export default function Header() {
 
   const { totalCount } = useCart();
 
-  // مزامنة مربع البحث مع قيمة ?search= في الرابط إذا تغيرت من الخارج
   useEffect(() => {
     setSearchQuery(searchParams.get("search") || "");
   }, [searchParams]);
