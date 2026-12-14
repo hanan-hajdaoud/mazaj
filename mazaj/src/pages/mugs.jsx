@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { Link } from "react-router-dom";
+=======
+import { Link, useSearchParams } from "react-router-dom";
+>>>>>>> 342ffb645d43a28f8521bf7947640a1d5884540b
 import { useCart } from "../hooks/useCart";
 import { useEffect, useState } from "react";
 import { fetchProducts } from "../api/mockApi";
@@ -26,6 +30,9 @@ function buildInitialCardGlazes(list) {
 }
 
 export default function Mugs() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchQuery = (searchParams.get("search") || "").trim().toLowerCase();
+
   const [mugsData, setMugsData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -36,14 +43,7 @@ export default function Mugs() {
   const [cardGlazes, setCardGlazes] = useState({});
   const [addedMugId, setAddedMugId] = useState(null);
 
-  const [cart, setCart] = useState(() => {
-    try {
-      const saved = localStorage.getItem("mazaj_cart");
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const { addToCart } = useCart();
 
   useEffect(() => {
     let active = true;
@@ -68,12 +68,6 @@ export default function Mugs() {
     };
   }, []);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem("mazaj_cart", JSON.stringify(cart));
-    } catch {}
-  }, [cart]);
-
   function toggleSize(size) {
     setSelectedSize((prev) => (prev === size ? null : size));
   }
@@ -91,6 +85,11 @@ export default function Mugs() {
     setSelectedSize(null);
     setSelectedGlaze(null);
     setSelectedHandle(null);
+    if (searchParams.has("search")) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.delete("search");
+      setSearchParams(nextParams);
+    }
   }
 
   function handleSelectCardGlaze(mugId, glazeName) {
@@ -101,30 +100,13 @@ export default function Mugs() {
   }
 
   function handleQuickAdd(mug, activeGlaze) {
-    setCart((prev) => {
-      const existing = prev.find(
-        (item) => item.id === mug.id && item.glaze === activeGlaze
-      );
-      if (existing) {
-        return prev.map((item) =>
-          item.id === mug.id && item.glaze === activeGlaze
-            ? { ...item, qty: item.qty + 1 }
-            : item
-        );
-      }
-
-      return [
-        ...prev,
-        {
-          id: mug.id,
-          name: mug.name,
-          price: mug.price,
-          glaze: activeGlaze,
-          size: mug.size,
-          qty: 1,
-        },
-      ];
-    });
+    addToCart(
+      {
+        ...mug,
+        glaze: activeGlaze,
+      },
+      1
+    );
 
     setAddedMugId(mug.id);
     setTimeout(() => {
@@ -138,18 +120,28 @@ export default function Mugs() {
       !selectedGlaze ||
       mug.glazeOptions?.some((opt) => opt.name.trim() === selectedGlaze.trim());
     const matchHandle = !selectedHandle || mug.handleStyle === selectedHandle;
-    return matchSize && matchGlaze && matchHandle;
+
+    const matchSearch =
+      !searchQuery ||
+      [
+        mug.name,
+        mug.description,
+        mug.category,
+        mug.handleStyle,
+        mug.size,
+        mug.tailText,
+        ...(mug.glazeOptions?.map((opt) => opt.name) || []),
+      ]
+        .filter(Boolean)
+        .some((field) => String(field).toLowerCase().includes(searchQuery));
+
+    return matchSize && matchGlaze && matchHandle && matchSearch;
   });
 
   const activeFilterClass =
     "bg-[#2C221E] border-[#2C221E] text-white text-xs px-3 py-1 rounded-full flex items-center gap-1.5";
   const idleFilterClass =
     "bg-white border border-[#E6DCD3]  text-[#2C221E] text-xs px-3 py-1 rounded-full flex items-center gap-1.5 hover:border-[#9A4728]";
-
-
-
- const { addToCart, totalCount } = useCart();
-
 
   return (
     <main className="max-w-6xl mx-auto px-6 py-10">
@@ -174,7 +166,7 @@ export default function Mugs() {
 
       <section className="filter-section bg-[#F6EFE9] border border-[#EDE3DA] rounded-2xl p-5 mb-8">
         <div className="filter-top flex items-center justify-between pb-4 mb-4 border-b border-[#EAE0D6]">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <h2 className="text-xs font-semibold text-[#2C221E]">
               ☷ Refine Collection
             </h2>
@@ -182,6 +174,11 @@ export default function Mugs() {
               {filteredMugs.length}{" "}
               {filteredMugs.length === 1 ? "piece" : "pieces"}
             </span>
+            {searchQuery && (
+              <span className="bg-white border border-[#E6DCD3] text-[#2C221E] text-[10px] px-2.5 py-0.5 rounded-full">
+                Search: &quot;{searchParams.get("search")}&quot;
+              </span>
+            )}
           </div>
           <a
             href="#reset-filters"
@@ -324,7 +321,8 @@ export default function Mugs() {
                       {mug.name}
                     </h3>
                     <span className="product-price text-sm font-semibold text-[#2C221E]">
-                      ${mug.price}
+                      {mug.price + "₪"}
+
                     </span>
                   </div>
                   <p className="product-specs text-[11px] text-[#7A6F67] px-1 mt-0.5 mb-4">
@@ -344,10 +342,7 @@ export default function Mugs() {
                   <button
                     className="quick-add-btn bg-[#F5EDE4] text-xs font-medium px-3 py-1 rounded-md hover:bg-[#2C221E] hover:text-white"
                     type="button"
-                    onClick={() => {
-                      handleQuickAdd(mug, activeGlaze);
-                      addToCart({ ...mug, glaze: activeGlaze }, 1);
-                    }}
+                    onClick={() => handleQuickAdd(mug, activeGlaze)}
                   >
                     {addedMugId === mug.id ? "Added ✓" : "Quick Add"}
                   </button>

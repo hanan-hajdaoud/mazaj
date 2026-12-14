@@ -17,14 +17,12 @@ function loadInitialCart() {
 export function useCart() {
   const [items, setItems] = useState(loadInitialCart);
 
- 
   function persistAndNotify(nextItems) {
     setItems(nextItems);
     try {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(nextItems));
       window.dispatchEvent(new Event(CART_SYNC_EVENT));
     } catch {
-      
     }
   }
 

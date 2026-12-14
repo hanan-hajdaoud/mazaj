@@ -244,7 +244,8 @@ export default function MugDetails({ productId = "solstice-morning-mug" }) {
                 {product.name}
               </h1>
               <span className="spotlight-price text-xl font-medium text-[#9A4728]">
-                ${product.price}
+                {product.price + "₪"}
+
               </span>
             </div>
 

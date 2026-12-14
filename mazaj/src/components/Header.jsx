@@ -46,6 +46,9 @@ export default function Header() {
           <Link to="/mugs" className="hover:text-[#9c5a3c] transition-colors">
             Mugs
           </Link>
+          <Link to="/mug-accessories" className="hover:text-[#9c5a3c] transition-colors">
+            Accessories
+          </Link>
           <Link to="/plates" className="hover:text-[#9c5a3c] transition-colors">
             Plates
           </Link>
