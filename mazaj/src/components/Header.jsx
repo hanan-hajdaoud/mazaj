@@ -1,60 +1,122 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useCart } from "../hooks/useCart";
 
-const links = [
-  { label: "Home", to: "/" },
-  { label: "Mugs & Drinkware", to: "/mugs" },
-  { label: "Plates & Tableware", to: "/plates" },
-  { label: "Scented Candles", to: "/candles" },
-  { label: "Craftsmanship & Care", to: "/care" },
-];
+export default function Header() {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const initialQuery = searchParams.get("search") || "";
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
 
-export default function Header({ cartCount = 2, onSearch }) {
-  const { pathname } = useLocation();
-  const [showSearch, setShowSearch] = useState(false);
+  const { totalCount } = useCart();
+
+  // مزامنة مربع البحث مع قيمة ?search= في الرابط إذا تغيرت من الخارج
+  useEffect(() => {
+    setSearchQuery(searchParams.get("search") || "");
+  }, [searchParams]);
+
+  const handleSearchSubmit = (e) => {
+    if (e) e.preventDefault();
+    const trimmed = searchQuery.trim();
+    if (trimmed) {
+      navigate(`/mugs?search=${encodeURIComponent(trimmed)}`);
+    } else {
+      navigate("/mugs");
+    }
+  };
+
+  const handleClearSearch = () => {
+    setSearchQuery("");
+    navigate("/mugs");
+  };
 
   return (
-    <header className="w-full bg-[#fdf6f2] border-b border-[#f2e4dc] px-4 py-3">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-wrap">
-        <Link to="/" className="flex items-center gap-2 shrink-0">
-          <span className="w-8 h-8 rounded bg-[#f5ece5] text-[#9e3f16] flex items-center justify-center font-bold">●</span>
-          <span className="font-serif text-lg font-semibold text-[#1e1b18] whitespace-nowrap">Mazaj</span>
+    <header className="w-full bg-[#fdf6f2] border-b border-[#f2e4dc] sticky top-0 z-40">
+      <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+        <Link
+          to="/"
+          className="font-serif text-xl font-semibold tracking-wide text-[#3b2314]"
+        >
+          MAZAJ
         </Link>
 
-        <nav className="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium flex-wrap">
-          {links.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className={`whitespace-nowrap transition-colors ${
-                pathname === item.to ? "text-[#9e3f16] font-semibold" : "text-[#4a433e] hover:text-[#9e3f16]"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav className="flex flex-wrap items-center gap-4 text-sm text-[#4a3222]">
+          <Link to="/" className="hover:text-[#9c5a3c] transition-colors">
+            Home
+          </Link>
+          <Link to="/mugs" className="hover:text-[#9c5a3c] transition-colors">
+            Mugs
+          </Link>
+          <Link to="/mug-accessories" className="hover:text-[#9c5a3c] transition-colors">
+            Accessories
+          </Link>
+          <Link to="/plates" className="hover:text-[#9c5a3c] transition-colors">
+            Plates
+          </Link>
+          <Link to="/candles" className="hover:text-[#9c5a3c] transition-colors">
+            Candles
+          </Link>
+          <Link to="/care" className="hover:text-[#9c5a3c] transition-colors">
+            Care
+          </Link>
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0 text-[#1e1b18]">
-          <Link to="/wishlist" aria-label="Wishlist" className="p-1 hover:text-[#9e3f16]">♡</Link>
-          <Link to="/cart" aria-label="Cart" className="relative p-1 hover:text-[#9e3f16]">
-            🛍️
-            <span className="-top-1 -right-1.5 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-[#9e3f16] text-white text-[11px] font-bold flex items-center justify-center">{cartCount}</span>
+        <div className="flex items-center gap-3">
+          <form onSubmit={handleSearchSubmit} className="flex items-center gap-1">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="ابحث عن منتج..."
+              aria-label="بحث المنتجات"
+              className="px-3 py-1.5 text-sm rounded-lg border border-[#e0cbbd] bg-white text-[#3b2314] focus:outline-none focus:border-[#9c5a3c]"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={handleClearSearch}
+                title="مسح البحث"
+                className="px-2 py-1.5 text-xs rounded-lg border border-[#e0cbbd] bg-white text-[#6e5241] hover:bg-[#f7ece5]"
+              >
+                ✕
+              </button>
+            )}
+            <button
+              type="submit"
+              className="px-3 py-1.5 text-sm rounded-lg bg-[#3b2314] text-white hover:bg-[#573520] transition-colors cursor-pointer"
+            >
+              بحث
+            </button>
+          </form>
+
+          <Link
+            to="/wishlist"
+            className="px-2.5 py-1.5 text-sm rounded-lg border border-[#ead8cd] hover:bg-[#f7ece5] text-[#3b2314]"
+          >
+            المفضلة
           </Link>
-          <Link to="/account" aria-label="Account" className="w-8 h-8 rounded-full bg-[#9e3f16] text-white flex items-center justify-center text-sm hover:opacity-90">👤</Link>
+
+          <Link
+            to="/account"
+            className="px-2.5 py-1.5 text-sm rounded-lg border border-[#ead8cd] hover:bg-[#f7ece5] text-[#3b2314]"
+          >
+            الحساب
+          </Link>
+
+          <Link
+            to="/cart"
+            className="relative flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg bg-[#9c5a3c] text-white hover:bg-[#82492f] transition-colors"
+          >
+            <span>السلة</span>
+            <span
+              data-testid="cart-count"
+              className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 text-xs font-bold rounded-full bg-white text-[#3b2314]"
+            >
+              {totalCount}
+            </span>
+          </Link>
         </div>
       </div>
-
-      {showSearch && (
-        <div className="max-w-7xl mx-auto mt-3 pt-2 border-t border-[#f2e4dc]">
-          <input
-            type="text"
-            placeholder="Search products..."
-            onChange={(e) => onSearch?.(e.target.value)}
-            className="w-full sm:w-80 px-3 py-1.5 text-sm rounded border border-[#e3d2c8] bg-white focus:outline-none focus:border-[#9e3f16]"
-          />
-        </div>
-      )}
     </header>
   );
 }

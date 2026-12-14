@@ -101,7 +101,7 @@ export default function MugAccessories() {
                   </div>
                   <div className="accessory-footer flex items-center justify-between pt-2">
                     <span className="accessory-price text-sm font-semibold text-[#2C221E]">
-                      ${item.price}
+                      {item.price + "₪"}
                     </span>
                     <button
                       className="add-accessory-btn bg-[#F7ECE3] text-[#8E4326] text-xs font-medium px-3.5 py-1.5 rounded-lg hover:bg-[#EFE0D3]"
