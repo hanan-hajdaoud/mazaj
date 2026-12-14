@@ -1,13 +1,9 @@
 @import "tailwindcss";
-
-@theme {
-  --font-serif: "Playfair Display", serif;
-  --font-sans: "Plus Jakarta Sans", sans-serif;
-  --color-cream: #FCF8F5;
-  --color-blush: #F8EFEA;
-  --color-terracotta: #9E4722;
-  --color-terracottaDark: #7D3618;
-  --color-espresso: #2C1E16;
-  --color-mocha: #6E5A4F;
-  --color-sand: #EADCD3;
+input,
+select,
+textarea,
+.bg-white,
+div[class*="rounded-xl"],
+div[class*="rounded-2xl"] {
+  border: 1px solid #d8cbb8 !important;
 }
