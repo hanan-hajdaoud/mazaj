@@ -24,6 +24,7 @@ export default function App() {
         <Route path="/" element={<Layout />}>
           
           <Route index element={<Mugs />} />
+          <Route path="home" element={<Mugs />} />
           <Route path="mugs" element={<Mugs />} />
           <Route path="mug-details" element={<MugDetails />} />
           <Route path="mug-details/:id" element={<MugDetails />} />
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="candle-details" element={<CandleDetails />} />
           <Route path="candle-details/:id" element={<CandleDetails />} />
           <Route path="gift-box" element={<GiftBox />} />
+          <Route path="care" element={<StylingInspiration />} />
 
           
           <Route path="wishlist" element={<Wishlist />} />
