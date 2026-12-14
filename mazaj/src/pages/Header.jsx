@@ -8,11 +8,22 @@ const NAV_LINKS = [
   { label: "About", href: "#footer-section" },
 ];
 
-export default function Header({ bagItems, onRemoveItem, onClearBag }) {
+export default function Header({ bagItems = [], onRemoveItem, onClearBag }) {
   const [isBagOpen, setIsBagOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("Candles");
 
-  const totalPrice = bagItems.reduce((sum, item) => sum + item.price, 0);
+  const safeItems = Array.isArray(bagItems) ? bagItems : [];
+
+  const totalCount = safeItems.reduce(
+    (count, item) => count + (Number(item?.quantity) || 1),
+    0
+  );
+
+  const totalPrice = safeItems.reduce((sum, item) => {
+    const unitPrice = Number(String(item?.price ?? 0).replace(/[^0-9.]/g, "")) || 0;
+    const qty = Number(item?.quantity) || 1;
+    return sum + unitPrice * qty;
+  }, 0);
 
   return (
     <header
@@ -20,7 +31,7 @@ export default function Header({ bagItems, onRemoveItem, onClearBag }) {
       className="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-sand"
     >
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
-        {/* شعار MAZAJ */}
+        
         <a
           href="#top"
           onClick={() => setActiveNav("Home")}
@@ -29,7 +40,7 @@ export default function Header({ bagItems, onRemoveItem, onClearBag }) {
           MAZAJ
         </a>
 
-        {/* أزرار التنقل في المنتصف */}
+        
         <nav
           aria-label="Main Navigation"
           className="hidden md:flex items-center gap-6 text-xs font-medium"
@@ -53,17 +64,17 @@ export default function Header({ bagItems, onRemoveItem, onClearBag }) {
           })}
         </nav>
 
-        {/* قسم الشنطة في اليمين */}
+        
         <div className="relative flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => setIsBagOpen((prev) => !prev)}
             className="text-xs font-semibold text-espresso bg-blush hover:border-terracotta border border-sand px-3.5 py-1.5 rounded-full transition"
           >
-            🛍️ Bag ({bagItems.length})
+            🛍️ Bag ({totalCount})
           </button>
 
-          {bagItems.length > 0 && (
+          {safeItems.length > 0 && onClearBag && (
             <button
               type="button"
               onClick={() => {
@@ -91,33 +102,40 @@ export default function Header({ bagItems, onRemoveItem, onClearBag }) {
                 </button>
               </div>
 
-              {bagItems.length === 0 ? (
+              {safeItems.length === 0 ? (
                 <p className="text-xs text-mocha py-4 text-center">
                   Your bag is empty.
                 </p>
               ) : (
                 <>
                   <ul className="max-h-56 overflow-y-auto divide-y divide-sand">
-                    {bagItems.map((item) => (
-                      <li
-                        key={item.id}
-                        className="py-2.5 flex items-center justify-between gap-2 text-xs"
-                      >
-                        <div>
-                          <span className="font-semibold text-espresso block">
-                            {item.name}
-                          </span>
-                          <span className="text-mocha">₪ {item.price}</span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => onRemoveItem(item.id)}
-                          className="text-mocha hover:text-terracotta text-[11px] font-medium"
+                    {safeItems.map((item, index) => {
+                      const unitPrice =
+                        Number(String(item?.price ?? 0).replace(/[^0-9.]/g, "")) || 0;
+                      const qty = Number(item?.quantity) || 1;
+                      return (
+                        <li
+                          key={item?.id ?? `${item?.name}-${index}`}
+                          className="py-2.5 flex items-center justify-between gap-2 text-xs"
                         >
-                          Remove
-                        </button>
-                      </li>
-                    ))}
+                          <div>
+                            <span className="font-semibold text-espresso block">
+                              {item?.name} {qty > 1 ? `(x${qty})` : ""}
+                            </span>
+                            <span className="text-mocha">₪ {unitPrice * qty}</span>
+                          </div>
+                          {onRemoveItem && (
+                            <button
+                              type="button"
+                              onClick={() => onRemoveItem(item?.id)}
+                              className="text-mocha hover:text-terracotta text-[11px] font-medium"
+                            >
+                              Remove
+                            </button>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
 
                   <div className="border-t border-sand pt-3 flex items-center justify-between text-sm font-bold text-espresso">
