@@ -36,10 +36,9 @@ export default function Header({ cartCount = 2, onSearch }) {
         </nav>
 
         <div className="flex items-center gap-3 shrink-0 text-[#1e1b18]">
-<<<<<<< HEAD
+
           <button type="button" onClick={() => setShowSearch((s) => !s)} aria-label="Search" className="p-1 hover:text-[#9e3f16]">🔍</button>
-=======
->>>>>>> 46537a6d386ce7f029bbf300da3636269d5569e8
+
           <Link to="/wishlist" aria-label="Wishlist" className="p-1 hover:text-[#9e3f16]">♡</Link>
           <Link to="/cart" aria-label="Cart" className="relative p-1 hover:text-[#9e3f16]">
             🛍️
