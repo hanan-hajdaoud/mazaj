@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
+import { useCart } from "../hooks/useCart";
 
 const DETAILS_ITEMS = [
   {
@@ -72,11 +73,31 @@ const DETAILS_ITEMS = [
     heartNote: { title: "Warm Spice", desc: "Balanced autumn blend" },
     baseNote: { title: "Golden Amber", desc: "Rich, cozy warmth" },
   },
+  {
+    id: "pillar-trio",
+    name: "Fluted Pillar Trio",
+    price: "₪ 70",
+    size: "8 oz / 225g",
+    image: "/images/pillar-trio.jpg",
+    alt: "Fluted Pillar Trio Candle",
+    firstLight: "3-4 hrs",
+    waxPool: "Edge-to-Edge",
+    scentThrow: "450 sq ft",
+    topNote: { title: "Warm Beeswax", desc: "Soft honeyed wax note" },
+    heartNote: { title: "Soft Vanilla", desc: "Creamy comforting heart" },
+    baseNote: { title: "Cedar Mist", desc: "Subtle woody finish" },
+  },
 ];
+
+const parsePrice = (priceVal) => {
+  if (typeof priceVal === "number") return priceVal;
+  return Number(String(priceVal).replace(/[^\d.]/g, "")) || 0;
+};
 
 export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { addToCart } = useCart();
   const initialId = id || selectedCandleId || "fig";
 
   const [activeId, setActiveId] = useState(initialId);
@@ -98,21 +119,24 @@ export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) 
   };
 
   const handleAddCurrent = () => {
-    if (onAddToBag) {
-      onAddToBag(
-        {
-          id: current.id,
-          name: current.name,
-          price: current.price,
-          scent: current.name,
-          size: current.size,
-          image: current.image,
-        },
-        1
-      );
-      setAdded(true);
-      setTimeout(() => setAdded(false), 900);
+    const itemPayload = {
+      id: current.id,
+      name: current.name,
+      price: parsePrice(current.price),
+      scent: current.name,
+      size: current.size,
+      image: current.image,
+    };
+
+    if (addToCart) {
+      addToCart(itemPayload, 1);
     }
+    if (onAddToBag) {
+      onAddToBag(itemPayload, 1);
+    }
+
+    setAdded(true);
+    setTimeout(() => setAdded(false), 900);
   };
 
   return (
@@ -167,15 +191,13 @@ export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) 
                 <h1 className="font-serif text-3xl md:text-4xl text-espresso">
                   60 Hours of Slow-Burn Craft
                 </h1>
-                {onAddToBag && (
-                  <button
-                    type="button"
-                    onClick={handleAddCurrent}
-                    className="bg-terracotta hover:opacity-90 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition"
-                  >
-                    {added ? "✓ Added" : `🛍️ Add to Bag — ${current.price}`}
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={handleAddCurrent}
+                  className="bg-terracotta hover:opacity-90 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition"
+                >
+                  {added ? "✓ Added" : `🛍️ Add to Bag — ${current.price}`}
+                </button>
               </div>
             </div>
 

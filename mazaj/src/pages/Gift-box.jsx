@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useCart } from "../hooks/useCart";
 
 const SCENTS = [
   { id: "cinnamon", name: "Spiced Cinnamon", notes: "Warm & Spicy" },
@@ -16,6 +17,7 @@ const RIBBONS = [
 
 export default function GiftBox({ onAddToBag }) {
   const navigate = useNavigate();
+  const { addToCart } = useCart();
 
   const [selectedScents, setSelectedScents] = useState([
     "Spiced Cinnamon",
@@ -50,19 +52,23 @@ export default function GiftBox({ onAddToBag }) {
     }
     setLimitNotice("");
     setAddedToBag(true);
+
+    const giftPayload = {
+      id: `gift-box-${ribbon.toLowerCase()}-${selectedScents.join("-")}`,
+      name: `Gift Box (${ribbon})`,
+      price: 118,
+      scent: selectedScents.join(" + "),
+      scents: selectedScents,
+      ribbon,
+      size: "3-Candle Trio",
+      image: "/images/pillar-trio.jpg",
+    };
+
+    if (addToCart) {
+      addToCart(giftPayload, 1);
+    }
     if (onAddToBag) {
-      onAddToBag(
-        {
-          id: `gift-box-${ribbon.toLowerCase()}-${selectedScents.join("-")}`,
-          name: `Gift Box (${ribbon})`,
-          price: 118,
-          scent: selectedScents.join(" + "),
-          scents: selectedScents,
-          ribbon,
-          size: "3-Candle Trio",
-        },
-        1
-      );
+      onAddToBag(giftPayload, 1);
     }
   };
 
