@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { fetchProducts } from "../api/mockApi";
+import { useCart } from "../hooks/useCart";
 
 const CATEGORIES = [
   "All Pieces",
@@ -15,12 +17,14 @@ const SPECS = [
 ];
 
 export default function Index() {
+  const navigate = useNavigate();
   const [products, setProducts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All Pieces");
+ 
 
   useEffect(function () {
     fetchProducts("plates").then(function (data) {
-      setProducts(data);
+      setProducts(data || []);
     });
   }, []);
 
@@ -31,19 +35,24 @@ export default function Index() {
           return product.subCategory === selectedCategory;
         });
 
+  function handleInspectClick(e, product) {
+    e.preventDefault();
+    navigate("/sienna-hearth-set", { state: { product } });
+  }
+
   return (
     <main className="max-w-6xl mx-auto px-6 py-10">
       <section className="flex flex-col lg:flex-row justify-between items-start gap-8 mb-10">
         <div className="max-w-xl">
           <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold tracking-wider mb-3">
-            <span className="text-[#9E3F1E]">02 / AUTUMN KILN</span>
-            <span className="w-8 h-[1px] bg-[#D6C5B3]" />
-            <span className="text-[#6E6259]">WHEEL-THROWN STONEWARE</span>
+            <span className="text-[#9E3F1E]">02 / AUTUMN KILNــــــWHEEL-THROWN STONEWARE</span>
           </div>
 
-          <h1 className="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-[#2C1E16] mb-4">
-            Plates & Tableware 
-          </h1>
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <h1 className="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-[#2C1E16]">
+              Plates & Tableware
+            </h1>
+          </div>
 
           <p className="text-sm md:text-base text-[#5C4D43] leading-relaxed">
             Tactile stoneware fired at 1,240°C in small batches. Designed to anchor slow meals with organic rims, speckled iron-rich clay, and warm autumn glazes.
@@ -137,7 +146,10 @@ export default function Index() {
                 </div>
 
                 <a
-                  href={product.link}
+                  href="/sienna-hearth-set"
+                  onClick={function (e) {
+                    handleInspectClick(e, product);
+                  }}
                   className="text-xs font-semibold text-[#2C1E16] hover:text-[#9E3F1E]"
                 >
                   Inspect Piece

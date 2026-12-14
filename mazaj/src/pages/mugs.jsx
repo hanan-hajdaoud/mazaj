@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useCart } from "../hooks/useCart";
 import { useEffect, useState } from "react";
 import { fetchProducts } from "../api/mockApi";
@@ -332,13 +333,13 @@ export default function Mugs() {
                   </p>
                 </div>
 
-                <div className="product-footer flex items-center justify-between pt-3 px-1 border-t border-[#F4ECE4]">
-                  <a
-                    href={mug.detailsHref}
+                <div className="product-footer flex items-center justify-between pt-3 px-1 border-t">
+                  <Link
+                    to={`/mug-details/${mug.id}`}
                     className="text-xs font-medium text-[#9A4728] hover:underline"
-                  >
+                 >
                     Inspect Details
-                  </a>
+                  </Link>
 
                   <button
                     className="quick-add-btn bg-[#F5EDE4] text-xs font-medium px-3 py-1 rounded-md hover:bg-[#2C221E] hover:text-white"
