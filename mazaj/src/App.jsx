@@ -26,9 +26,6 @@ import PlatesIndex from "./pages/index";
 import SiennaHearthSet from "./pages/sienna-hearth-set";
 import StylingInspiration from "./pages/styling-inspiration";
 
-import Candles from "./pages/Candles";
-import CandleDetails from "./pages/Candle-details";
-import GiftBox from "./pages/Gift-box";
 
 import Checkout from "./pages/checkout";
 import Wishlist from "./pages/wishlist";
