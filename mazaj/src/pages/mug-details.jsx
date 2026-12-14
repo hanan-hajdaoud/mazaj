@@ -4,19 +4,19 @@ import { fetchProductById } from "../api/mockApi";
 
 const DEFAULT_THUMBNAILS = [
   {
-    src: "img/solstic-thumbnail-1.jpg",
+    src: "/img/solstic-thumbnail-1.jpg",
     alt: "Solstice Morning Mug Front View",
   },
   {
-    src: "img/solstic-thumbnail-2.jpg",
+    src: "/img/solstic-thumbnail-2.jpg",
     alt: "Solstice Morning Mug Side Handle View",
   },
   {
-    src: "img/solstic-thumbnail-3.jpg",
+    src: "/img/solstic-thumbnail-3.jpg",
     alt: "Solstice Morning Mug Stamped Base View ",
   },
   {
-    src: "img/solstic-thumbnail-4.jpg",
+    src: "/img/solstic-thumbnail-4.jpg",
     alt: "Solstice Morning Mug Held in Hands View",
   },
 ];
@@ -118,9 +118,7 @@ export default function MugDetails({ productId = "solstice-morning-mug" }) {
     );
   }
 
-  const thumbnails = product.thumbnails?.length
-    ? product.thumbnails
-    : DEFAULT_THUMBNAILS;
+  const thumbnails = DEFAULT_THUMBNAILS;
 
   const glazeOptions = product.glazeOptions?.length
     ? product.glazeOptions.map((opt, idx) => ({
@@ -184,12 +182,10 @@ export default function MugDetails({ productId = "solstice-morning-mug" }) {
   }
 
   const currentThumbnail = thumbnails[activeThumbIndex] || thumbnails[0];
-  const activeImageSrc =
-    currentThumbnail?.src || product.mainImgSrc || product.imgSrc;
+  const activeImageSrc = currentThumbnail?.src || DEFAULT_THUMBNAILS[0].src;
   const activeImageAlt =
     currentThumbnail?.alt || `${product.name} - ${activeGlaze}`;
   const totalPrice = (product.price || 0) * qty;
-
 
   return (
     <main className="max-w-6xl mx-auto px-6 py-10">
@@ -217,7 +213,7 @@ export default function MugDetails({ productId = "solstice-morning-mug" }) {
                 const isSelected = index === activeThumbIndex;
                 return (
                   <button
-                    key={thumb.src}
+                    key={`${thumb.src}-${index}`}
                     type="button"
                     onClick={() => handleSelectThumbnail(index)}
                     className={`rounded-xl overflow-hidden focus:outline-none ${
