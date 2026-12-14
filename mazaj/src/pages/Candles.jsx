@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 
 const SCENT_FILTERS = [
   "All Scents",
@@ -77,6 +78,7 @@ const CANDLES = [
 export default function Candles({ onAddToBag, onSelectCandle }) {
   const [selectedScent, setSelectedScent] = useState("All Scents");
   const [addedId, setAddedId] = useState("");
+  const navigate = useNavigate();
 
   const visibleCandles =
     selectedScent === "All Scents"
@@ -103,8 +105,15 @@ export default function Candles({ onAddToBag, onSelectCandle }) {
     }, 900);
   };
 
+  const handleCardSelect = (candleId) => {
+    if (onSelectCandle) {
+      onSelectCandle(candleId);
+    }
+    navigate(`/candle-details/${candleId}`);
+  };
+
   return (
-    <main className="max-w-6xl mx-auto px-6 py-10">
+    <div className="max-w-6xl mx-auto px-6 py-10">
       <section id="candles-section" className="max-w-6xl mx-auto px-6 py-12">
         <div className="max-w-6xl mx-auto px-5">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -118,6 +127,14 @@ export default function Candles({ onAddToBag, onSelectCandle }) {
               <p className="text-sm md:text-base text-mocha leading-relaxed">
                 Hand-poured in small batches into wheel-thrown stoneware vessels. Designed to burn cleanly for 60 hours.
               </p>
+              <div className="mt-4">
+                <Link
+                  to="/gift-box"
+                  className="inline-block px-4 py-2 rounded-full text-xs font-semibold bg-terracotta text-white hover:opacity-90 transition"
+                >
+                  Build Autumn Gift Box
+                </Link>
+              </div>
             </div>
 
             <div className="flex flex-wrap gap-2 lg:max-w-md">
@@ -145,7 +162,7 @@ export default function Candles({ onAddToBag, onSelectCandle }) {
             {visibleCandles.map((candle) => (
               <article
                 key={candle.id}
-                onClick={() => onSelectCandle && onSelectCandle(candle.id)}
+                onClick={() => handleCardSelect(candle.id)}
                 className="bg-blush rounded-2xl overflow-hidden border border-sand hover:-translate-y-1.5 hover:shadow-md transition duration-300 cursor-pointer"
               >
                 <div className="relative h-64 bg-[#E6D5C8]">
@@ -168,8 +185,17 @@ export default function Candles({ onAddToBag, onSelectCandle }) {
                     </span>
                   </div>
                   <p className="text-xs text-mocha mb-4">{candle.notes}</p>
-                  <div className="flex items-center justify-between pt-3 border-t border-sand">
-                    <span className="text-xs text-mocha">{candle.size}</span>
+                  <div className="flex items-center justify-between pt-3 border-t border-sand gap-2">
+                    <div className="flex items-center gap-3">
+                      <span className="text-xs text-mocha">{candle.size}</span>
+                      <Link
+                        to={`/candle-details/${candle.id}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-xs font-semibold text-terracotta hover:underline"
+                      >
+                        Details →
+                      </Link>
+                    </div>
                     <button
                       type="button"
                       onClick={(e) => {
@@ -187,6 +213,6 @@ export default function Candles({ onAddToBag, onSelectCandle }) {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

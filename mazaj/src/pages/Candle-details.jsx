@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useParams, useNavigate, Link } from "react-router-dom";
 
 const DETAILS_ITEMS = [
   {
@@ -74,17 +75,27 @@ const DETAILS_ITEMS = [
 ];
 
 export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) {
-  const [activeId, setActiveId] = useState(selectedCandleId);
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const initialId = id || selectedCandleId || "fig";
+
+  const [activeId, setActiveId] = useState(initialId);
   const [added, setAdded] = useState(false);
 
   useEffect(() => {
-    if (selectedCandleId) {
-      setActiveId(selectedCandleId);
+    const nextId = id || selectedCandleId;
+    if (nextId) {
+      setActiveId(nextId);
     }
-  }, [selectedCandleId]);
+  }, [id, selectedCandleId]);
 
   const current =
     DETAILS_ITEMS.find((item) => item.id === activeId) || DETAILS_ITEMS[0];
+
+  const handleSelectTab = (itemId) => {
+    setActiveId(itemId);
+    navigate(`/candle-details/${itemId}`);
+  };
 
   const handleAddCurrent = () => {
     if (onAddToBag) {
@@ -105,7 +116,22 @@ export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) 
   };
 
   return (
-    <main className="max-w-6xl mx-auto px-6 py-10">
+    <div className="max-w-6xl mx-auto px-6 py-10">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <Link
+          to="/candles"
+          className="text-xs font-semibold text-mocha hover:text-terracotta transition"
+        >
+          ← Back to Candles
+        </Link>
+        <Link
+          to="/gift-box"
+          className="text-xs font-semibold text-terracotta hover:underline"
+        >
+          Build Autumn Gift Box →
+        </Link>
+      </div>
+
       <section className="py-16 bg-[#F5EAE4] rounded-2xl" id="details-section">
         <div className="max-w-6xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5">
@@ -123,7 +149,7 @@ export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) 
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setActiveId(item.id)}
+                    onClick={() => handleSelectTab(item.id)}
                     className={
                       item.id === current.id
                         ? "px-3 py-1.5 rounded-full text-xs font-medium bg-terracotta text-white transition"
@@ -214,6 +240,6 @@ export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) 
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const SCENTS = [
   { id: "cinnamon", name: "Spiced Cinnamon", notes: "Warm & Spicy" },
@@ -14,6 +15,8 @@ const RIBBONS = [
 ];
 
 export default function GiftBox({ onAddToBag }) {
+  const navigate = useNavigate();
+
   const [selectedScents, setSelectedScents] = useState([
     "Spiced Cinnamon",
     "Smoked Vanilla",
@@ -66,9 +69,19 @@ export default function GiftBox({ onAddToBag }) {
   const activeRibbon = RIBBONS.find((r) => r.id === ribbon) || RIBBONS[0];
 
   return (
-    <main className="max-w-6xl mx-auto px-6 py-10">
+    <div className="max-w-6xl mx-auto px-6 py-10">
       <section className="py-12" id="gift-box-section">
         <div className="max-w-6xl mx-auto px-5">
+          <div className="mb-6">
+            <button
+              type="button"
+              onClick={() => navigate("/candles")}
+              className="px-4 py-2 rounded-full text-xs font-semibold bg-cream hover:bg-terracotta hover:text-white text-espresso border border-sand transition"
+            >
+              ← Back to Candles
+            </button>
+          </div>
+
           <span className="block text-xs font-semibold tracking-widest uppercase text-terracotta mb-1">
             03 / BESPOKE GIFTING
           </span>
@@ -215,6 +228,6 @@ export default function GiftBox({ onAddToBag }) {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
