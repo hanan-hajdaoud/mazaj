@@ -1,6 +1,6 @@
 export const PRODUCTS = [
   {
-<<<<<<< HEAD
+
     id: "solstice-morning-mug",
     name: "Solstice Morning Mug",
     category: "mugs",
@@ -35,7 +35,7 @@ export const PRODUCTS = [
       { name: "Terracotta Speckle", dotClass: "bg-[#A84A28]" },
     ],
   },
-=======
+{
 id: "solstice-morning-mug",
 name:"Solstice Morning Mug",
 category: "mugs",
@@ -163,7 +163,7 @@ price:33,
 buttonLabel:"Add Lid",
 imgSrc:"img/fitted wooden.jpg",
  },
->>>>>>> mugs
+
 
   {
     id: "cortado-yunomi-cup",
