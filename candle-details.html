@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candle Scent Details | MAZAJ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        window.tailwind = window.tailwind || {};
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FCF8F5',
+                        blush: '#F8EFEA',
+                        terracotta: '#9E4722',
+                        terracottaDark: '#7D3618',
+                        espresso: '#2C1E16',
+                        mocha: '#6E5A4F',
+                        sand: '#EADCD3',
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#F5EAE4] text-espresso font-sans antialiased">
+
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-sand">
+        <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+            <a href="candles.html" class="font-serif text-2xl font-semibold text-espresso">MAZAJ</a>
+
+            <nav class="hidden md:block">
+                <ul class="flex items-center gap-7 text-sm font-medium text-mocha">
+                    <li><a href="candles.html" class="hover:text-terracotta transition">Scented Candles</a></li>
+                    <li><a href="candle-details.html" class="text-terracotta font-semibold border-b-2 border-terracotta pb-1">Scent Details</a></li>
+                    <li><a href="gift-box.html" class="hover:text-terracotta transition">Gift Box Builder</a></li>
+                </ul>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <span>🔍</span>
+                <span>♡</span>
+                <a href="gift-box.html">🛍️</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="py-16 bg-[#F5EAE4]">
+            <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+               
+                <div class="lg:col-span-5">
+                    <img src="images/featured-fig.jpg" alt="Roasted Fig & Sandalwood" class="w-full h-[105] object-cover rounded-2xl shadow-sm">
+                </div>
+
+                
+                <div class="lg:col-span-7 space-y-5">
+                    <div>
+                        <span class="block text-xs font-semibold tracking-widest uppercase text-terracotta mb-1">02 / ANATOMY OF A POUR</span>
+                        <h1 class="font-serif text-3xl md:text-4xl text-espresso">60 Hours of Slow-Burn Craft</h1>
+                    </div>
+
+                    
+                    <div class="bg-cream p-4 rounded-xl border border-sand flex flex-col sm:flex-row items-center gap-5">
+                        <div class="w-16 h-16 rounded-full border-4 border-terracotta flex items-center justify-center font-bold text-sm shrink-0">60h</div>
+                        <div class="grid grid-cols-3 gap-4 w-full text-xs">
+                            <div>
+                                <span class="text-mocha block">First Light</span>
+                                <strong class="text-espresso">3-4 hrs</strong>
+                            </div>
+                            <div>
+                                <span class="text-mocha block">Wax Pool</span>
+                                <strong class="text-espresso">Edge-to-Edge</strong>
+                            </div>
+                            <div>
+                                <span class="text-mocha block">Scent Throw</span>
+                                <strong class="text-espresso">400 sq ft</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="bg-cream p-4 rounded-xl border border-sand">
+                            <span class="text-[10px] font-bold tracking-wider uppercase text-mocha">TOP NOTES</span>
+                            <h3 class="font-semibold text-sm text-espresso mt-1">Crushed Fig Leaf</h3>
+                            <p class="text-xs text-mocha mt-1">Bright, green, and dew-kissed</p>
+                        </div>
+                        <div class="bg-cream p-4 rounded-xl border border-sand">
+                            <span class="text-[10px] font-bold tracking-wider uppercase text-mocha">HEART NOTES</span>
+                            <h3 class="font-semibold text-sm text-espresso mt-1">Roasted Mission Fig</h3>
+                            <p class="text-xs text-mocha mt-1">Honeyed, jammy warmth</p>
+                        </div>
+                        <div class="bg-cream p-4 rounded-xl border border-sand">
+                            <span class="text-[10px] font-bold tracking-wider uppercase text-mocha">BASE NOTES</span>
+                            <h3 class="font-semibold text-sm text-espresso mt-1">Mysore Sandalwood</h3>
+                            <p class="text-xs text-mocha mt-1">Creamy, grounded cedar</p>
+                        </div>
+                    </div>
+
+                   
+                    <div class="bg-cream p-4 rounded-xl border border-sand">
+                        <h3 class="text-sm font-semibold text-espresso mb-1">♻️ Reusable Ceramic Vessel Care</h3>
+                        <p class="text-xs text-mocha leading-relaxed">Once 1/4 of wax remains, pour warm water into the vessel to lift the remaining wax disc, wash with mild soap, and repurpose your vessel.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#F5EAE4] border-t border-sand py-12">
+        <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 md:grid-cols-12 gap-8">
+            <div class="md:col-span-6 space-y-3">
+                <h3 class="font-serif text-xl font-semibold text-espresso"> MAZAJ </h3>
+                <p class="text-xs text-mocha max-w-sm leading-relaxed">Small-batch artisanal ceramics, tactile tableware, and hand-poured botanical candles.</p>
+                <form class="flex gap-2 max-w-sm pt-2">
+                    <input type="email" placeholder="Join our studio journal..." required class="flex-1 px-3.5 py-2 rounded-lg bg-white border border-[#D8C2B5] text-xs focus:outline-none focus:border-terracotta">
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold transition">Subscribe</button>
+                </form>
+            </div>
+
+            <div class="md:col-span-3 space-y-2">
+                <h4 class="text-sm font-semibold text-espresso">Store</h4>
+                <ul class="space-y-1.5 text-xs text-mocha">
+                    <li><a href="candles.html" class="hover:text-terracotta">Scented Candles</a></li>
+                    <li><a href="candle-details.html" class="hover:text-terracotta">Scent Details</a></li>
+                    <li><a href="gift-box.html" class="hover:text-terracotta">Gift Box Builder</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-3 space-y-2">
+                <h4 class="text-sm font-semibold text-espresso">Care & Studio</h4>
+                <ul class="space-y-1.5 text-xs text-mocha">
+                    <li><a href="candle-details.html" class="hover:text-terracotta">Vessel Care Guide</a></li>
+                    <li><a href="gift-box.html" class="hover:text-terracotta">Custom Gift Box</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
