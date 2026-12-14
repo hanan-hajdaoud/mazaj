@@ -19,7 +19,7 @@ import MugAccessories from "./pages/mug-accessories";
 
 import Candles from "./pages/candles";
 import CandleDetails from "./pages/candle-details";
-import GiftBox from "./pages/gift-box";
+import GiftBox from "./pages/Gift-box";
 
 import PlatesIndex from "./pages/index";
 import SiennaHearth from "./pages/sienna-hearth-set";
