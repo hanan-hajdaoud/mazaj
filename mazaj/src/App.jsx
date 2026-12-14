@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import {
   BrowserRouter,
@@ -18,23 +17,19 @@ import Mugs from "./pages/mugs";
 import MugDetails from "./pages/mug-details";
 import MugAccessories from "./pages/mug-accessories";
 
-
-import Candles from "./pages/candles";
-import CandleDetails from "./pages/candle-details";
-import GiftBox from "./pages/gift-box";
-
+import Candles from "./pages/Candles";
+import CandleDetails from "./pages/Candle-details";
+import GiftBox from "./pages/Gift-box";
 
 import PlatesIndex from "./pages/index";
-import SiennaHearthSet from "./pages/sienna-hearth-set";
+import SiennaHearth from "./pages/sienna-hearth-set";
 import StylingInspiration from "./pages/styling-inspiration";
-
 
 import Checkout from "./pages/checkout";
 import Wishlist from "./pages/wishlist";
 import Account from "./pages/account";
 
 function HomePage() {
-
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
 
@@ -58,14 +53,11 @@ function HomePage() {
     if (section === "search") {
       document.getElementById("products")?.scrollIntoView();
       document.querySelector("#products input")?.focus();
-    }
-    else if (section) {
+    } else if (section) {
       document.getElementById(section)?.scrollIntoView();
-    }
-    else {
+    } else {
       window.scrollTo(0, 0);
     }
-
   }, [location]);
 
   return (
@@ -83,11 +75,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-
         <Route path="/" element={<Layout />}>
-
           <Route index element={<HomePage />} />
-            <Route path="home" element={<HomePage />} />
+          <Route path="home" element={<HomePage />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
 
@@ -97,29 +87,24 @@ export default function App() {
           <Route path="mug-accessories" element={<MugAccessories />} />
           <Route path="accessories" element={<MugAccessories />} />
 
-          
           <Route path="plates" element={<PlatesIndex />} />
-          <Route path="sienna-hearth-set" element={<SiennaHearthSet />} />
+          <Route path="sienna-hearth" element={<SiennaHearth />} />
+          <Route path="sienna-hearth-set" element={<SiennaHearth />} />
           <Route path="styling-inspiration" element={<StylingInspiration />} />
 
-          
           <Route path="candles" element={<Candles />} />
           <Route path="candle-details" element={<CandleDetails />} />
           <Route path="candle-details/:id" element={<CandleDetails />} />
           <Route path="gift-box" element={<GiftBox />} />
           <Route path="care" element={<StylingInspiration />} />
 
-          
           <Route path="wishlist" element={<Wishlist />} />
           <Route path="account" element={<Account />} />
           <Route path="checkout" element={<Checkout />} />
           <Route path="cart" element={<Checkout />} />
 
-          
           <Route path="*" element={<Mugs />} />
-
         </Route>
-
       </Routes>
     </BrowserRouter>
   );
