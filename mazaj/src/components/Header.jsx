@@ -8,7 +8,7 @@ export default function Header() {
   const initialQuery = searchParams.get("search") || "";
   const [searchQuery, setSearchQuery] = useState(initialQuery);
 
-  const { totalCount } = useCart();
+  const { totalCount, clearCart } = useCart();
 
   useEffect(() => {
     setSearchQuery(searchParams.get("search") || "");
@@ -45,9 +45,6 @@ export default function Header() {
           </Link>
           <Link to="/mugs" className="hover:text-[#9c5a3c] transition-colors">
             Mugs
-          </Link>
-          <Link to="/mug-accessories" className="hover:text-[#9c5a3c] transition-colors">
-            Accessories
           </Link>
           <Link to="/plates" className="hover:text-[#9c5a3c] transition-colors">
             Plates
@@ -102,18 +99,34 @@ export default function Header() {
             Account
           </Link>
 
-          <Link
-            to="/cart"
-            className="relative flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg bg-[#9c5a3c] text-white hover:bg-[#82492f] transition-colors"
-          >
-            <span>Cart</span>
-            <span
-              data-testid="cart-count"
-              className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 text-xs font-bold rounded-full bg-white text-[#3b2314]"
+          <div className="flex items-center gap-1.5">
+            <Link
+              to="/cart"
+              className="relative flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg bg-[#9c5a3c] text-white hover:bg-[#82492f] transition-colors"
             >
-              {totalCount}
-            </span>
-          </Link>
+              <span>Cart</span>
+              <span
+                data-testid="cart-count"
+                className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 text-xs font-bold rounded-full bg-white text-[#3b2314]"
+              >
+                {totalCount}
+              </span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={clearCart}
+              disabled={totalCount === 0}
+              title="Reset cart counter to 0"
+              className={`px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors ${
+                totalCount === 0
+                  ? "bg-[#fdf6f2] text-[#9b8273] border-[#ead8cd] cursor-not-allowed"
+                  : "bg-white text-[#3b2314] border-[#e0cbbd] hover:bg-[#f7ece5] cursor-pointer"
+              }`}
+            >
+              Reset
+            </button>
+          </div>
         </div>
       </div>
     </header>
