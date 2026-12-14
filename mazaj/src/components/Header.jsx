@@ -46,9 +46,6 @@ export default function Header() {
           <Link to="/mugs" className="hover:text-[#9c5a3c] transition-colors">
             Mugs
           </Link>
-          <Link to="/mug-accessories" className="hover:text-[#9c5a3c] transition-colors">
-            Accessories
-          </Link>
           <Link to="/plates" className="hover:text-[#9c5a3c] transition-colors">
             Plates
           </Link>
@@ -66,15 +63,15 @@ export default function Header() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="ابحث عن منتج..."
-              aria-label="بحث المنتجات"
+              placeholder="Search products..."
+              aria-label="Search products"
               className="px-3 py-1.5 text-sm rounded-lg border border-[#e0cbbd] bg-white text-[#3b2314] focus:outline-none focus:border-[#9c5a3c]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={handleClearSearch}
-                title="مسح البحث"
+                title="Clear search"
                 className="px-2 py-1.5 text-xs rounded-lg border border-[#e0cbbd] bg-white text-[#6e5241] hover:bg-[#f7ece5]"
               >
                 ✕
@@ -84,7 +81,7 @@ export default function Header() {
               type="submit"
               className="px-3 py-1.5 text-sm rounded-lg bg-[#3b2314] text-white hover:bg-[#573520] transition-colors cursor-pointer"
             >
-              بحث
+              Search
             </button>
           </form>
 
@@ -92,21 +89,21 @@ export default function Header() {
             to="/wishlist"
             className="px-2.5 py-1.5 text-sm rounded-lg border border-[#ead8cd] hover:bg-[#f7ece5] text-[#3b2314]"
           >
-            المفضلة
+            Wishlist
           </Link>
 
           <Link
             to="/account"
             className="px-2.5 py-1.5 text-sm rounded-lg border border-[#ead8cd] hover:bg-[#f7ece5] text-[#3b2314]"
           >
-            الحساب
+            Account
           </Link>
 
           <Link
             to="/cart"
             className="relative flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg bg-[#9c5a3c] text-white hover:bg-[#82492f] transition-colors"
           >
-            <span>السلة</span>
+            <span>Cart</span>
             <span
               data-testid="cart-count"
               className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 text-xs font-bold rounded-full bg-white text-[#3b2314]"
