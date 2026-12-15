@@ -49,16 +49,25 @@ export default function Header() {
           <Link to="/plates" className="hover:text-[#9c5a3c] transition-colors">
             Plates
           </Link>
-          <Link to="/candles" className="hover:text-[#9c5a3c] transition-colors">
+          <Link
+            to="/candles"
+            className="hover:text-[#9c5a3c] transition-colors"
+          >
             Candles
           </Link>
-          <Link to="/care" className="hover:text-[#9c5a3c] transition-colors">
-            Care
+          <Link
+            to="/checkout"
+            className="hover:text-[#9c5a3c] transition-colors"
+          >
+            Checkout
           </Link>
         </nav>
 
         <div className="flex items-center gap-3">
-          <form onSubmit={handleSearchSubmit} className="flex items-center gap-1">
+          <form
+            onSubmit={handleSearchSubmit}
+            className="flex items-center gap-1"
+          >
             <input
               type="text"
               value={searchQuery}

@@ -539,8 +539,8 @@ export default function Checkout({ onPlaceOrder }) {
                       Order Confirmed!
                     </p>
                     <p className="text-[#2D5A3C] text-[13px]">
-                      Thank you for supporting Hearth & Clay. Your confirmation
-                      #HC-4092 is on its way.
+                      Thank you for supporting mazaj. Your confirmation #HC-4092
+                      is on its way.
                     </p>
                   </div>
                 </div>
