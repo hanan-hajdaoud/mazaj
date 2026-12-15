@@ -158,40 +158,11 @@ export default function Header() {
           </Link>
         </nav>
 
-<<<<<<< HEAD
-        <div className="w-full lg:w-auto flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-          <form
-            onSubmit={handleSearchSubmit}
-            className="flex items-center gap-1 flex-1 sm:flex-initial min-w-0"
-          >
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search products..."
-              aria-label="Search products"
-              className="w-full sm:w-44 md:w-56 min-w-0 px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-[#e0cbbd] bg-white text-[#3b2314] focus:outline-none focus:border-[#9c5a3c]"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={handleClearSearch}
-                title="Clear search"
-                className="px-2 py-1.5 text-xs rounded-lg border border-[#e0cbbd] bg-white text-[#6e5241] hover:bg-[#f7ece5] shrink-0"
-              >
-                ✕
-              </button>
-            )}
-            <button
-              type="submit"
-              className="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm rounded-lg bg-[#3b2314] text-white hover:bg-[#573520] transition-colors cursor-pointer shrink-0"
-=======
         <div className="flex items-center gap-3">
           <div className="relative">
             <form
               onSubmit={handleSearchSubmit}
               className="flex items-center gap-1"
->>>>>>> b7067fe5567c812cc3c2d041a038b557c8939635
             >
               <input
                 type="text"
