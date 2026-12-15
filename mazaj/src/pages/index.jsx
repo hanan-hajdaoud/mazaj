@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { fetchProducts } from "../api/mockApi";
 import { useCart } from "../hooks/useCart";
 
@@ -18,9 +18,11 @@ const SPECS = [
 
 export default function Index() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All Pieces");
- 
+
+  const searchQuery = (searchParams.get("search") || "").trim().toLowerCase();
 
   useEffect(function () {
     fetchProducts("plates").then(function (data) {
@@ -28,12 +30,24 @@ export default function Index() {
     });
   }, []);
 
-  const filteredProducts =
-    selectedCategory === "All Pieces"
-      ? products
-      : products.filter(function (product) {
-          return product.subCategory === selectedCategory;
-        });
+  const filteredProducts = products.filter(function (product) {
+    const matchesCategory =
+      selectedCategory === "All Pieces" ||
+      product.subCategory === selectedCategory;
+
+    if (!matchesCategory) return false;
+    if (!searchQuery) return true;
+
+    const name = String(product.name || "").toLowerCase();
+    const description = String(product.description || "").toLowerCase();
+    const subCategory = String(product.subCategory || "").toLowerCase();
+
+    return (
+      name.includes(searchQuery) ||
+      description.includes(searchQuery) ||
+      subCategory.includes(searchQuery)
+    );
+  });
 
   function handleInspectClick(e, product) {
     e.preventDefault();

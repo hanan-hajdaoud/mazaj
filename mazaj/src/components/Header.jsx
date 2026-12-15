@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { searchProducts } from "../api/mockApi";
 import { useCart } from "../hooks/useCart";
 
 export default function Header() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
   const initialQuery = searchParams.get("search") || "";
   const [searchQuery, setSearchQuery] = useState(initialQuery);
@@ -48,19 +49,40 @@ export default function Header() {
     };
   }, [searchQuery]);
 
-  const goToProduct = (product) => {
-    setIsDropdownOpen(false);
+  const getCategoryPageUrl = (product, fallbackTerm = "") => {
     const cat = String(product?.category || "").toLowerCase();
+    const id = String(product?.id || "").toLowerCase();
+    const candleIds = [
+      "cinnamon",
+      "vanilla",
+      "cedarwood",
+      "fig",
+      "amber",
+      "pillar-trio",
+    ];
 
-    if (cat.includes("candle")) {
-      navigate(`/candle-details/${product.id}`, { state: { product } });
-    } else if (cat.includes("plate")) {
-      navigate("/sienna-hearth-set", { state: { product } });
-    } else if (cat.includes("accessor")) {
-      navigate("/mug-accessories", { state: { product } });
-    } else {
-      navigate(`/mug-details/${product.id}`, { state: { product } });
+    const queryValue = encodeURIComponent(product?.name || fallbackTerm || "");
+
+    if (
+      cat.includes("candle") ||
+      Boolean(product?.burnTime) ||
+      candleIds.includes(id)
+    ) {
+      return `/candles?search=${queryValue}`;
     }
+    if (cat.includes("plate")) {
+      return `/plates?search=${queryValue}`;
+    }
+    if (cat.includes("accessor")) {
+      return `/mug-accessories?search=${queryValue}`;
+    }
+    return `/mugs?search=${queryValue}`;
+  };
+
+  const goToProduct = (product) => {
+    if (!product) return;
+    setIsDropdownOpen(false);
+    navigate(getCategoryPageUrl(product, searchQuery.trim()));
   };
 
   const handleSearchSubmit = async (e) => {
@@ -68,17 +90,26 @@ export default function Header() {
     const trimmed = searchQuery.trim();
     if (!trimmed) return;
 
-    setIsDropdownOpen(true);
+    setIsDropdownOpen(false);
 
-    if (results.length > 0) {
-      goToProduct(results[0]);
-      return;
-    }
+    const matched =
+      results.length > 0 ? results : await searchProducts(trimmed);
+    const safeMatched = Array.isArray(matched) ? matched : [];
 
-    const matched = await searchProducts(trimmed);
-    setResults(matched);
-    if (matched.length === 1) {
-      goToProduct(matched[0]);
+    if (safeMatched.length > 0) {
+      const first = safeMatched[0];
+      const allSameCategory = safeMatched.every(
+        (item) =>
+          String(item?.category || "").toLowerCase() ===
+          String(first?.category || "").toLowerCase()
+      );
+
+      if (allSameCategory) {
+        const baseUrl = getCategoryPageUrl(first, trimmed).split("?")[0];
+        navigate(`${baseUrl}?search=${encodeURIComponent(trimmed)}`);
+      } else {
+        goToProduct(first);
+      }
     }
   };
 
@@ -86,6 +117,11 @@ export default function Header() {
     setSearchQuery("");
     setResults([]);
     setIsDropdownOpen(false);
+
+    const listPages = ["/mugs", "/plates", "/candles", "/mug-accessories", "/accessories"];
+    if (listPages.includes(location.pathname)) {
+      navigate(location.pathname);
+    }
   };
 
   return (
@@ -123,7 +159,6 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          
           <div className="relative">
             <form
               onSubmit={handleSearchSubmit}
