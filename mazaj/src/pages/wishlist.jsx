@@ -1,15 +1,25 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../hooks/useCart";
 
 const WISHLIST_KEY = "mazaj_wishlist_items_v1";
+
+function resolveImg(src) {
+  if (!src) return "/img/about.png";
+  if (typeof src !== "string") return "/img/about.png";
+  if (src.startsWith("http://") || src.startsWith("https://") || src.startsWith("/")) {
+    return src;
+  }
+  return "/" + src.replace(/^\.?\//, "");
+}
 
 export default function Wishlist({ items, removeItem }) {
   const { addToCart } = useCart();
 
   const [savedItems, setSavedItems] = useState(function () {
     try {
-      return JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
+      const parsed = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }
@@ -52,7 +62,15 @@ export default function Wishlist({ items, removeItem }) {
 
   const [message, setMessage] = useState("");
 
-  const activeItems = items || [...savedItems, ...localItems];
+  const mergedItems =
+    items ||
+    [...savedItems, ...localItems].filter(function (item, index, arr) {
+      return (
+        arr.findIndex(function (other) {
+          return String(other.id) === String(item.id);
+        }) === index
+      );
+    });
 
   function handleRemove(id) {
     if (removeItem) {
@@ -73,7 +91,7 @@ export default function Wishlist({ items, removeItem }) {
 
   function handleAddToBag(product) {
     const cleanPrice =
-      Number(String(product.price).replace(/[₪$]/g, "").trim()) || 0;
+      Number(String(product.price ?? "").replace(/[₪$]/g, "").trim()) || 0;
     const cleanImg = resolveImg(product.image || product.imgSrc || product.img);
 
     addToCart(
@@ -128,7 +146,7 @@ export default function Wishlist({ items, removeItem }) {
             const displayPrice =
               typeof item.price === "number"
                 ? `${item.price.toFixed(2)} ₪`
-                : String(item.price).replace(/\$/g, "") + " ₪";
+                : String(item.price ?? "").replace(/\$/g, "") + " ₪";
             const imgSrc = resolveImg(item.image || item.imgSrc || item.img);
 
             return (
@@ -138,12 +156,12 @@ export default function Wishlist({ items, removeItem }) {
               >
                 <div className="relative">
                   <img
-                    src={item.image || item.imgSrc}
+                    src={imgSrc}
                     alt={item.name}
                     onError={(e) => {
                       if (e.currentTarget.dataset.fallbackApplied) return;
                       e.currentTarget.dataset.fallbackApplied = "1";
-                      e.currentTarget.src = resolveImg("/img/about.png");
+                      e.currentTarget.src = "/img/about.png";
                     }}
                     className="rounded-xl object-cover w-full h-64 sm:h-80 md:h-[400px]"
                   />
