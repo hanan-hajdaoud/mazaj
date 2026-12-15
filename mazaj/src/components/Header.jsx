@@ -118,14 +118,20 @@ export default function Header() {
     setResults([]);
     setIsDropdownOpen(false);
 
-    const listPages = ["/mugs", "/plates", "/candles", "/mug-accessories", "/accessories"];
+    const listPages = [
+      "/mugs",
+      "/plates",
+      "/candles",
+      "/mug-accessories",
+      "/accessories",
+    ];
     if (listPages.includes(location.pathname)) {
       navigate(location.pathname);
     }
   };
 
   return (
-    <header className="w-full overflow-x-hidden bg-[#fdf6f2] border-b border-[#f2e4dc] sticky top-0 z-40">
+    <header className="w-full bg-[#fdf6f2] border-b border-[#f2e4dc] sticky top-0 z-40">
       <div className="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-3 sm:gap-4 min-w-0">
         <Link
           to="/"
@@ -158,40 +164,11 @@ export default function Header() {
           </Link>
         </nav>
 
-<<<<<<< HEAD
         <div className="w-full lg:w-auto flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-          <form
-            onSubmit={handleSearchSubmit}
-            className="flex items-center gap-1 flex-1 sm:flex-initial min-w-0"
-          >
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search products..."
-              aria-label="Search products"
-              className="w-full sm:w-44 md:w-56 min-w-0 px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-[#e0cbbd] bg-white text-[#3b2314] focus:outline-none focus:border-[#9c5a3c]"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={handleClearSearch}
-                title="Clear search"
-                className="px-2 py-1.5 text-xs rounded-lg border border-[#e0cbbd] bg-white text-[#6e5241] hover:bg-[#f7ece5] shrink-0"
-              >
-                ✕
-              </button>
-            )}
-            <button
-              type="submit"
-              className="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm rounded-lg bg-[#3b2314] text-white hover:bg-[#573520] transition-colors cursor-pointer shrink-0"
-=======
-        <div className="flex items-center gap-3">
-          <div className="relative">
+          <div className="relative flex-1 sm:flex-initial min-w-0">
             <form
               onSubmit={handleSearchSubmit}
-              className="flex items-center gap-1"
->>>>>>> b7067fe5567c812cc3c2d041a038b557c8939635
+              className="flex items-center gap-1 min-w-0"
             >
               <input
                 type="text"
@@ -204,21 +181,21 @@ export default function Header() {
                 }}
                 placeholder="Search products..."
                 aria-label="Search products"
-                className="px-3 py-1.5 text-sm rounded-lg border border-[#e0cbbd] bg-white text-[#3b2314] focus:outline-none focus:border-[#9c5a3c]"
+                className="w-full sm:w-44 md:w-56 min-w-0 px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-[#e0cbbd] bg-white text-[#3b2314] focus:outline-none focus:border-[#9c5a3c]"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={handleClearSearch}
                   title="Clear search"
-                  className="px-2 py-1.5 text-xs rounded-lg border border-[#e0cbbd] bg-white text-[#6e5241] hover:bg-[#f7ece5]"
+                  className="px-2 py-1.5 text-xs rounded-lg border border-[#e0cbbd] bg-white text-[#6e5241] hover:bg-[#f7ece5] shrink-0 cursor-pointer"
                 >
                   ✕
                 </button>
               )}
               <button
                 type="submit"
-                className="px-3 py-1.5 text-sm rounded-lg bg-[#3b2314] text-white hover:bg-[#573520] transition-colors cursor-pointer"
+                className="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm rounded-lg bg-[#3b2314] text-white hover:bg-[#573520] transition-colors cursor-pointer shrink-0"
               >
                 Search
               </button>
@@ -232,7 +209,7 @@ export default function Header() {
                   </p>
                 ) : results.length === 0 ? (
                   <p className="px-3.5 py-3 text-xs text-[#6e5241]">
-                    No products found for "{searchQuery.trim()}"
+                    No products found for &quot;{searchQuery.trim()}&quot;
                   </p>
                 ) : (
                   <ul className="divide-y divide-[#f2e4dc]">

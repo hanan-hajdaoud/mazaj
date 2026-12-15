@@ -1,12 +1,28 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 
+function resolveAccountImg(src, fallback = "/img/about.png") {
+  const raw = src || fallback;
+  if (raw.startsWith("http") || raw.startsWith("data:")) {
+    return raw;
+  }
+  const withLeadingSlash = raw.startsWith("/") ? raw : `/${raw}`;
+  const fixedFolder = withLeadingSlash.startsWith("/image/")
+    ? withLeadingSlash.replace(/^\/image\//, "/img/")
+    : withLeadingSlash;
+  return encodeURI(fixedFolder);
+}
+
 export default function Account({ orders }) {
   const { user, logout } = useAuth();
   const [showTracking, setShowTracking] = useState(false);
 
   const displayName = user?.name || "Clara Vance";
   const displayEmail = user?.email || "clara.vance@example.com";
+  const avatarSrc = resolveAccountImg(
+    user?.avatar || user?.photoURL || user?.image || "/img/clara.png",
+    "/img/about.png"
+  );
 
   const defaultOrders = [
     {
@@ -56,9 +72,14 @@ export default function Account({ orders }) {
         <div className="flex flex-col w-full lg:w-[40%] bg-[#FCEEE8] rounded-xl justify-between p-4 sm:p-6 md:p-[40px] gap-6 sm:gap-[30px] min-w-0">
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-[15px] w-full items-start min-w-0">
             <img
-              src="/image/clara.png"
+              src={avatarSrc}
               alt={displayName}
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover shrink-0"
+              onError={function (e) {
+                if (e.currentTarget.dataset.fallbackApplied) return;
+                e.currentTarget.dataset.fallbackApplied = "1";
+                e.currentTarget.src = resolveAccountImg("/img/about.png");
+              }}
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover shrink-0 bg-[#F3E9DD]"
             />
             <div className="flex flex-col w-full min-w-0">
               <div className="flex flex-wrap justify-between items-center gap-2">
@@ -181,6 +202,8 @@ export default function Account({ orders }) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-[25px]">
         {activeOrders.map(function (order) {
+          const orderImgSrc = resolveAccountImg(order.image, "/img/about.png");
+
           return (
             <div
               key={order.id}
@@ -203,9 +226,14 @@ export default function Account({ orders }) {
               </div>
               <div className="flex gap-3 sm:gap-[15px] items-center min-w-0">
                 <img
-                  src={order.image}
+                  src={orderImgSrc}
                   alt={order.name}
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0"
+                  onError={function (e) {
+                    if (e.currentTarget.dataset.fallbackApplied) return;
+                    e.currentTarget.dataset.fallbackApplied = "1";
+                    e.currentTarget.src = resolveAccountImg("/img/about.png");
+                  }}
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0 bg-[#F3E9DD]"
                 />
                 <div className="flex flex-col min-w-0">
                   <p className="text-[#2C1E16] text-sm sm:text-[16px] font-bold">
