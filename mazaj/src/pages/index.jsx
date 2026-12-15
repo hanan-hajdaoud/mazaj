@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { fetchProducts } from "../api/mockApi";
@@ -22,16 +23,21 @@ export default function Index() {
   const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All Pieces");
+
   const [wishlistIds, setWishlistIds] = useState(function () {
     try {
-      const saved = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
+      const saved = JSON.parse(
+        localStorage.getItem(WISHLIST_KEY) || "[]"
+      );
       return saved.map((item) => String(item.id));
     } catch {
       return [];
     }
   });
 
-  const searchQuery = (searchParams.get("search") || "").trim().toLowerCase();
+  const searchQuery = (searchParams.get("search") || "")
+    .trim()
+    .toLowerCase();
 
   useEffect(function () {
     fetchProducts("plates").then(function (data) {
@@ -41,16 +47,25 @@ export default function Index() {
 
   function toggleWishlist(e, product) {
     e.stopPropagation();
+
     let saved = [];
+
     try {
-      saved = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
+      saved = JSON.parse(
+        localStorage.getItem(WISHLIST_KEY) || "[]"
+      );
     } catch {
       saved = [];
     }
 
-    const exists = saved.some((item) => String(item.id) === String(product.id));
+    const exists = saved.some(
+      (item) => String(item.id) === String(product.id)
+    );
+
     const next = exists
-      ? saved.filter((item) => String(item.id) !== String(product.id))
+      ? saved.filter(
+          (item) => String(item.id) !== String(product.id)
+        )
       : [
           ...saved,
           {
@@ -63,8 +78,14 @@ export default function Index() {
           },
         ];
 
-    localStorage.setItem(WISHLIST_KEY, JSON.stringify(next));
-    setWishlistIds(next.map((item) => String(item.id)));
+    localStorage.setItem(
+      WISHLIST_KEY,
+      JSON.stringify(next)
+    );
+
+    setWishlistIds(
+      next.map((item) => String(item.id))
+    );
   }
 
   const filteredProducts = products.filter(function (product) {
@@ -76,8 +97,12 @@ export default function Index() {
     if (!searchQuery) return true;
 
     const name = String(product.name || "").toLowerCase();
-    const description = String(product.description || "").toLowerCase();
-    const subCategory = String(product.subCategory || "").toLowerCase();
+    const description = String(
+      product.description || ""
+    ).toLowerCase();
+    const subCategory = String(
+      product.subCategory || ""
+    ).toLowerCase();
 
     return (
       name.includes(searchQuery) ||
@@ -88,7 +113,10 @@ export default function Index() {
 
   function handleInspectClick(e, product) {
     e.preventDefault();
-    navigate("/sienna-hearth-set", { state: { product } });
+
+    navigate("/sienna-hearth-set", {
+      state: { product },
+    });
   }
 
   return (
@@ -102,7 +130,7 @@ export default function Index() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <h1 className="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-[#2C1E16]">
+            <h1 className="font-['Playfair_Display'] text-3xl sm:text-4xl md:text-5xl font-bold text-[#2C1E16]">
               Plates & Tableware
             </h1>
           </div>
@@ -117,10 +145,14 @@ export default function Index() {
         <div className="bg-[#F5ECE1] border border-[#E5D7C6] rounded-2xl py-4 flex items-center divide-x divide-[#E5D7C6]">
           {SPECS.map(function (spec) {
             return (
-              <div key={spec.label} className="px-6">
+              <div
+                key={spec.label}
+                className="px-4 sm:px-6 py-2.5 sm:py-0 min-w-0"
+              >
                 <p className="text-[10px] font-bold text-[#8C7A6B] mb-1">
                   {spec.label}
                 </p>
+
                 <p className="text-sm font-semibold text-[#2C1E16]">
                   {spec.value}
                 </p>
@@ -134,6 +166,7 @@ export default function Index() {
         <div className="flex flex-wrap items-center gap-2.5">
           {CATEGORIES.map(function (category) {
             const isActive = selectedCategory === category;
+
             return (
               <button
                 key={category}
@@ -162,17 +195,22 @@ export default function Index() {
       <section className="flex flex-wrap gap-x-[2%] gap-y-8">
         {filteredProducts.map(function (product) {
           const colorsList = product.colors || [];
-          const isSaved = wishlistIds.includes(String(product.id));
+
+          const isSaved = wishlistIds.includes(
+            String(product.id)
+          );
 
           return (
             <article
               key={product.id}
               className="w-full md:w-[48%] lg:w-[32%] bg-white border border-[#EDE2D5] rounded-2xl overflow-hidden flex flex-col justify-between"
             >
-              <div className="relative h-60 bg-[#F3E9DD] group overflow-hidden">
-                <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-white text-[#2C1E16] text-[10px] font-bold">
-                  {product.badge}
-                </span>
+              <div className="relative h-56 sm:h-60 bg-[#F3E9DD] group overflow-hidden">
+                {product.badge && (
+                  <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-white text-[#2C1E16] text-[10px] font-bold max-w-[calc(100%-5rem)] truncate">
+                    {product.badge}
+                  </span>
+                )}
 
                 <button
                   type="button"
@@ -196,6 +234,7 @@ export default function Index() {
                 <h3 className="font-['Playfair_Display'] text-lg font-bold text-[#2C1E16]">
                   {product.name}
                 </h3>
+
                 <span className="text-sm font-bold text-[#9E3F1E]">
                   {product.price + "₪"}
                 </span>

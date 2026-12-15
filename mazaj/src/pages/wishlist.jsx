@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../hooks/useCart";
@@ -44,19 +43,27 @@ const DEFAULT_WISHLIST_ITEMS = [
 ];
 
 function resolveImg(src, fallback = "/img/about.png") {
-  const raw = src || fallback;
+  const raw = String(src || fallback);
 
-  if (raw.startsWith("http") || raw.startsWith("data:")) {
+  if (
+    raw.startsWith("http") ||
+    raw.startsWith("data:") ||
+    raw.startsWith("blob:")
+  ) {
     return raw;
   }
 
-  const withSlash = raw.startsWith("/") ? raw : `/${raw}`;
+  const path = raw.startsWith("/")
+    ? raw
+    : raw.startsWith("img/")
+      ? `/${raw}`
+      : `/img/${raw}`;
 
-  const inImg = withSlash.startsWith("/img/")
-    ? withSlash
-    : `/img/${withSlash.replace(/^\/+/, "")}`;
-
-  return encodeURI(inImg);
+  try {
+    return encodeURI(decodeURI(path));
+  } catch {
+    return encodeURI(path);
+  }
 }
 
 function readStoredWishlist(key) {
@@ -65,7 +72,9 @@ function readStoredWishlist(key) {
       localStorage.getItem(key) || "[]"
     );
 
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed)
+      ? parsed.filter((item) => item && item.id != null)
+      : [];
   } catch {
     return [];
   }
@@ -79,7 +88,7 @@ function mergeWishlistItems(...lists) {
     if (!Array.isArray(list)) continue;
 
     for (const item of list) {
-      if (!item) continue;
+      if (!item || item.id == null) continue;
 
       const id = String(item.id);
 
@@ -127,16 +136,22 @@ export default function Wishlist({ items, removeItem }) {
     setRemovedIds((prev) => [...prev, targetId]);
 
     setLocalItems((prev) =>
-      prev.filter((item) => String(item.id) !== targetId)
+      prev.filter(
+        (item) => String(item.id) !== targetId
+      )
     );
 
     setSavedItems((prev) =>
-      prev.filter((item) => String(item.id) !== targetId)
+      prev.filter(
+        (item) => String(item.id) !== targetId
+      )
     );
 
     for (const key of WISHLIST_KEYS) {
       try {
-        if (localStorage.getItem(key) === null) continue;
+        if (localStorage.getItem(key) === null) {
+          continue;
+        }
 
         const updatedItems = readStoredWishlist(key).filter(
           (item) => String(item.id) !== targetId
@@ -147,7 +162,7 @@ export default function Wishlist({ items, removeItem }) {
           JSON.stringify(updatedItems)
         );
       } catch {
-        // Keep the page working if storage is unavailable.
+        // Keep working if localStorage is unavailable.
       }
     }
   }
@@ -160,15 +175,15 @@ export default function Wishlist({ items, removeItem }) {
           .trim()
       ) || 0;
 
-    const cleanImg = resolveImg(
+    const productImg = resolveImg(
       product.image || product.imgSrc || product.img
     );
 
     addToCart(
       {
         ...product,
-        image: cleanImg,
-        imgSrc: cleanImg,
+        image: productImg,
+        imgSrc: productImg,
         price: cleanPrice,
         glaze: product.glaze || "Standard",
         size: product.size || "Standard",
@@ -176,15 +191,19 @@ export default function Wishlist({ items, removeItem }) {
       1
     );
 
-    setMessage("Added " + product.name + " to Bag!");
+    setMessage(
+      "Added " + product.name + " to Bag!"
+    );
 
-    setTimeout(() => setMessage(""), 3000);
+    setTimeout(() => {
+      setMessage("");
+    }, 3000);
   }
 
   return (
-    <main className="max-w-6xl mx-auto px-6 py-10">
+    <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
       {message !== "" && (
-        <div className="fixed bottom-6 right-6 bg-[#2C1E16] text-white px-6 py-3 rounded-xl">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 bg-[#2C1E16] text-white px-6 py-3 rounded-xl text-center sm:text-left">
           {message}
         </div>
       )}
@@ -198,8 +217,8 @@ export default function Wishlist({ items, removeItem }) {
         </Link>
       </div>
 
-      <div className="flex justify-between items-center mb-[25px]">
-        <p className="font-serif font-bold text-[#2C1E16] text-[36px]">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 mb-6 sm:mb-[25px]">
+        <p className="font-serif font-bold text-[#2C1E16] text-2xl sm:text-[36px]">
           Saved Wishlist
         </p>
 
@@ -209,7 +228,7 @@ export default function Wishlist({ items, removeItem }) {
       </div>
 
       {activeItems.length === 0 ? (
-        <p className="text-center text-[#6E5D55] text-base sm:text-[20px] py-12 sm:py-16">
+        <p className="text-center text-[#6E5D55] text-lg sm:text-[20px] py-16">
           Your wishlist is currently empty.
         </p>
       ) : (
@@ -218,8 +237,9 @@ export default function Wishlist({ items, removeItem }) {
             const displayPrice =
               typeof item.price === "number"
                 ? `${item.price.toFixed(2)} ₪`
-                : String(item.price).replace(/[₪$]/g, "").trim() +
-                  " ₪";
+                : String(item.price)
+                    .replace(/[₪$]/g, "")
+                    .trim() + " ₪";
 
             const imgSrc = resolveImg(
               item.image || item.imgSrc || item.img
@@ -254,19 +274,20 @@ export default function Wishlist({ items, removeItem }) {
                   <button
                     type="button"
                     onClick={() => handleRemove(item.id)}
+                    aria-label={`Remove ${item.name} from wishlist`}
                     className="absolute top-3 right-3 bg-white rounded-full w-11 h-11 sm:w-14 sm:h-14 flex justify-center items-center text-xl sm:text-[26px] cursor-pointer hover:bg-[#FCEEE8] shadow-xs"
                   >
                     ♡
                   </button>
                 </div>
 
-                <div className="flex flex-col gap-[6px]">
-                  <p className="text-[#2C1E16] font-bold text-[30px]">
+                <div className="flex flex-col gap-[6px] min-w-0">
+                  <p className="text-[#2C1E16] font-bold text-xl sm:text-[30px]">
                     {item.name}
                   </p>
 
-                  <div className="flex justify-between items-center">
-                    <p className="text-[#6E5D55] text-[20px]">
+                  <div className="flex justify-between items-center gap-2">
+                    <p className="text-[#6E5D55] text-base sm:text-[20px]">
                       {displayPrice}
                     </p>
 

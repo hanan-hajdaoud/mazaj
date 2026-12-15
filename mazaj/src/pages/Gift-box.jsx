@@ -297,7 +297,7 @@ export default function GiftBox({ onAddToBag }) {
               </button>
 
               {addedToBag && (
-                <p className="text-xs font-semibold text-espresso bg-white border border-[#EAD7CC] rounded-xl p-3 text-center break-words">
+                <p className="text-xs font-semibold text-espresso bg-white border border-[#EAD7CC] rounded-xl p-3 text-center wrap-break-words">
                   Added to bag: {selectedScents.join(" + ")} (
                   {activeRibbon.label} ribbon)
                 </p>
