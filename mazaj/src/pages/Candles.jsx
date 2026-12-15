@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { useCart } from "../hooks/useCart";
+
+const WISHLIST_KEY = "mazaj_wishlist_items_v1";
 
 const SCENT_FILTERS = [
   "All Scents",
@@ -81,12 +83,58 @@ const parsePrice = (priceVal) => {
   return Number(String(priceVal).replace(/[^\d.]/g, "")) || 0;
 };
 
-function Candles({ onAddToBag, onSelectCandle }) {
+function readWishlistStorage() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeWishlistStorage(items) {
+  try {
+    localStorage.setItem(WISHLIST_KEY, JSON.stringify(items));
+    window.dispatchEvent(new Event("mazaj-wishlist-updated"));
+  } catch {
+    
+  }
+}
+
+function Candles({ onAddToBag, onSelectCandle, items, onToggleWishlist }) {
   const [selectedScent, setSelectedScent] = useState("All Scents");
   const [addedId, setAddedId] = useState("");
+  const [likedIds, setLikedIds] = useState(() => {
+    const source = Array.isArray(items) ? items : readWishlistStorage();
+    return source
+      .map((entry) => (typeof entry === "string" ? entry : entry?.id))
+      .filter(Boolean)
+      .map(String);
+  });
+
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { addToCart } = useCart();
+
+  useEffect(() => {
+    const syncLikedIds = () => {
+      const source = Array.isArray(items) ? items : readWishlistStorage();
+      const ids = source
+        .map((entry) => (typeof entry === "string" ? entry : entry?.id))
+        .filter(Boolean)
+        .map(String);
+      setLikedIds(ids);
+    };
+
+    syncLikedIds();
+    window.addEventListener("storage", syncLikedIds);
+    window.addEventListener("mazaj-wishlist-updated", syncLikedIds);
+
+    return () => {
+      window.removeEventListener("storage", syncLikedIds);
+      window.removeEventListener("mazaj-wishlist-updated", syncLikedIds);
+    };
+  }, [items]);
 
   const searchQuery = (searchParams.get("search") || "").trim().toLowerCase();
 
@@ -104,6 +152,39 @@ function Candles({ onAddToBag, onSelectCandle }) {
     setSelectedScent(scent);
     if (searchParams.has("search")) {
       setSearchParams({});
+    }
+  };
+
+  const handleToggleHeart = (e, candle) => {
+    e.stopPropagation();
+
+    const candleIdStr = String(candle.id);
+    const alreadyLiked = likedIds.includes(candleIdStr);
+
+    const wishlistItem = {
+      id: candle.id,
+      category: "Scented Candles",
+      name: candle.name,
+      subtitle: `${candle.size} • ${candle.burnTime}`,
+      price: parsePrice(candle.price),
+      image: candle.image,
+      scent: candle.name,
+      size: candle.size,
+    };
+
+    const currentSaved = readWishlistStorage();
+    const nextSaved = alreadyLiked
+      ? currentSaved.filter((entry) => String(entry?.id) !== candleIdStr)
+      : [
+          wishlistItem,
+          ...currentSaved.filter((entry) => String(entry?.id) !== candleIdStr),
+        ];
+
+    writeWishlistStorage(nextSaved);
+    setLikedIds(nextSaved.map((entry) => String(entry.id)));
+
+    if (typeof onToggleWishlist === "function") {
+      onToggleWishlist(wishlistItem, !alreadyLiked);
     }
   };
 
@@ -213,66 +294,99 @@ function Candles({ onAddToBag, onSelectCandle }) {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-              {visibleCandles.map((candle) => (
-                <article
-                  key={candle.id}
-                  onClick={() => handleCardSelect(candle.id)}
-                  className="bg-[#FBF1EB] rounded-2xl overflow-hidden border border-[#EAD7CC] hover:-translate-y-1.5 hover:shadow-md transition duration-300 cursor-pointer flex flex-col justify-between min-w-0"
-                >
-                  <div>
-                    <div className="relative h-56 sm:h-64 bg-[#E6D5C8]">
-                      <span className="absolute top-3 left-3 bg-white/90 text-[#2C1E16] text-[11px] font-semibold px-3 py-1 rounded-full">
-                        {candle.burnTime}
-                      </span>
-                      <img
-                        src={candle.image}
-                        alt={candle.alt}
-                        className={`w-full h-full object-cover ${candle.objectPosition || "object-center"}`}
-                      />
-                    </div>
-                    <div className="p-4 sm:p-5 pb-2">
-                      <div className="flex items-start justify-between gap-2 mb-1">
-                        <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#2C1E16] min-w-0">
-                          {candle.name}
-                        </h3>
-                        <span className="font-semibold text-[#2C1E16] shrink-0">
-                          {candle.price}
-                        </span>
-                      </div>
-                      <p className="text-xs text-[#6E5649] mb-3">
-                        {candle.notes}
-                      </p>
-                    </div>
-                  </div>
+              {visibleCandles.map((candle) => {
+                const isLiked = likedIds.includes(String(candle.id));
 
-                  <div className="px-4 sm:px-5 pb-4 sm:pb-5">
-                    <div className="flex flex-wrap items-center justify-between pt-3 border-t border-[#EAD7CC] gap-2">
-                      <div className="flex items-center gap-2 sm:gap-3">
-                        <span className="text-xs text-[#6E5649]">
-                          {candle.size}
+                return (
+                  <article
+                    key={candle.id}
+                    onClick={() => handleCardSelect(candle.id)}
+                    className="bg-[#FBF1EB] rounded-2xl overflow-hidden border border-[#EAD7CC] hover:-translate-y-1.5 hover:shadow-md transition duration-300 cursor-pointer flex flex-col justify-between min-w-0"
+                  >
+                    <div>
+                      <div className="relative h-56 sm:h-64 bg-[#E6D5C8]">
+                        <span className="absolute top-3 left-3 z-10 bg-white/90 text-[#2C1E16] text-[11px] font-semibold px-3 py-1 rounded-full">
+                          {candle.burnTime}
                         </span>
-                        <Link
-                          to={`/candle-details/${candle.id}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="text-xs font-semibold text-[#9E4722] hover:underline"
+
+                        <button
+                          type="button"
+                          aria-label={
+                            isLiked
+                              ? `Remove ${candle.name} from wishlist`
+                              : `Add ${candle.name} to wishlist`
+                          }
+                          aria-pressed={isLiked}
+                          onClick={(e) => handleToggleHeart(e, candle)}
+                          className={`absolute top-3 right-3 z-10 w-9 h-9 rounded-full flex items-center justify-center shadow-xs transition cursor-pointer ${
+                            isLiked
+                              ? "bg-[#9E4722] text-white"
+                              : "bg-white text-[#2C1E16] hover:bg-[#FCEEE8]"
+                          }`}
                         >
-                          Details →
-                        </Link>
+                          <svg
+                            viewBox="0 0 24 24"
+                            className="w-4 h-4"
+                            fill={isLiked ? "currentColor" : "none"}
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                          </svg>
+                        </button>
+
+                        <img
+                          src={candle.image}
+                          alt={candle.alt}
+                          className={`w-full h-full object-cover ${candle.objectPosition || "object-center"}`}
+                        />
                       </div>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleAdd(candle);
-                        }}
-                        className="bg-[#EFE0D6] hover:bg-[#9E4722] hover:text-white text-[#2C1E16] text-xs font-semibold px-3.5 sm:px-4 py-2 rounded-lg transition cursor-pointer shrink-0"
-                      >
-                        {addedId === candle.id ? "✓ Added" : "🛍️ Add to Bag"}
-                      </button>
+                      <div className="p-4 sm:p-5 pb-2">
+                        <div className="flex items-start justify-between gap-2 mb-1">
+                          <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#2C1E16] min-w-0">
+                            {candle.name}
+                          </h3>
+                          <span className="font-semibold text-[#2C1E16] shrink-0">
+                            {candle.price}
+                          </span>
+                        </div>
+                        <p className="text-xs text-[#6E5649] mb-3">
+                          {candle.notes}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+
+                    <div className="px-4 sm:px-5 pb-4 sm:pb-5">
+                      <div className="flex flex-wrap items-center justify-between pt-3 border-t border-[#EAD7CC] gap-2">
+                        <div className="flex items-center gap-2 sm:gap-3">
+                          <span className="text-xs text-[#6E5649]">
+                            {candle.size}
+                          </span>
+                          <Link
+                            to={`/candle-details/${candle.id}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-xs font-semibold text-[#9E4722] hover:underline"
+                          >
+                            Details →
+                          </Link>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleAdd(candle);
+                          }}
+                          className="bg-[#EFE0D6] hover:bg-[#9E4722] hover:text-white text-[#2C1E16] text-xs font-semibold px-3.5 sm:px-4 py-2 rounded-lg transition cursor-pointer shrink-0"
+                        >
+                          {addedId === candle.id ? "✓ Added" : "🛍️ Add to Bag"}
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           )}
         </div>
