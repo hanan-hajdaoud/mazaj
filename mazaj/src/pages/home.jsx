@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 
@@ -12,11 +13,28 @@ function resolveImg(src, fallback = "/img/about.png") {
 
 export default function Home({
   goToPage,
-  category,
-  setCategory,
-  search,
-  setSearch,
+  category: parentCategory,
+  setCategory: parentSetCategory,
+  search: parentSearch,
+  setSearch: parentSetSearch,
 }) {
+  const [localCategory, setLocalCategory] = useState("All");
+  const [localSearch, setLocalSearch] = useState("");
+
+  const hasParentCategory =
+    typeof parentSetCategory === "function" &&
+    typeof parentCategory === "string";
+
+  const hasParentSearch =
+    typeof parentSetSearch === "function" &&
+    typeof parentSearch === "string";
+
+  const category = hasParentCategory ? parentCategory : localCategory;
+  const setCategory = hasParentCategory ? parentSetCategory : setLocalCategory;
+
+  const search = hasParentSearch ? parentSearch : localSearch;
+  const setSearch = hasParentSearch ? parentSetSearch : setLocalSearch;
+
   const { user, login, logout } = useAuth();
 
   const [cart, setCart] = useState([]);
@@ -151,9 +169,11 @@ export default function Home({
     const result = [];
     for (let i = 0; i < products.length; i++) {
       const product = products[i];
+
       const matchName = (product.name || "")
         .toLowerCase()
         .includes((search || "").toLowerCase());
+
       const matchCategory =
         category === "All" || product.category === category;
 
@@ -334,7 +354,9 @@ export default function Home({
         >
           <p className="font-bold">Cart: {cart.length} items</p>
 
-          <p className="font-bold text-[#A33E19]">Total: ₪{calculateTotal()}</p>
+          <p className="font-bold text-[#A33E19]">
+            Total: ₪{calculateTotal()}
+          </p>
 
           <button
             type="button"
@@ -403,7 +425,9 @@ export default function Home({
           />
 
           <div className="min-w-0">
-            <p className="text-[#A33E19] font-bold mb-3 text-sm">OUR STORY</p>
+            <p className="text-[#A33E19] font-bold mb-3 text-sm">
+              OUR STORY
+            </p>
 
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold mb-4">
               Made for your Mood
@@ -466,6 +490,7 @@ export default function Home({
           <h2 className="text-xl sm:text-2xl font-bold text-[#3D251B] text-center mb-2">
             Leave Your Details
           </h2>
+
           <p className="text-xs sm:text-sm text-[#3D251B]/75 text-center mb-6">
             Add your name and email and click submit.
           </p>
@@ -475,6 +500,7 @@ export default function Home({
               <span className="break-all">
                 Signed in as <strong>{user.name}</strong> ({user.email})
               </span>
+
               <button
                 type="button"
                 onClick={() => {
@@ -496,6 +522,7 @@ export default function Home({
               >
                 Name
               </label>
+
               <input
                 id="home-details-name"
                 type="text"
@@ -517,6 +544,7 @@ export default function Home({
               >
                 Email
               </label>
+
               <input
                 id="home-details-email"
                 type="email"
