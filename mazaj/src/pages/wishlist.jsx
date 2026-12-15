@@ -80,9 +80,9 @@ export default function Wishlist({ items, removeItem }) {
   }
 
   return (
-    <main className="max-w-6xl mx-auto px-6 py-10">
+    <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
       {message !== "" && (
-        <div className="fixed bottom-6 right-6 bg-[#2C1E16] text-white px-6 py-3 rounded-xl">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 bg-[#2C1E16] text-white text-xs sm:text-sm px-4 sm:px-6 py-3 rounded-xl shadow-md text-center sm:text-left">
           {message}
         </div>
       )}
@@ -90,25 +90,27 @@ export default function Wishlist({ items, removeItem }) {
       <div className="mb-3">
         <Link
           to="/account"
-          className="text-sm text-[#2C1E16] hover:text-[#A23E18]"
+          className="text-xs sm:text-sm text-[#2C1E16] hover:text-[#A23E18]"
         >
           ← Account
         </Link>
       </div>
 
-      <div className="flex justify-between items-center mb-[25px]">
-        <p className="font-serif font-bold text-[#2C1E16] text-[36px]">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1.5 mb-6 sm:mb-[25px]">
+        <p className="font-serif font-bold text-[#2C1E16] text-2xl sm:text-3xl md:text-[36px]">
           Saved Wishlist
         </p>
-        <p className="text-[#6E5D55] text-[14px]">Curated for your table</p>
+        <p className="text-[#6E5D55] text-xs sm:text-[14px]">
+          Curated for your table
+        </p>
       </div>
 
       {activeItems.length === 0 ? (
-        <p className="text-center text-[#6E5D55] text-[20px] py-16">
+        <p className="text-center text-[#6E5D55] text-base sm:text-[20px] py-12 sm:py-16">
           Your wishlist is currently empty.
         </p>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-[30px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-[30px]">
           {activeItems.map(function (item) {
             const displayPrice =
               typeof item.price === "number"
@@ -118,35 +120,39 @@ export default function Wishlist({ items, removeItem }) {
             return (
               <div
                 key={item.id}
-                className="flex flex-col bg-white rounded-xl p-[20px] gap-[20px]"
+                className="flex flex-col bg-white rounded-xl p-4 sm:p-[20px] gap-4 sm:gap-[20px] min-w-0"
               >
                 <div className="relative">
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="rounded-xl object-cover w-full h-[400px]"
+                    className="rounded-xl object-cover w-full h-64 sm:h-80 md:h-[400px]"
                   />
                   <button
+                    type="button"
                     onClick={function () {
                       handleRemove(item.id);
                     }}
-                    className="absolute top-3 right-3 bg-white rounded-full w-14 h-14 flex justify-center items-center text-[26px] cursor-pointer hover:bg-[#FCEEE8]"
+                    className="absolute top-3 right-3 bg-white rounded-full w-11 h-11 sm:w-14 sm:h-14 flex justify-center items-center text-xl sm:text-[26px] cursor-pointer hover:bg-[#FCEEE8] shadow-xs"
                   >
                     ♡
                   </button>
                 </div>
 
-                <div className="flex flex-col gap-[6px]">
-                  <p className="text-[#2C1E16] font-bold text-[30px]">
+                <div className="flex flex-col gap-[6px] min-w-0">
+                  <p className="text-[#2C1E16] font-bold text-xl sm:text-2xl md:text-[30px] leading-snug">
                     {item.name}
                   </p>
-                  <div className="flex justify-between items-center">
-                    <p className="text-[#6E5D55] text-[20px]">{displayPrice}</p>
+                  <div className="flex flex-wrap justify-between items-center gap-2 mt-1">
+                    <p className="text-[#6E5D55] text-base sm:text-[20px]">
+                      {displayPrice}
+                    </p>
                     <button
+                      type="button"
                       onClick={function () {
                         handleAddToBag(item);
                       }}
-                      className="text-[#A23E18] font-medium text-[16px] hover:underline cursor-pointer"
+                      className="text-[#A23E18] font-medium text-sm sm:text-[16px] hover:underline cursor-pointer shrink-0"
                     >
                       Add to Bag
                     </button>

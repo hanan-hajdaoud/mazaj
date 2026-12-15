@@ -110,7 +110,7 @@ export default function MugDetails({ productId: propProductId }) {
 
   if (loading) {
     return (
-      <main className="max-w-6xl mx-auto px-6 py-10">
+      <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
         <p className="text-sm text-[#6E6259] py-12 text-center">
           Loading product details...
         </p>
@@ -120,7 +120,7 @@ export default function MugDetails({ productId: propProductId }) {
 
   if (error || !product) {
     return (
-      <main className="max-w-6xl mx-auto px-6 py-10">
+      <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
         <p className="text-sm text-red-600 py-12 text-center">
           {error || "Product not found."}
         </p>
@@ -198,8 +198,8 @@ export default function MugDetails({ productId: propProductId }) {
   const totalPrice = (product.price || 0) * qty;
 
   return (
-    <main className="max-w-6xl mx-auto px-6 py-10">
-      <div className="flex items-center justify-between mb-6 text-sm">
+    <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-5 sm:mb-6 text-xs sm:text-sm">
         <Link
           to="/mugs"
           className="inline-flex items-center gap-1.5 text-[#3b2314] hover:text-[#9c5a3c] transition-colors"
@@ -216,26 +216,25 @@ export default function MugDetails({ productId: propProductId }) {
           <span>→</span>
         </Link>
       </div>
-      <section className="spotlight-section bg-[#F6EFE9] border border-[#EDE3DA] rounded-3xl p-6 md:p-10">
-        <p className="section-subtitle text-[11px] font-semibold tracking-wider text-[#9A4728] uppercase mb-6">
-          02/FEATURED SPOTLIGHT ــــــSignature Studio Piece
+      <section className="spotlight-section bg-[#F6EFE9] border border-[#EDE3DA] rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10">
+        <p className="section-subtitle text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#9A4728] uppercase mb-4 sm:mb-6 leading-relaxed">
+          02/FEATURED SPOTLIGHT ــــــ Signature Studio Piece
         </p>
-        <div className="spotlight-layout grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start ">
-          <div className="spotlight-gallery">
-            <div className="main-image-box relative rounded-2xl overflow-hidden bg-white mb-4 ">
-              <span className="batch-badge absolute top-4 left-4 bg-white/95 text-[#2C221E] text-[11px] font-medium px-3 py-1 rounded-full border border-[#EAE0D6]">
+        <div className="spotlight-layout grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 md:gap-12 items-start">
+          <div className="spotlight-gallery min-w-0">
+            <div className="main-image-box relative rounded-2xl overflow-hidden bg-white mb-3 sm:mb-4">
+              <span className="batch-badge absolute top-3 left-3 sm:top-4 sm:left-4 bg-white/95 text-[#2C221E] text-[10px] sm:text-[11px] font-medium px-2.5 sm:px-3 py-1 rounded-full border border-[#EAE0D6] max-w-[calc(100%-1.5rem)] truncate">
                 {product.badge || "Batch #42 . Signed by Maker"}
               </span>
 
               <img
-                className="main-product-image w-full h-96 object-cover"
+                className="main-product-image w-full h-72 sm:h-80 md:h-96 object-cover"
                 src={activeImageSrc}
                 alt={activeImageAlt}
-                width="500"
               />
             </div>
 
-            <div className="thumbnail-list grid grid-cols-4 gap-3">
+            <div className="thumbnail-list grid grid-cols-4 gap-2 sm:gap-3">
               {thumbnails.map((thumb, index) => {
                 const isSelected = index === activeThumbIndex;
                 return (
@@ -250,14 +249,13 @@ export default function MugDetails({ productId: propProductId }) {
                     }`}
                   >
                     <img
-                      className={`thumbnail-image w-full h-20 object-cover rounded-xl border cursor-pointer ${
+                      className={`thumbnail-image w-full h-16 sm:h-20 object-cover rounded-xl border cursor-pointer ${
                         isSelected
                           ? "border-2 border-[#9A4728]"
                           : "border-[#E6DCD3] hover:border-[#9A4728]"
                       }`}
                       src={thumb.src}
                       alt={thumb.alt}
-                      width="500"
                     />
                   </button>
                 );
@@ -265,33 +263,33 @@ export default function MugDetails({ productId: propProductId }) {
             </div>
           </div>
 
-          <div className="spotlight-details flex flex-col justify-between">
-            <div className="spotlight-title-row flex items-baseline justify-between gap-4 mb-3 ">
-              <h1 className="font-serif-title text-3xl md:text-4xl fon-normal text-[#2C221E]">
+          <div className="spotlight-details flex flex-col justify-between min-w-0">
+            <div className="spotlight-title-row flex flex-wrap items-baseline justify-between gap-2 sm:gap-4 mb-3">
+              <h1 className="font-serif-title text-2xl sm:text-3xl md:text-4xl font-normal text-[#2C221E] min-w-0">
                 {product.name}
               </h1>
-              <span className="spotlight-price text-xl font-medium text-[#9A4728]">
+              <span className="spotlight-price text-lg sm:text-xl font-medium text-[#9A4728] shrink-0">
                 {product.price + "₪"}
               </span>
             </div>
 
-            <p className="spotlight-description text-xs md:text-sm leading-relaxed text-[#6E6259] mb-6">
-              Our Flagship everyday vessel.Thrown with a generous belly
-              <br /> to concentrate aroma and a tapered lip for effortless
-              <br /> sipping.Fried to Cone 6 for lasting durability
+            <p className="spotlight-description text-xs sm:text-sm leading-relaxed text-[#6E6259] mb-6">
+              Our Flagship everyday vessel. Thrown with a generous belly to
+              concentrate aroma and a tapered lip for effortless sipping. Fired
+              to Cone 6 for lasting durability.
             </p>
 
             <div className="glaze-selector mb-6">
-              <div className="glaze-header flex items-center justify-between text-xs mb-3">
+              <div className="glaze-header flex items-center justify-between gap-2 text-xs mb-3">
                 <span className="glaze-lable font-semibold text-[#2C221E]">
                   Glaze
                 </span>
-                <span className="selected-glaze-name text-[#7A6F67]">
+                <span className="selected-glaze-name text-[#7A6F67] truncate">
                   {activeGlaze}
                 </span>
               </div>
 
-              <div className="glaze-options flex items-center gap-3">
+              <div className="glaze-options flex flex-wrap items-center gap-3">
                 {glazeOptions.map((option) => {
                   const isChosen = activeGlaze === option.name;
                   return (
@@ -303,7 +301,7 @@ export default function MugDetails({ productId: propProductId }) {
                       onClick={() => handleSelectGlaze(option.name)}
                       className={`glaze-swatch w-7 h-7 rounded-full ${
                         option.swatchClass
-                      } text-transparent overflow-hidden transition ${
+                      } text-transparent overflow-hidden transition cursor-pointer ${
                         isChosen
                           ? "ring-2 ring-offset-2 ring-offset-[#F6EFE9] ring-[#9A4728]"
                           : "hover:scale-105"
@@ -316,8 +314,8 @@ export default function MugDetails({ productId: propProductId }) {
               </div>
             </div>
 
-            <div className="specs-card bg-white border border-[#EDE3DA] rounded-2xl p-5 mb-6 grid grid-cols-2 gap-x-6 gap-y-4">
-              <div className="spec-item">
+            <div className="specs-card bg-white border border-[#EDE3DA] rounded-2xl p-4 sm:p-5 mb-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+              <div className="spec-item min-w-0">
                 <span className="spec-label block text-[10px] font-semibold tracking-wider text-[#9E9289] uppercase mb-1">
                   CAPACITY
                 </span>
@@ -326,16 +324,16 @@ export default function MugDetails({ productId: propProductId }) {
                 </p>
               </div>
 
-              <div className="spec-item">
-                <span className="space-label block text-[10px] font-semibold tracking-wider text-[#9E9289] uppercase mb-1 ">
+              <div className="spec-item min-w-0">
+                <span className="space-label block text-[10px] font-semibold tracking-wider text-[#9E9289] uppercase mb-1">
                   DIMENSIONS
                 </span>
                 <p className="spec-value text-xs font-medium text-[#2C221E]">
-                  3.75"H x 3.5" W
+                  3.75&quot;H x 3.5&quot; W
                 </p>
               </div>
 
-              <div className="spec-item">
+              <div className="spec-item min-w-0">
                 <span className="space-label block text-[10px] font-semibold tracking-wider text-[#9E9289] uppercase mb-1">
                   CLAY BODY
                 </span>
@@ -344,7 +342,7 @@ export default function MugDetails({ productId: propProductId }) {
                 </p>
               </div>
 
-              <div className="spec-item">
+              <div className="spec-item min-w-0">
                 <span className="space-label block text-[10px] font-semibold tracking-wider text-[#9E9289] uppercase mb-1">
                   CARE
                 </span>
@@ -354,10 +352,10 @@ export default function MugDetails({ productId: propProductId }) {
               </div>
             </div>
 
-            <div className="purchase-bar flex items-center gap-3">
-              <div className="quantity-box bg-white border border-[#E6DCD3] rounded-xl px-3 py-2.5 flex items-center gap-4 text-xs font-medium text-[#2C221E] ">
+            <div className="purchase-bar flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="quantity-box bg-white border border-[#E6DCD3] rounded-xl px-4 py-2.5 flex items-center justify-between sm:justify-center gap-4 text-xs font-medium text-[#2C221E]">
                 <button
-                  className="qty-btn text-[#7A6F67] hover:text-[#2C221E]"
+                  className="qty-btn text-[#7A6F67] hover:text-[#2C221E] px-1 cursor-pointer"
                   type="button"
                   onClick={handleDecreasaQty}
                 >
@@ -365,7 +363,7 @@ export default function MugDetails({ productId: propProductId }) {
                 </button>
                 <span className="qty-value">{qty}</span>
                 <button
-                  className="qty-btn text-[#7A6F67] hover:text-[#2C221E]"
+                  className="qty-btn text-[#7A6F67] hover:text-[#2C221E] px-1 cursor-pointer"
                   type="button"
                   onClick={handleIncreaseQty}
                 >
@@ -374,7 +372,7 @@ export default function MugDetails({ productId: propProductId }) {
               </div>
 
               <button
-                className="add-to-cart-btn flex-1 bg-[#9A4728] text-white text-xs font-medium py-3 px-6 rounded-xl flex items-center justify-center gap-2 hover:bg-[#7E381E]"
+                className="add-to-cart-btn flex-1 bg-[#9A4728] text-white text-xs font-medium py-3 px-6 rounded-xl flex items-center justify-center gap-2 hover:bg-[#7E381E] cursor-pointer"
                 type="button"
                 onClick={() => {
                   handleAddToCart();
@@ -383,7 +381,7 @@ export default function MugDetails({ productId: propProductId }) {
               >
                 {addedFeedback
                   ? `Added (${qty}) ✓`
-                  : `Add to Cart -  ₪${totalPrice}`}
+                  : `Add to Cart - ₪${totalPrice}`}
               </button>
             </div>
           </div>

@@ -130,12 +130,12 @@ export default function SiennaHearthSet({
   }
 
   return (
-    <div className="max-w-6xl mx-4 my-6 md:mx-6 lg:mx-auto md:my-10 space-y-4">
-      <div className="flex items-center justify-between">
+    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-4 overflow-x-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => navigate("/plates")}
-          className="flex items-center gap-2 px-4 py-2 text-[#2C241E] text-sm font-medium cursor-pointer hover:text-[#9c5a3c]"
+          className="flex items-center gap-2 px-2 sm:px-4 py-2 text-[#2C241E] text-xs sm:text-sm font-medium cursor-pointer hover:text-[#9c5a3c]"
           title="Back to Plates"
         >
           <span aria-hidden="true">←</span>
@@ -145,8 +145,8 @@ export default function SiennaHearthSet({
         <button
           type="button"
           onClick={() => navigate("/styling-inspiration")}
-          className="flex items-center gap-2 px-4 py-2 text-[#2C241E] text-sm font-medium cursor-pointer hover:text-[#9c5a3c]"
-          title="Next to Styling Inspiration" 
+          className="flex items-center gap-2 px-2 sm:px-4 py-2 text-[#2C241E] text-xs sm:text-sm font-medium cursor-pointer hover:text-[#9c5a3c]"
+          title="Next to Styling Inspiration"
         >
           <span>Styling Inspiration</span>
           <span aria-hidden="true">→</span>
@@ -154,26 +154,26 @@ export default function SiennaHearthSet({
       </div>
 
       <main className="bg-[#FBF6F0] border border-[#E5D7C6] rounded-2xl md:rounded-3xl overflow-hidden flex flex-col md:flex-row">
-        <section className="relative w-full md:w-1/2 min-h-[260px] md:min-h-[440px] lg:min-h-[520px] group overflow-hidden">
+        <section className="relative w-full md:w-1/2 min-h-[260px] sm:min-h-[340px] md:min-h-[440px] lg:min-h-[520px] group overflow-hidden min-w-0">
           <img
             src={productImage}
             alt={productAlt}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <p className="absolute bottom-3 left-3 md:bottom-4 md:left-4 bg-white/95 text-[#2C241E] text-[11px] md:text-xs font-medium px-3.5 py-2 rounded-full">
+          <p className="absolute bottom-3 left-3 md:bottom-4 md:left-4 bg-white/95 text-[#2C241E] text-[11px] md:text-xs font-medium px-3.5 py-2 rounded-full max-w-[calc(100%-1.5rem)] truncate">
             {productName}
           </p>
         </section>
 
-        <section className="w-full md:w-1/2 p-5 md:p-7 lg:p-10 flex flex-col justify-between gap-6 text-[#2C241E]">
+        <section className="w-full md:w-1/2 p-4 sm:p-5 md:p-7 lg:p-10 flex flex-col justify-between gap-6 text-[#2C241E] min-w-0">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs tracking-wider text-[#7A6A58]">
-              <p>{productBadge}</p>
-              <p className="font-medium">● In Stock • Ready to Ship</p>
+              <p className="min-w-0">{productBadge}</p>
+              <p className="font-medium shrink-0">● In Stock • Ready to Ship</p>
             </div>
 
             <div className="flex flex-wrap items-baseline justify-between gap-2 md:gap-4">
-              <h1 className="text-xl md:text-2xl lg:text-3xl font-semibold">
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-semibold min-w-0">
                 {productName}
               </h1>
               <p className="text-lg md:text-xl font-semibold text-[#C85A32] shrink-0">
@@ -185,15 +185,17 @@ export default function SiennaHearthSet({
               {productDescription}
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 lg:gap-4 pt-2">
-              <section className="bg-white/70 border border-[#E5D7C6] rounded-2xl p-3.5 lg:p-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 lg:gap-4 pt-2">
+              <section className="bg-white/70 border border-[#E5D7C6] rounded-2xl p-3.5 lg:p-4 min-w-0">
                 <h3 className="text-xs font-semibold tracking-wider text-[#7A6A58] mb-1">
                   Dimensions
                 </h3>
-                <p className="text-xs lg:text-sm text-[#3E332A]">{specs.dimensions}</p>
+                <p className="text-xs lg:text-sm text-[#3E332A]">
+                  {specs.dimensions}
+                </p>
               </section>
 
-              <section className="bg-white/70 border border-[#E5D7C6] rounded-2xl p-3.5 lg:p-4">
+              <section className="bg-white/70 border border-[#E5D7C6] rounded-2xl p-3.5 lg:p-4 min-w-0">
                 <h3 className="text-xs font-semibold tracking-wider text-[#7A6A58] mb-1">
                   Care Instructions
                 </h3>
@@ -205,17 +207,17 @@ export default function SiennaHearthSet({
           <div className="space-y-3 pt-2">
             <form
               onSubmit={handleAddToCart}
-              className="flex items-stretch md:items-center gap-3 lg:gap-4"
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 lg:gap-4"
             >
               <label htmlFor="quantity" className="sr-only">
                 Quantity
               </label>
 
-              <div className="flex items-center border border-[#E8D5B0] rounded-xl bg-white overflow-hidden shrink-0">
+              <div className="flex items-center justify-between sm:justify-center border border-[#E8D5B0] rounded-xl bg-white overflow-hidden shrink-0">
                 <button
                   type="button"
                   onClick={decreaseQty}
-                  className="px-3 py-2.5 lg:p-3 text-[#2C241E] hover:bg-[#F3ECE2] transition"
+                  className="px-4 sm:px-3 py-2.5 lg:p-3 text-[#2C241E] hover:bg-[#F3ECE2] transition cursor-pointer"
                 >
                   -
                 </button>
@@ -226,12 +228,12 @@ export default function SiennaHearthSet({
                   value={qty}
                   onChange={changeQty}
                   min="1"
-                  className="w-10 lg:w-12 text-center text-sm font-medium focus:outline-none"
+                  className="w-12 text-center text-sm font-medium focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={increaseQty}
-                  className="px-3 py-2.5 lg:p-3 text-[#2C241E] hover:bg-[#F3ECE2] transition"
+                  className="px-4 sm:px-3 py-2.5 lg:p-3 text-[#2C241E] hover:bg-[#F3ECE2] transition cursor-pointer"
                 >
                   +
                 </button>
@@ -239,7 +241,7 @@ export default function SiennaHearthSet({
 
               <button
                 type="submit"
-                className="flex-1 bg-[#C85A3C] hover:bg-[#9E3F1E] transition text-white text-sm lg:text-base font-medium py-3 px-4 lg:p-4 rounded-xl"
+                className="flex-1 bg-[#C85A3C] hover:bg-[#9E3F1E] transition text-white text-sm lg:text-base font-medium py-3 px-4 lg:p-4 rounded-xl cursor-pointer"
               >
                 Add to Set
               </button>

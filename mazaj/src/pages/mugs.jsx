@@ -99,6 +99,7 @@ export default function Mugs() {
     addToCart(
       {
         ...mug,
+        image: mug.imgSrc,
         glaze: activeGlaze,
       },
       1,
@@ -135,35 +136,34 @@ export default function Mugs() {
   });
 
   const activeFilterClass =
-    "bg-[#2C221E] border-[#2C221E] text-white text-xs px-3 py-1 rounded-full flex items-center gap-1.5";
+    "bg-[#2C221E] border-[#2C221E] text-white text-xs px-3 py-1 rounded-full flex items-center gap-1.5 cursor-pointer";
   const idleFilterClass =
-    "bg-white border border-[#E6DCD3]  text-[#2C221E] text-xs px-3 py-1 rounded-full flex items-center gap-1.5 hover:border-[#9A4728]";
+    "bg-white border border-[#E6DCD3] text-[#2C221E] text-xs px-3 py-1 rounded-full flex items-center gap-1.5 hover:border-[#9A4728] cursor-pointer";
 
   return (
-    <main className="max-w-6xl mx-auto px-6 py-10">
-      <section className="hero-section flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-        <div className="hero-heading">
-          <p className="kicker text-[11px] font-semibold tracking-wider text-[#9A4728] uppercase mb-2">
-            01/SMALL-BATCH DRINKWARE ــــــWheel-Thrown Stoneware
+    <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
+      <section className="hero-section flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-8">
+        <div className="hero-heading min-w-0">
+          <p className="kicker text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#9A4728] uppercase mb-2 leading-relaxed">
+            01/SMALL-BATCH DRINKWARE ــــــ Wheel-Thrown Stoneware
           </p>
-          <h1 className="font-serif-title text-4xl md:text-5xl font-normal text-[#2C221E]">
+          <h1 className="font-serif-title text-3xl sm:text-4xl md:text-5xl font-normal text-[#2C221E]">
             Mugs &amp; Drinkware
           </h1>
         </div>
 
-        <div className="max-w-md text-xs leading-relaxed text-[#6E6259]">
+        <div className="max-w-md text-xs sm:text-sm leading-relaxed text-[#6E6259] min-w-0">
           <p>
             Shaped on the wheel from iron-rich stoneware and finished in
-            <br /> tactile,food-safe glazes.Designed to hold warmth in your
-            palms
-            <br /> through unhurried morning rituals
+            tactile, food-safe glazes. Designed to hold warmth in your palms
+            through unhurried morning rituals.
           </p>
         </div>
       </section>
 
-      <section className="filter-section bg-[#F6EFE9] border border-[#EDE3DA] rounded-2xl p-5 mb-8">
-        <div className="filter-top flex items-center justify-between pb-4 mb-4 border-b border-[#EAE0D6]">
-          <div className="flex items-center gap-2 flex-wrap">
+      <section className="filter-section bg-[#F6EFE9] border border-[#EDE3DA] rounded-2xl p-4 sm:p-5 mb-6 sm:mb-8">
+        <div className="filter-top flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#EAE0D6]">
+          <div className="flex items-center gap-2 flex-wrap min-w-0">
             <h2 className="text-xs font-semibold text-[#2C221E]">
               ☷ Refine Collection
             </h2>
@@ -172,22 +172,22 @@ export default function Mugs() {
               {filteredMugs.length === 1 ? "piece" : "pieces"}
             </span>
             {searchQuery && (
-              <span className="bg-white border border-[#E6DCD3] text-[#2C221E] text-[10px] px-2.5 py-0.5 rounded-full">
+              <span className="bg-white border border-[#E6DCD3] text-[#2C221E] text-[10px] px-2.5 py-0.5 rounded-full break-all">
                 Search: &quot;{searchParams.get("search")}&quot;
               </span>
             )}
           </div>
           <a
             href="#reset-filters"
-            className="reset-link text-[11px] text-[#9A4728] hover:text-[#9A4728] "
+            className="reset-link text-[11px] text-[#9A4728] hover:underline shrink-0"
             onClick={handleResetFilters}
           >
             ↻ Reset Filters
           </a>
         </div>
 
-        <div className="filter-groups grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="filter-group">
+        <div className="filter-groups grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          <div className="filter-group min-w-0">
             <h3 className="text-[10px] font-semibold tracking-wider text-[#8B7F77] uppercase mb-2">
               SIZE
             </h3>
@@ -201,14 +201,13 @@ export default function Mugs() {
                     selectedSize === size ? activeFilterClass : idleFilterClass
                   }
                 >
-                  {" "}
-                  {size}{" "}
+                  {size}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="filter-group">
+          <div className="filter-group min-w-0">
             <h3 className="text-[10px] font-semibold tracking-wider text-[#8B7F77] uppercase mb-2">
               GLAZE
             </h3>
@@ -225,7 +224,7 @@ export default function Mugs() {
                   }
                 >
                   <span
-                    className={`w-2.5 h-2.5 rounded-full ${glaze.dotClass}`}
+                    className={`w-2.5 h-2.5 rounded-full shrink-0 ${glaze.dotClass}`}
                   ></span>
                   {glaze.name}
                 </button>
@@ -233,7 +232,7 @@ export default function Mugs() {
             </div>
           </div>
 
-          <div className="filter-group">
+          <div className="filter-group min-w-0">
             <h3 className="text-[10px] font-semibold tracking-wider text-[#8B7F77] uppercase mb-2">
               HANDLE STYLE
             </h3>
@@ -268,27 +267,26 @@ export default function Mugs() {
           NO mugs match the selected filters.
         </p>
       ) : (
-        <section className="product-grid grid grid-cols-1 md:grid-cols-3 gap-6">
+        <section className="product-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {filteredMugs.map((mug) => {
             const activeGlaze =
               cardGlazes?.[mug.id] || mug.glazeOptions?.[0]?.name;
             return (
               <article
                 key={mug.id}
-                className="product-card bg-white border border-[#EFE7DF] rounded-2xl p-3 flex flex-col justify-between"
+                className="product-card bg-white border border-[#EFE7DF] rounded-2xl p-3 flex flex-col justify-between min-w-0"
               >
                 <div>
                   <div className="product-media relative rounded-xl overflow-hidden mb-3">
                     {mug.badge && (
-                      <span className="product-badge absolute top-3 left-3 bg-[#4A4E3B] text-white text-[10px] font-medium px2.5 py-0.5 rounded-full">
+                      <span className="product-badge absolute top-3 left-3 bg-[#4A4E3B] text-white text-[10px] font-medium px-2.5 py-0.5 rounded-full">
                         {mug.badge}
                       </span>
                     )}
                     <img
                       src={mug.imgSrc}
                       alt={mug.name}
-                      width="300"
-                      className="w-full h-64 object-cover"
+                      className="w-full h-56 sm:h-64 object-cover"
                     />
                     <div className="glaze-dots absolute bottom-3 right-3 bg-white/90 px-2 py-1 rounded-full flex items-center gap-1.5">
                       {mug.glazeOptions?.map((option) => {
@@ -313,11 +311,11 @@ export default function Mugs() {
                     </div>
                   </div>
 
-                  <div className="product=header flex items-center justify-between px-1">
-                    <h3 className="font-serif-title text-base font-medium text-[#2C221E]">
+                  <div className="product-header flex items-start justify-between gap-2 px-1">
+                    <h3 className="font-serif-title text-base font-medium text-[#2C221E] min-w-0">
                       {mug.name}
                     </h3>
-                    <span className="product-price text-sm font-semibold text-[#2C221E]">
+                    <span className="product-price text-sm font-semibold text-[#2C221E] shrink-0">
                       {mug.price + "₪"}
                     </span>
                   </div>
@@ -327,7 +325,7 @@ export default function Mugs() {
                   </p>
                 </div>
 
-                <div className="product-footer flex items-center justify-between pt-3 px-1 border-t">
+                <div className="product-footer flex items-center justify-between gap-2 pt-3 px-1 border-t">
                   <Link
                     to={`/mug-details/${mug.id}`}
                     className="text-xs font-medium text-[#9A4728] hover:underline"
@@ -336,7 +334,7 @@ export default function Mugs() {
                   </Link>
 
                   <button
-                    className="quick-add-btn bg-[#F5EDE4] text-xs font-medium px-3 py-1 rounded-md hover:bg-[#2C221E] hover:text-white"
+                    className="quick-add-btn bg-[#F5EDE4] text-xs font-medium px-3 py-1.5 rounded-md hover:bg-[#2C221E] hover:text-white cursor-pointer"
                     type="button"
                     onClick={() => handleQuickAdd(mug, activeGlaze)}
                   >

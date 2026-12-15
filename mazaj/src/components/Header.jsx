@@ -30,16 +30,16 @@ export default function Header() {
   };
 
   return (
-    <header className="w-full bg-[#fdf6f2] border-b border-[#f2e4dc] sticky top-0 z-40">
-      <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+    <header className="w-full overflow-x-hidden bg-[#fdf6f2] border-b border-[#f2e4dc] sticky top-0 z-40">
+      <div className="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-3 sm:gap-4 min-w-0">
         <Link
           to="/"
-          className="font-serif text-xl font-semibold tracking-wide text-[#3b2314]"
+          className="font-serif text-lg sm:text-xl font-semibold tracking-wide text-[#3b2314] shrink-0"
         >
           MAZAJ
         </Link>
 
-        <nav className="flex flex-wrap items-center gap-4 text-sm text-[#4a3222]">
+        <nav className="flex flex-wrap items-center gap-2.5 sm:gap-4 text-xs sm:text-sm text-[#4a3222] min-w-0">
           <Link to="/" className="hover:text-[#9c5a3c] transition-colors">
             Home
           </Link>
@@ -63,10 +63,10 @@ export default function Header() {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="w-full lg:w-auto flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
           <form
             onSubmit={handleSearchSubmit}
-            className="flex items-center gap-1"
+            className="flex items-center gap-1 flex-1 sm:flex-initial min-w-0"
           >
             <input
               type="text"
@@ -74,21 +74,21 @@ export default function Header() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search products..."
               aria-label="Search products"
-              className="px-3 py-1.5 text-sm rounded-lg border border-[#e0cbbd] bg-white text-[#3b2314] focus:outline-none focus:border-[#9c5a3c]"
+              className="w-full sm:w-44 md:w-56 min-w-0 px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-[#e0cbbd] bg-white text-[#3b2314] focus:outline-none focus:border-[#9c5a3c]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={handleClearSearch}
                 title="Clear search"
-                className="px-2 py-1.5 text-xs rounded-lg border border-[#e0cbbd] bg-white text-[#6e5241] hover:bg-[#f7ece5]"
+                className="px-2 py-1.5 text-xs rounded-lg border border-[#e0cbbd] bg-white text-[#6e5241] hover:bg-[#f7ece5] shrink-0"
               >
                 ✕
               </button>
             )}
             <button
               type="submit"
-              className="px-3 py-1.5 text-sm rounded-lg bg-[#3b2314] text-white hover:bg-[#573520] transition-colors cursor-pointer"
+              className="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm rounded-lg bg-[#3b2314] text-white hover:bg-[#573520] transition-colors cursor-pointer shrink-0"
             >
               Search
             </button>
@@ -96,22 +96,22 @@ export default function Header() {
 
           <Link
             to="/wishlist"
-            className="px-2.5 py-1.5 text-sm rounded-lg border border-[#ead8cd] hover:bg-[#f7ece5] text-[#3b2314]"
+            className="px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-[#ead8cd] hover:bg-[#f7ece5] text-[#3b2314] shrink-0"
           >
             Wishlist
           </Link>
 
           <Link
             to="/account"
-            className="px-2.5 py-1.5 text-sm rounded-lg border border-[#ead8cd] hover:bg-[#f7ece5] text-[#3b2314]"
+            className="px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-[#ead8cd] hover:bg-[#f7ece5] text-[#3b2314] shrink-0"
           >
             Account
           </Link>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 shrink-0">
             <Link
               to="/cart"
-              className="relative flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg bg-[#9c5a3c] text-white hover:bg-[#82492f] transition-colors"
+              className="relative flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-[#9c5a3c] text-white hover:bg-[#82492f] transition-colors"
             >
               <span>Cart</span>
               <span

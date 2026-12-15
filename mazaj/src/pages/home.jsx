@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
 
 export default function Mugs({
   goToPage,
@@ -7,6 +8,7 @@ export default function Mugs({
   search,
   setSearch
 }) {
+  const { user, login, logout } = useAuth();
 
   const [cart, setCart] = useState([]);
   const [reviewIndex, setReviewIndex] = useState(0);
@@ -17,7 +19,13 @@ export default function Mugs({
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
+    if (!cleanName || !cleanEmail) return;
+
+    const result = login({ name: cleanName, email: cleanEmail });
+    if (!result.ok) return;
+
     setSubmitted(true);
     setName("");
     setEmail("");
@@ -74,7 +82,7 @@ function showReviews() {
 
     result.push(
       <div key={index}
-        className="bg-white p-6 rounded-lg shadow-sm">
+        className="bg-white p-5 sm:p-6 rounded-lg shadow-sm min-w-0">
 
         <p className="text-[#A33E19] mb-3">
           ★★★★★
@@ -170,17 +178,17 @@ function showReviews() {
 
         result.push(
           <div key={i}
-            className="bg-[#FAF4F0] p-4 rounded-xl shadow-md hover:shadow-lg transition">
+            className="bg-[#FAF4F0] p-4 rounded-xl shadow-md hover:shadow-lg transition flex flex-col min-w-0">
 
             <img src={product.image}
               alt={product.name}
-              className="w-full h-64 object-cover rounded-lg" />
+              className="w-full h-56 sm:h-64 object-cover rounded-lg" />
 
-            <h3 className="text-xl font-serif font-bold mt-4">
+            <h3 className="text-lg sm:text-xl font-serif font-bold mt-4">
               {product.name}
             </h3>
 
-            <p className="min-h-12">
+            <p className="text-sm sm:text-base min-h-12 mt-1">
               {product.description}
             </p>
 
@@ -191,7 +199,7 @@ function showReviews() {
             <button
               type="button"
               onClick={() => addToCart(product.name, product.price)}
-              className="bg-[#A33E19] text-white w-full py-3 rounded-lg mt-4 hover:bg-[#803015] cursor-pointer">
+              className="bg-[#A33E19] text-white w-full py-2.5 sm:py-3 rounded-lg mt-4 hover:bg-[#803015] cursor-pointer">
               Add to Cart
             </button>
 
@@ -208,31 +216,31 @@ function showReviews() {
   }
 
   return (
-    <main className="max-w-6xl mx-auto px-6 py-10">
+    <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
 
-      <section className="bg-[url('images/hero.png')] bg-cover bg-center">
+      <section className="bg-[url('images/hero.png')] bg-cover bg-center rounded-xl overflow-hidden">
 
-        <div className="bg-black/40 text-white px-16 py-24">
+        <div className="bg-black/40 text-white px-5 sm:px-10 md:px-16 py-12 sm:py-16 md:py-24">
 
-          <h2 className="text-5xl font-serif font-bold mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold mb-4 leading-tight">
             A Little Warmth in Every Sip.
           </h2>
 
-          <p>
+          <p className="text-sm sm:text-base max-w-xl">
             Start your morning with your favorite mug and end your day with a cozy candle.
           </p>
 
-          <div className="flex gap-4 mt-6">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6">
 
             <a href="#products"
               onClick={() => setCategory("All")}
-              className="bg-[#A33E19] text-white px-6 py-3 rounded hover:bg-[#803015]">
+              className="bg-[#A33E19] text-white text-center px-6 py-3 rounded hover:bg-[#803015]">
               Shop Now
             </a>
 
             <a href="#products"
               onClick={() => setCategory("Gifts")}
-              className="bg-white text-[#3D251B] px-6 py-3 rounded hover:bg-stone-200">
+              className="bg-white text-[#3D251B] text-center px-6 py-3 rounded hover:bg-stone-200">
               Explore Gifts
             </a>
 
@@ -242,22 +250,22 @@ function showReviews() {
 
       </section>
 
-      <section className="py-12 px-16 text-center">
+      <section className="py-10 sm:py-12 px-2 sm:px-6 md:px-16 text-center">
 
-        <h2 className="text-3xl font-serif font-bold mb-2">
+        <h2 className="text-2xl sm:text-3xl font-serif font-bold mb-2">
           Shop by Category
         </h2>
 
-        <p>Find something that matches your mood.</p>
+        <p className="text-sm sm:text-base">Find something that matches your mood.</p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
 
-          <div className="category">
+          <div className="category min-w-0">
 
             <img src="images/mugs.png" alt="Mugs"
-              className="w-full h-72 object-cover rounded-lg" />
+              className="w-full h-60 sm:h-72 object-cover rounded-lg" />
 
-            <h3 className="text-2xl font-serif font-bold mt-4">
+            <h3 className="text-xl sm:text-2xl font-serif font-bold mt-4">
               Mugs
             </h3>
 
@@ -269,12 +277,12 @@ function showReviews() {
 
           </div>
 
-          <div className="category">
+          <div className="category min-w-0">
 
             <img src="images/candles.png" alt="Candles"
-              className="w-full h-72 object-cover rounded-lg" />
+              className="w-full h-60 sm:h-72 object-cover rounded-lg" />
 
-            <h3 className="text-2xl font-serif font-bold mt-4">
+            <h3 className="text-xl sm:text-2xl font-serif font-bold mt-4">
               Candles
             </h3>
 
@@ -286,12 +294,12 @@ function showReviews() {
 
           </div>
 
-          <div className="category">
+          <div className="category min-w-0">
 
             <img src="images/gifts.png" alt="Gift Boxes"
-              className="w-full h-72 object-cover rounded-lg" />
+              className="w-full h-60 sm:h-72 object-cover rounded-lg" />
 
-            <h3 className="text-2xl font-serif font-bold mt-4">
+            <h3 className="text-xl sm:text-2xl font-serif font-bold mt-4">
               Gift Boxes
             </h3>
 
@@ -307,17 +315,17 @@ function showReviews() {
 
       </section>
 
-      <section id="products" className="bg-white py-12 px-16 text-center">
+      <section id="products" className="bg-white py-10 sm:py-12 px-4 sm:px-8 md:px-16 text-center rounded-xl">
 
-        <h2 className="text-3xl font-serif font-bold mb-2">
+        <h2 className="text-2xl sm:text-3xl font-serif font-bold mb-2">
           Our Best Sellers
         </h2>
 
-        <p className="min-h-12">
+        <p className="text-sm sm:text-base min-h-10 sm:min-h-12">
           Discover our most loved products.
         </p>
 
-        <div id="cart" className="bg-[#F7E4D9] p-4 rounded-lg flex justify-between items-center">
+        <div id="cart" className="bg-[#F7E4D9] p-4 rounded-lg flex flex-col sm:flex-row justify-between items-center gap-3">
 
           <p className="font-bold">
             Cart: {cart.length} items
@@ -329,7 +337,7 @@ function showReviews() {
 
           <button type="button"
             onClick={clearCart}
-            className="bg-[#3D251B] text-white px-4 py-2 rounded cursor-pointer">
+            className="w-full sm:w-auto bg-[#3D251B] text-white px-4 py-2 rounded cursor-pointer">
             Clear Cart
           </button>
 
@@ -342,40 +350,40 @@ function showReviews() {
             placeholder="Search for a product..."
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            className="border border-stone-300 rounded-lg px-4 py-3 w-full md:w-1/2"
+            className="border border-stone-300 rounded-lg px-4 py-2.5 sm:py-3 w-full md:w-1/2"
           />
 
         </div>
 
-        <div className="flex flex-wrap justify-center gap-3 mt-5">
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mt-5">
 
           <button type="button"
             onClick={() => setCategory("All")}
-            className="bg-[#A33E19] text-white px-5 py-2 rounded cursor-pointer">
+            className="bg-[#A33E19] text-white px-4 sm:px-5 py-2 text-sm sm:text-base rounded cursor-pointer">
             All
           </button>
 
           <button type="button"
             onClick={() => setCategory("Mugs")}
-            className="bg-[#A33E19] text-white px-5 py-2 rounded cursor-pointer">
+            className="bg-[#A33E19] text-white px-4 sm:px-5 py-2 text-sm sm:text-base rounded cursor-pointer">
             Mugs
           </button>
 
           <button type="button"
             onClick={() => setCategory("Candles")}
-            className="bg-[#A33E19] text-white px-5 py-2 rounded cursor-pointer">
+            className="bg-[#A33E19] text-white px-4 sm:px-5 py-2 text-sm sm:text-base rounded cursor-pointer">
             Candles
           </button>
 
           <button type="button"
             onClick={() => setCategory("Gifts")}
-            className="bg-[#A33E19] text-white px-5 py-2 rounded cursor-pointer">
+            className="bg-[#A33E19] text-white px-4 sm:px-5 py-2 text-sm sm:text-base rounded cursor-pointer">
             Gifts
           </button>
 
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mt-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
 
           {showProducts()}
 
@@ -383,33 +391,33 @@ function showReviews() {
 
       </section>
 
-      <section className="bg-[#F7E4D9] py-16 px-16">
+      <section className="bg-[#F7E4D9] py-10 sm:py-16 px-5 sm:px-10 md:px-16 rounded-xl mt-8">
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
 
           <img src="images/about.png" alt="Our Story"
-            className="w-full h-96 object-cover rounded-xl" />
+            className="w-full h-64 sm:h-80 md:h-96 object-cover rounded-xl" />
 
-          <div>
+          <div className="min-w-0">
 
-            <p className="text-[#A33E19] font-bold mb-3">
+            <p className="text-[#A33E19] font-bold mb-3 text-sm">
               OUR STORY
             </p>
 
-            <h2 className="text-4xl font-serif font-bold mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold mb-4">
               Made for your Mood
             </h2>
 
-            <p className="text-lg leading-relaxed">
+            <p className="text-base sm:text-lg leading-relaxed">
               MAZAJ brings warmth and beauty to your everyday moments.
               Our mugs and candles make every moment feel special.
             </p>
 
-           <button
-  onClick={() => goToPage("about")}
-  className="inline-block bg-[#A33E19] text-white px-6 py-3 rounded-lg mt-6 cursor-pointer">
-  Discover Our Story
-</button>
+            <button
+              onClick={() => goToPage("about")}
+              className="w-full sm:w-auto inline-block bg-[#A33E19] text-white px-6 py-3 rounded-lg mt-6 cursor-pointer">
+              Discover Our Story
+            </button>
 
           </div>
 
@@ -417,19 +425,19 @@ function showReviews() {
 
       </section>
 
-      <section className="py-16 px-8">
+      <section className="py-10 sm:py-16 px-2 sm:px-6 md:px-8">
 
-        <p className="text-sm text-[#A33E19] mb-2">
+        <p className="text-xs sm:text-sm text-[#A33E19] mb-2">
           CUSTOMER REVIEWS
         </p>
 
-        <div className="flex justify-between items-center mb-8">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
 
-          <h2 className="text-3xl font-serif font-bold">
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold">
             Loved in Homes Everywhere
           </h2>
 
-          <div className="flex gap-3">
+          <div className="flex gap-3 shrink-0">
 
             <button
               onClick={previousReview}
@@ -455,14 +463,32 @@ function showReviews() {
 
       </section>
 
-      <section className="bg-[#FAF4F0] py-14 px-6 border-t border-[#E6DCD2] mt-10">
-        <div className="max-w-xl mx-auto bg-white p-7 sm:p-8 rounded-xl shadow-sm border border-[#EDE4DA]">
-          <h2 className="text-2xl font-bold text-[#3D251B] text-center mb-2">
+      <section className="bg-[#FAF4F0] py-10 sm:py-14 px-4 sm:px-6 border-t border-[#E6DCD2] mt-10 rounded-xl">
+        <div className="max-w-xl mx-auto bg-white p-5 sm:p-8 rounded-xl shadow-sm border border-[#EDE4DA]">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#3D251B] text-center mb-2">
             Leave Your Details
           </h2>
-          <p className="text-sm text-[#3D251B]/75 text-center mb-6">
+          <p className="text-xs sm:text-sm text-[#3D251B]/75 text-center mb-6">
             Add your name and email and click submit.
           </p>
+
+          {user && (
+            <div className="mb-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3 bg-[#FAF4F0] border border-[#E6DCD2] px-4 py-2.5 rounded-lg text-xs text-[#3D251B]">
+              <span className="break-all">
+                Signed in as <strong>{user.name}</strong> ({user.email})
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  logout();
+                  setSubmitted(false);
+                }}
+                className="underline font-medium text-[#A33E19] hover:text-[#803015] cursor-pointer shrink-0"
+              >
+                Sign out
+              </button>
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
