@@ -1,7 +1,7 @@
-import { Link, useSearchParams } from "react-router-dom";
 import { useCart } from "../hooks/useCart";
 import { useEffect, useState } from "react";
 import { fetchProducts } from "../api/mockApi";
+import { Link, useSearchParams } from "react-router-dom";
 
 const SIZES = ["8oz", "12oz", "16oz"];
 
@@ -101,7 +101,7 @@ export default function Mugs() {
         ...mug,
         glaze: activeGlaze,
       },
-      1
+      1,
     );
 
     setAddedMugId(mug.id);
@@ -154,7 +154,8 @@ export default function Mugs() {
         <div className="max-w-md text-xs leading-relaxed text-[#6E6259]">
           <p>
             Shaped on the wheel from iron-rich stoneware and finished in
-            <br /> tactile,food-safe glazes.Designed to hold warmth in your palms
+            <br /> tactile,food-safe glazes.Designed to hold warmth in your
+            palms
             <br /> through unhurried morning rituals
           </p>
         </div>

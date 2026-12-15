@@ -383,7 +383,7 @@ export default function MugDetails({ productId: propProductId }) {
               >
                 {addedFeedback
                   ? `Added (${qty}) ✓`
-                  : `Add to Cart - $${totalPrice}`}
+                  : `Add to Cart -  ₪${totalPrice}`}
               </button>
             </div>
           </div>

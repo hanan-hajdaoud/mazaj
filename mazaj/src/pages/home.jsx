@@ -149,8 +149,8 @@ function showReviews() {
 
       let product = products[i];
 
-      let matchName = product.name.toLowerCase()
-        .includes(search.toLowerCase());
+      let matchName = (product.name || "").toLowerCase()
+  .includes((search || "").toLowerCase());
 
       let matchCategory =
         category === "All" || product.category === category;

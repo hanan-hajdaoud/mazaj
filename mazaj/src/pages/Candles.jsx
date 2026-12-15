@@ -81,7 +81,7 @@ const parsePrice = (priceVal) => {
   return Number(String(priceVal).replace(/[^\d.]/g, "")) || 0;
 };
 
-export default function Candles({ onAddToBag, onSelectCandle }) {
+function Candles({ onAddToBag, onSelectCandle }) {
   const [selectedScent, setSelectedScent] = useState("All Scents");
   const [addedId, setAddedId] = useState("");
   const navigate = useNavigate();
@@ -143,29 +143,35 @@ export default function Candles({ onAddToBag, onSelectCandle }) {
         <div className="max-w-6xl mx-auto px-5">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-xl">
-              <span className="block text-xs font-semibold tracking-widest uppercase text-terracotta mb-2">
+              <span className="block text-xs font-semibold tracking-widest uppercase text-[#9E4722] mb-2">
                 01 / SMALL BATCH APOTHECARY
               </span>
-              <h1 className="font-serif text-4xl md:text-5xl text-espresso mb-3">
-                Botanical Wax, <em className="italic font-medium">Fired Earth</em>
+              <h1 className="font-serif text-4xl md:text-5xl text-[#2C1E16] mb-3">
+                Botanical Wax,{" "}
+                <em className="italic font-medium">Fired Earth</em>
               </h1>
-              <p className="text-sm md:text-base text-mocha leading-relaxed">
-                Hand-poured in small batches into wheel-thrown stoneware vessels. Designed to burn cleanly for 60 hours.
+              <p className="text-sm md:text-base text-[#6E5649] leading-relaxed">
+                Hand-poured in small batches into wheel-thrown stoneware
+                vessels. Designed to burn cleanly for 60 hours.
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-3">
+
+              <div className="mt-5 flex flex-wrap items-center gap-3">
                 <Link
                   to="/gift-box"
-                  className="inline-block px-4 py-2 rounded-full text-xs font-semibold bg-terracotta text-white hover:opacity-90 transition"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-[#9E4722] hover:bg-[#823819] text-[#FFFDFB] shadow-sm transition"
                 >
-                  Build Autumn Gift Box
+                  <span aria-hidden="true">🎁</span>
+                  <span>Build Autumn Gift Box</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
+
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => handleSelectFilter("All Scents")}
-                    className="px-3 py-2 rounded-full text-xs font-medium bg-cream text-espresso border border-sand hover:border-terracotta transition"
+                    className="px-3.5 py-2 rounded-full text-xs font-medium bg-[#FDF6F2] text-[#2C1E16] border border-[#E5D2C6] hover:border-[#9E4722] transition"
                   >
-                    ✕ Clear search: "{searchParams.get("search")}"
+                    ✕ Clear search: &quot;{searchParams.get("search")}&quot;
                   </button>
                 )}
               </div>
@@ -181,8 +187,8 @@ export default function Candles({ onAddToBag, onSelectCandle }) {
                     onClick={() => handleSelectFilter(scent)}
                     className={
                       isActive
-                        ? "px-4 py-2 rounded-full text-xs font-medium bg-terracotta text-white transition"
-                        : "px-4 py-2 rounded-full text-xs font-medium bg-blush text-mocha border border-sand hover:bg-terracotta hover:text-white transition"
+                        ? "px-4 py-2 rounded-full text-xs font-medium bg-[#9E4722] text-white transition"
+                        : "px-4 py-2 rounded-full text-xs font-medium bg-[#FBF1EB] text-[#6E5649] border border-[#EAD7CC] hover:bg-[#9E4722] hover:text-white transition"
                     }
                   >
                     {scent}
@@ -193,14 +199,14 @@ export default function Candles({ onAddToBag, onSelectCandle }) {
           </div>
 
           {visibleCandles.length === 0 ? (
-            <div className="bg-blush rounded-2xl border border-sand p-10 text-center">
-              <p className="text-base font-semibold text-espresso mb-2">
+            <div className="bg-[#FBF1EB] rounded-2xl border border-[#EAD7CC] p-10 text-center">
+              <p className="text-base font-semibold text-[#2C1E16] mb-2">
                 No candles matched your search.
               </p>
               <button
                 type="button"
                 onClick={() => handleSelectFilter("All Scents")}
-                className="px-4 py-2 rounded-full text-xs font-semibold bg-terracotta text-white hover:opacity-90 transition"
+                className="px-4 py-2 rounded-full text-xs font-semibold bg-[#9E4722] text-white hover:opacity-90 transition"
               >
                 Show All Candles
               </button>
@@ -211,10 +217,10 @@ export default function Candles({ onAddToBag, onSelectCandle }) {
                 <article
                   key={candle.id}
                   onClick={() => handleCardSelect(candle.id)}
-                  className="bg-blush rounded-2xl overflow-hidden border border-sand hover:-translate-y-1.5 hover:shadow-md transition duration-300 cursor-pointer"
+                  className="bg-[#FBF1EB] rounded-2xl overflow-hidden border border-[#EAD7CC] hover:-translate-y-1.5 hover:shadow-md transition duration-300 cursor-pointer"
                 >
                   <div className="relative h-64 bg-[#E6D5C8]">
-                    <span className="absolute top-3 left-3 bg-white/90 text-espresso text-[11px] font-semibold px-3 py-1 rounded-full">
+                    <span className="absolute top-3 left-3 bg-white/90 text-[#2C1E16] text-[11px] font-semibold px-3 py-1 rounded-full">
                       {candle.burnTime}
                     </span>
                     <img
@@ -225,21 +231,25 @@ export default function Candles({ onAddToBag, onSelectCandle }) {
                   </div>
                   <div className="p-5">
                     <div className="flex items-center justify-between mb-1">
-                      <h3 className="font-serif text-xl font-semibold text-espresso">
+                      <h3 className="font-serif text-xl font-semibold text-[#2C1E16]">
                         {candle.name}
                       </h3>
-                      <span className="font-semibold text-espresso">
+                      <span className="font-semibold text-[#2C1E16]">
                         {candle.price}
                       </span>
                     </div>
-                    <p className="text-xs text-mocha mb-4">{candle.notes}</p>
-                    <div className="flex items-center justify-between pt-3 border-t border-sand gap-2">
+                    <p className="text-xs text-[#6E5649] mb-4">
+                      {candle.notes}
+                    </p>
+                    <div className="flex items-center justify-between pt-3 border-t border-[#EAD7CC] gap-2">
                       <div className="flex items-center gap-3">
-                        <span className="text-xs text-mocha">{candle.size}</span>
+                        <span className="text-xs text-[#6E5649]">
+                          {candle.size}
+                        </span>
                         <Link
                           to={`/candle-details/${candle.id}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="text-xs font-semibold text-terracotta hover:underline"
+                          className="text-xs font-semibold text-[#9E4722] hover:underline"
                         >
                           Details →
                         </Link>
@@ -250,7 +260,7 @@ export default function Candles({ onAddToBag, onSelectCandle }) {
                           e.stopPropagation();
                           handleAdd(candle);
                         }}
-                        className="bg-[#EFE0D6] hover:bg-terracotta hover:text-white text-espresso text-xs font-semibold px-4 py-2 rounded-lg transition"
+                        className="bg-[#EFE0D6] hover:bg-[#9E4722] hover:text-white text-[#2C1E16] text-xs font-semibold px-4 py-2 rounded-lg transition"
                       >
                         {addedId === candle.id ? "✓ Added" : "🛍️ Add to Bag"}
                       </button>
@@ -265,3 +275,5 @@ export default function Candles({ onAddToBag, onSelectCandle }) {
     </div>
   );
 }
+
+export default Candles;
