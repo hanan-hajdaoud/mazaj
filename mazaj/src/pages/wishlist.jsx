@@ -2,10 +2,9 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../hooks/useCart";
 
-const WISHLIST_KEYS = [
-  "mazaj_wishlist",
-  "mazaj_wishlist_items_v1",
-];
+const WISHLIST_KEYS = ["mazaj_wishlist", "mazaj_wishlist_items_v1"];
+const FALLBACK_IMAGE = "/img/about.png";
+const TOAST_DURATION_MS = 3000;
 
 const DEFAULT_WISHLIST_ITEMS = [
   {
@@ -42,7 +41,7 @@ const DEFAULT_WISHLIST_ITEMS = [
   },
 ];
 
-function resolveImg(src, fallback = "/img/about.png") {
+function resolveImg(src, fallback = FALLBACK_IMAGE) {
   const raw = String(src || fallback);
 
   if (
@@ -68,9 +67,7 @@ function resolveImg(src, fallback = "/img/about.png") {
 
 function readStoredWishlist(key) {
   try {
-    const parsed = JSON.parse(
-      localStorage.getItem(key) || "[]"
-    );
+    const parsed = JSON.parse(localStorage.getItem(key) || "[]");
 
     return Array.isArray(parsed)
       ? parsed.filter((item) => item && item.id != null)
@@ -80,15 +77,35 @@ function readStoredWishlist(key) {
   }
 }
 
+function removeIdFromStoredWishlist(key, targetId) {
+  try {
+    if (localStorage.getItem(key) === null) {
+      return;
+    }
+
+    const updatedItems = readStoredWishlist(key).filter(
+      (item) => String(item.id) !== targetId,
+    );
+
+    localStorage.setItem(key, JSON.stringify(updatedItems));
+  } catch {
+    // Keep working if localStorage is unavailable.
+  }
+}
+
 function mergeWishlistItems(...lists) {
   const result = [];
   const ids = new Set();
 
   for (const list of lists) {
-    if (!Array.isArray(list)) continue;
+    if (!Array.isArray(list)) {
+      continue;
+    }
 
     for (const item of list) {
-      if (!item || item.id == null) continue;
+      if (!item || item.id == null) {
+        continue;
+      }
 
       const id = String(item.id);
 
@@ -102,28 +119,43 @@ function mergeWishlistItems(...lists) {
   return result;
 }
 
+function parsePriceValue(price) {
+  return Number(String(price).replace(/[₪$]/g, "").trim()) || 0;
+}
+
+function formatShekelPrice(price) {
+  if (typeof price === "number") {
+    return `${price.toFixed(2)} ₪`;
+  }
+
+  return `${String(price).replace(/[₪$]/g, "").trim()} ₪`;
+}
+
+function getItemImageSource(item) {
+  return resolveImg(item.image || item.imgSrc || item.img);
+}
+
 export default function Wishlist({ items, removeItem }) {
   const { addToCart } = useCart();
 
-  const [localItems, setLocalItems] = useState(
-    DEFAULT_WISHLIST_ITEMS
-  );
-
+  const [localItems, setLocalItems] = useState(DEFAULT_WISHLIST_ITEMS);
   const [savedItems, setSavedItems] = useState(() =>
-    mergeWishlistItems(
-      ...WISHLIST_KEYS.map(readStoredWishlist)
-    )
+    mergeWishlistItems(...WISHLIST_KEYS.map(readStoredWishlist)),
   );
-
   const [removedIds, setRemovedIds] = useState([]);
   const [message, setMessage] = useState("");
 
-  const activeItems = (
-    Array.isArray(items)
-      ? mergeWishlistItems(items, savedItems)
-      : mergeWishlistItems(savedItems, localItems)
-  ).filter(
-    (item) => !removedIds.includes(String(item.id))
+  const hasCustomItems = Array.isArray(items) && items.length > 0;
+  const hasSavedItems = savedItems.length > 0;
+
+  const mergedItems = hasCustomItems
+    ? mergeWishlistItems(items, savedItems)
+    : hasSavedItems
+      ? savedItems
+      : localItems;
+
+  const activeItems = mergedItems.filter(
+    (item) => !removedIds.includes(String(item.id)),
   );
 
   function handleRemove(id) {
@@ -134,50 +166,21 @@ export default function Wishlist({ items, removeItem }) {
     }
 
     setRemovedIds((prev) => [...prev, targetId]);
-
     setLocalItems((prev) =>
-      prev.filter(
-        (item) => String(item.id) !== targetId
-      )
+      prev.filter((item) => String(item.id) !== targetId),
     );
-
     setSavedItems((prev) =>
-      prev.filter(
-        (item) => String(item.id) !== targetId
-      )
+      prev.filter((item) => String(item.id) !== targetId),
     );
 
     for (const key of WISHLIST_KEYS) {
-      try {
-        if (localStorage.getItem(key) === null) {
-          continue;
-        }
-
-        const updatedItems = readStoredWishlist(key).filter(
-          (item) => String(item.id) !== targetId
-        );
-
-        localStorage.setItem(
-          key,
-          JSON.stringify(updatedItems)
-        );
-      } catch {
-        // Keep working if localStorage is unavailable.
-      }
+      removeIdFromStoredWishlist(key, targetId);
     }
   }
 
   function handleAddToBag(product) {
-    const cleanPrice =
-      Number(
-        String(product.price)
-          .replace(/[₪$]/g, "")
-          .trim()
-      ) || 0;
-
-    const productImg = resolveImg(
-      product.image || product.imgSrc || product.img
-    );
+    const cleanPrice = parsePriceValue(product.price);
+    const productImg = getItemImageSource(product);
 
     addToCart(
       {
@@ -188,16 +191,23 @@ export default function Wishlist({ items, removeItem }) {
         glaze: product.glaze || "Standard",
         size: product.size || "Standard",
       },
-      1
+      1,
     );
 
-    setMessage(
-      "Added " + product.name + " to Bag!"
-    );
+    setMessage(`Added ${product.name} to Bag!`);
 
     setTimeout(() => {
       setMessage("");
-    }, 3000);
+    }, TOAST_DURATION_MS);
+  }
+
+  function handleImageError(event) {
+    if (event.currentTarget.dataset.fallbackApplied) {
+      return;
+    }
+
+    event.currentTarget.dataset.fallbackApplied = "1";
+    event.currentTarget.src = resolveImg(FALLBACK_IMAGE);
   }
 
   return (
@@ -222,9 +232,7 @@ export default function Wishlist({ items, removeItem }) {
           Saved Wishlist
         </p>
 
-        <p className="text-[#6E5D55] text-[14px]">
-          Curated for your table
-        </p>
+        <p className="text-[#6E5D55] text-[14px]">Curated for your table</p>
       </div>
 
       {activeItems.length === 0 ? (
@@ -234,16 +242,8 @@ export default function Wishlist({ items, removeItem }) {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-[30px]">
           {activeItems.map((item) => {
-            const displayPrice =
-              typeof item.price === "number"
-                ? `${item.price.toFixed(2)} ₪`
-                : String(item.price)
-                    .replace(/[₪$]/g, "")
-                    .trim() + " ₪";
-
-            const imgSrc = resolveImg(
-              item.image || item.imgSrc || item.img
-            );
+            const displayPrice = formatShekelPrice(item.price);
+            const imgSrc = getItemImageSource(item);
 
             return (
               <div
@@ -254,20 +254,7 @@ export default function Wishlist({ items, removeItem }) {
                   <img
                     src={imgSrc}
                     alt={item.name}
-                    onError={(e) => {
-                      if (
-                        e.currentTarget.dataset.fallbackApplied
-                      ) {
-                        return;
-                      }
-
-                      e.currentTarget.dataset.fallbackApplied =
-                        "1";
-
-                      e.currentTarget.src = resolveImg(
-                        "/img/about.png"
-                      );
-                    }}
+                    onError={handleImageError}
                     className="rounded-xl object-cover w-full h-64 sm:h-80 md:h-[400px]"
                   />
 

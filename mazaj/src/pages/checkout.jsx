@@ -38,7 +38,6 @@ export default function Checkout({ onPlaceOrder }) {
 
   const usingSharedCart = items.length > 0;
   const displayItems = usingSharedCart ? items : fallbackItems;
-
   const [giftWrap, setGiftWrap] = useState(false);
   const [giftNote, setGiftNote] = useState("");
   const [zipCode, setZipCode] = useState("");
