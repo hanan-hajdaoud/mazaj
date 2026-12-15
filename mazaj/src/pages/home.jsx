@@ -100,28 +100,28 @@ function showReviews() {
       name: "Classic Mug",
       price: 50,
       category: "Mugs",
-      image: "images/mug1.png",
+      image: "img/mug1.png",
       description: "A simple ceramic mug for your daily coffee."
     },
     {
       name: "Cozy Mug",
       price: 65,
       category: "Mugs",
-      image: "images/mug2.png",
+      image: "img/mug2.png",
       description: "A warm and comfortable design for tea lovers."
     },
     {
       name: "Vanilla Candle",
       price: 60,
       category: "Candles",
-      image: "images/candle.png",
+      image: "img/candle.png",
       description: "A soft vanilla scent for relaxing evenings."
     },
     {
       name: "Cozy Gift Box",
       price: 115,
       category: "Gifts",
-      image: "images/gift1.png",
+      image: "img/gift1.png",
       description: "A lovely mug and candle in one special box."
     }
   ];
@@ -210,7 +210,7 @@ function showReviews() {
   return (
     <main className="max-w-6xl mx-auto px-6 py-10">
 
-      <section className="bg-[url('images/hero.png')] bg-cover bg-center">
+      <section className="bg-[url('img/hero.png')] bg-cover bg-center">
 
         <div className="bg-black/40 text-white px-16 py-24">
 
@@ -254,7 +254,7 @@ function showReviews() {
 
           <div className="category">
 
-            <img src="images/mugs.png" alt="Mugs"
+            <img src="img/mugs.png" alt="Mugs"
               className="w-full h-72 object-cover rounded-lg" />
 
             <h3 className="text-2xl font-serif font-bold mt-4">
@@ -271,7 +271,7 @@ function showReviews() {
 
           <div className="category">
 
-            <img src="images/candles.png" alt="Candles"
+            <img src="img/candles.png" alt="Candles"
               className="w-full h-72 object-cover rounded-lg" />
 
             <h3 className="text-2xl font-serif font-bold mt-4">
@@ -288,7 +288,7 @@ function showReviews() {
 
           <div className="category">
 
-            <img src="images/gifts.png" alt="Gift Boxes"
+            <img src="img/gifts.png" alt="Gift Boxes"
               className="w-full h-72 object-cover rounded-lg" />
 
             <h3 className="text-2xl font-serif font-bold mt-4">
@@ -387,7 +387,7 @@ function showReviews() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
-          <img src="images/about.png" alt="Our Story"
+          <img src="img/about.png" alt="Our Story"
             className="w-full h-96 object-cover rounded-xl" />
 
           <div>

@@ -12,7 +12,7 @@ export default function Wishlist({ items, removeItem }) {
       name: "Moss Glaze Matcha Bowl",
       subtitle: "Hand-thrown Stoneware",
       price: 48,
-      image: "/image/Matcha .png",
+      image: "/img/Matcha .png",
     },
     {
       id: 102,
@@ -20,7 +20,7 @@ export default function Wishlist({ items, removeItem }) {
       name: "Fluted Terracotta Pitcher",
       subtitle: "Artisanal Clay Finish",
       price: 84,
-      image: "/image/Terracotta .png",
+      image: "/img/Terracotta .png",
     },
     {
       id: 103,
@@ -28,7 +28,7 @@ export default function Wishlist({ items, removeItem }) {
       name: "Pinched Espresso Duo",
       subtitle: "Set of 2 • Raw Clay",
       price: 42,
-      image: "/image/Espresso .png",
+      image: "/img/Espresso .png",
     },
     {
       id: 104,
@@ -36,7 +36,7 @@ export default function Wishlist({ items, removeItem }) {
       name: "Wild Sage Lidded Candle",
       subtitle: "9 oz • Clean Soy Burn",
       price: 38,
-      image: "/image/Candle3.png",
+      image: "/img/Candle3.png",
     },
   ]);
 

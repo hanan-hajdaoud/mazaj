@@ -7,31 +7,31 @@ const SCENTS = [
     id: "cinnamon",
     name: "Spiced Cinnamon",
     notes: "Warm & Spicy",
-    image: "/images/cinnamon.jpg",
+    image: "/img/cinnamon.jpg",
   },
   {
     id: "vanilla",
     name: "Smoked Vanilla",
     notes: "Rich & Cozy",
-    image: "/images/vanilla.jpg",
+    image: "/img/vanilla.jpg",
   },
   {
     id: "fig",
     name: "Roasted Fig",
     notes: "Sweet & Earthy",
-    image: "/images/featured-fig.jpg",
+    image: "/img/featured-fig.jpg",
   },
   {
     id: "cedarwood",
     name: "Atlas Cedarwood",
     notes: "Woody & Fresh",
-    image: "/images/cedarwood.jpg",
+    image: "/img/cedarwood.jpg",
   },
   {
     id: "amber",
     name: "Amber & Clove",
     notes: "Resinous & Deep",
-    image: "/images/amber.jpg",
+    image: "/img/amber.jpg",
   },
 ];
 
@@ -100,7 +100,7 @@ export default function GiftBox({ onAddToBag }) {
       scents: selectedScents,
       ribbon,
       size: "3-Candle Trio",
-      image: "/images/pillar-trio.jpg",
+      image: "/img/pillar-trio.jpg",
     };
 
     if (addToCart) {

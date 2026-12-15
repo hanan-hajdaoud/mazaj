@@ -19,7 +19,7 @@ const CANDLES = [
     burnTime: "60 Hr Burn",
     size: "8 oz / 225g",
     notes: "Ceylon Bark • Crushed Cardamom • Warm Amber",
-    image: "/images/cinnamon.jpg",
+    image: "/img/cinnamon.jpg",
     alt: "Spiced Cinnamon Candle",
     objectPosition: "object-[center_25%]",
   },
@@ -30,7 +30,7 @@ const CANDLES = [
     burnTime: "60 Hr Burn",
     size: "8 oz / 225g",
     notes: "Madagascar Bean • Charred Birch • Tonka Bean",
-    image: "/images/vanilla.jpg",
+    image: "/img/vanilla.jpg",
     alt: "Smoked Vanilla Candle",
   },
   {
@@ -40,7 +40,7 @@ const CANDLES = [
     burnTime: "60 Hr Burn",
     size: "8 oz / 225g",
     notes: "Moroccan Cedar • Wild Vetiver • Smoked Moss",
-    image: "/images/cedarwood.jpg",
+    image: "/img/cedarwood.jpg",
     alt: "Atlas Cedarwood Candle",
   },
   {
@@ -50,7 +50,7 @@ const CANDLES = [
     burnTime: "60 Hr Burn",
     size: "8 oz / 225g",
     notes: "Mission Fig • Crushed Leaf • Warm Sandalwood",
-    image: "/images/featured-fig.jpg",
+    image: "/img/featured-fig.jpg",
     alt: "Roasted Fig Candle",
   },
   {
@@ -60,7 +60,7 @@ const CANDLES = [
     burnTime: "60 Hr Burn",
     size: "8 oz / 225g",
     notes: "Golden Amber • Clove Bud • Warm Spice",
-    image: "/images/amber.jpg",
+    image: "/img/amber.jpg",
     alt: "Amber & Clove Candle",
   },
   {
@@ -70,7 +70,7 @@ const CANDLES = [
     burnTime: "60 Hr Burn",
     size: "8 oz / 225g",
     notes: "Warm Beeswax • Soft Vanilla • Cedar Mist",
-    image: "/images/pillar-trio.jpg",
+    image: "/img/pillar-trio.jpg",
     alt: "Fluted Pillar Trio Candle",
     objectPosition: "object-center",
   },
