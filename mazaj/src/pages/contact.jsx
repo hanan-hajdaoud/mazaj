@@ -1,10 +1,20 @@
-
 import { useState } from 'react';
 
 export default function Contact() {
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim()) return;
+    setSubmitted(true);
+    setName("");
+    setEmail("");
+  };
 
   function sendMessage(event) {
 
@@ -170,65 +180,65 @@ export default function Contact() {
 
       </section>
 
-<section className="bg-[#F7E4D9] text-center px-6 py-16 mt-10">
+      <section className="bg-[#FAF4F0] py-14 px-6 border-t border-[#E6DCD2] mt-10">
+        <div className="max-w-xl mx-auto bg-white p-7 sm:p-8 rounded-xl shadow-sm border border-[#EDE4DA]">
+          <h2 className="text-2xl font-bold text-[#3D251B] text-center mb-2">
+            Leave Your Details
+          </h2>
+          <p className="text-sm text-[#3D251B]/75 text-center mb-6">
+            Add your name and email and click submit.
+          </p>
 
-  <p className="text-[#A33E19] text-sm font-bold mb-3">
-    A LITTLE SOMETHING FOR YOU
-  </p>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-[#3D251B] mb-1">
+                Name
+              </label>
+              <input
+                type="text"
+                required
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (submitted) setSubmitted(false);
+                }}
+                placeholder="Your name"
+                className="w-full px-4 py-2.5 rounded-lg border border-[#D8CFC4] bg-[#FAF4F0]/50 text-[#3D251B] focus:outline-none focus:border-[#A33E19]"
+              />
+            </div>
 
-  <h2 className="text-4xl font-serif font-bold text-[#3D251B] mb-4">
-    Join the MAZAJ Family
-  </h2>
+            <div>
+              <label className="block text-sm font-medium text-[#3D251B] mb-1">
+                Email
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (submitted) setSubmitted(false);
+                }}
+                placeholder="Your email"
+                className="w-full px-4 py-2.5 rounded-lg border border-[#D8CFC4] bg-[#FAF4F0]/50 text-[#3D251B] focus:outline-none focus:border-[#A33E19]"
+              />
+            </div>
 
-  <p className="text-stone-600 mb-8">
-    Be the first to discover new collections,
-    special offers and cozy moments.
-  </p>
+            <button
+              type="submit"
+              className="w-full bg-[#A33E19] hover:bg-[#803015] text-white font-medium py-3 rounded-lg transition cursor-pointer"
+            >
+              Submit
+            </button>
 
-  <form
-    className="max-w-2xl mx-auto grid gap-4"
-    onSubmit={(e) => {
-      e.preventDefault();
-      alert("Thank you for subscribing! (Demo)");
-      e.target.reset();
-    }}
-  >
-
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-      <input
-        type="text"
-        placeholder="Your name"
-        aria-label="Your name"
-        required
-        className="bg-white border border-stone-300 rounded-lg p-4"
-      />
-
-      <input
-        type="email"
-        placeholder="Your email address"
-        aria-label="Your email address"
-        required
-        className="bg-white border border-stone-300 rounded-lg p-4"
-      />
-
-    </div>
-
-    <button
-      type="submit"
-      className="bg-[#A33E19] text-white py-4 rounded-lg hover:bg-[#803015] cursor-pointer"
-    >
-      Subscribe Now
-    </button>
-
-  </form>
-
-  <p className="text-xs text-stone-500 mt-5">
-    A little warmth, delivered to your inbox.
-  </p>
-
-</section>
-
+            {submitted && (
+              <p className="text-center text-sm font-medium text-[#3D251B] bg-[#F7E4D9] py-2.5 rounded-lg">
+                Submitted successfully!
+              </p>
+            )}
+          </form>
+        </div>
+      </section>
 
     </main>
   );
