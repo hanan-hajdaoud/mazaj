@@ -1,7 +1,7 @@
-import { useCart } from "../hooks/useCart";
 import { useEffect, useState } from "react";
-import { fetchProductById } from "../api/mockApi";
 import { Link, useParams } from "react-router-dom";
+import { fetchProductById } from "../api/mockApi";
+import { useCart } from "../hooks/useCart";
 
 const DEFAULT_THUMBNAILS = [
   {
@@ -14,7 +14,7 @@ const DEFAULT_THUMBNAILS = [
   },
   {
     src: "/img/solstic-thumbnail-3.jpg",
-    alt: "Solstice Morning Mug Stamped Base View ",
+    alt: "Solstice Morning Mug Stamped Base View",
   },
   {
     src: "/img/solstic-thumbnail-4.jpg",
@@ -23,27 +23,32 @@ const DEFAULT_THUMBNAILS = [
 ];
 
 const DEFAULT_GLAZE_OPTIONS = [
-  {
-    name: "Terracotta Speckle",
-    swatchClass: "bg-[#A84A28]",
-  },
-  {
-    name: "Burnt Sienna",
-    swatchClass: "bg-[#8A3B1E]",
-  },
+  { name: "Terracotta Speckle", swatchClass: "bg-[#A84A28]" },
+  { name: "Burnt Sienna", swatchClass: "bg-[#8A3B1E]" },
   {
     name: "Creamy Oat",
     swatchClass: "bg-[#EFE4D8] border border-[#E2D6CA]",
   },
-  {
-    name: "Olive Sage ",
-    swatchClass: "bg-[#5F6B4E]",
-  },
-  {
-    name: "Espresso Matte",
-    swatchClass: "bg-[#2B211D]",
-  },
+  { name: "Olive Sage ", swatchClass: "bg-[#5F6B4E]" },
+  { name: "Espresso Matte", swatchClass: "bg-[#2B211D]" },
 ];
+
+const SPECS = [
+  { label: "CAPACITY", value: "12 fl oz(355ml)" },
+  { label: "DIMENSIONS", value: '3.75"H x 3.5" W' },
+  { label: "CLAY BODY", value: "Iron-Rich Stoneware" },
+  { label: "CARE", value: "Dishwasher & Microwave Safe" },
+];
+
+function resolveImg(src, fallback = "/img/mugs.png") {
+  const raw = src || fallback;
+  if (raw.startsWith("http") || raw.startsWith("data:")) return raw;
+  const withSlash = raw.startsWith("/") ? raw : `/${raw}`;
+  const inImg = withSlash.startsWith("/img/")
+    ? withSlash
+    : `/img/${withSlash.replace(/^\/+/, "")}`;
+  return encodeURI(inImg);
+}
 
 export default function MugDetails({ productId: propProductId }) {
   const params = useParams();
@@ -57,26 +62,16 @@ export default function MugDetails({ productId: propProductId }) {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
   const [activeThumbIndex, setActiveThumbIndex] = useState(0);
   const [selectedGlaze, setSelectedGlaze] = useState("");
   const [qty, setQty] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
-  const { addToCart, totalCount } = useCart();
-
-  const [cart, setCart] = useState(() => {
-    try {
-      const saved = localStorage.getItem("mazaj_cart");
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const { addToCart } = useCart();
 
   useEffect(() => {
     let active = true;
-    const loadProduct = async () => {
+    (async () => {
       try {
         setLoading(true);
         setError("");
@@ -90,23 +85,15 @@ export default function MugDetails({ productId: propProductId }) {
           : DEFAULT_GLAZE_OPTIONS;
         setSelectedGlaze(options[0]?.name || "");
       } catch (err) {
-        if (!active) return;
-        setError(err.message || "Failed to load product details");
+        if (active) setError(err.message || "Failed to load product details");
       } finally {
         if (active) setLoading(false);
       }
-    };
-    loadProduct();
+    })();
     return () => {
       active = false;
     };
   }, [activeProductId]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem("mazaj_cart", JSON.stringify(cart));
-    } catch {}
-  }, [cart]);
 
   if (loading) {
     return (
@@ -128,8 +115,6 @@ export default function MugDetails({ productId: propProductId }) {
     );
   }
 
-  const thumbnails = DEFAULT_THUMBNAILS;
-
   const glazeOptions = product.glazeOptions?.length
     ? product.glazeOptions.map((opt, idx) => ({
         ...opt,
@@ -142,60 +127,31 @@ export default function MugDetails({ productId: propProductId }) {
     : DEFAULT_GLAZE_OPTIONS;
 
   const activeGlaze = selectedGlaze || glazeOptions[0]?.name || "";
-
-  function handleSelectThumbnail(index) {
-    setActiveThumbIndex(index);
-  }
-
-  function handleSelectGlaze(glazeName) {
-    setSelectedGlaze(glazeName);
-  }
-
-  function handleDecreasaQty() {
-    setQty((prev) => (prev > 1 ? prev - 1 : 1));
-  }
-
-  function handleIncreaseQty() {
-    setQty((prev) => prev + 1);
-  }
-
-  function handleAddToCart() {
-    setCart((prev) => {
-      const existing = prev.find(
-        (item) => item.id === product.id && item.glaze === activeGlaze
-      );
-      if (existing) {
-        return prev.map((item) =>
-          item.id === product.id && item.glaze === activeGlaze
-            ? { ...item, qty: item.qty + qty }
-            : item
-        );
-      }
-
-      return [
-        ...prev,
-        {
-          id: product.id,
-          name: product.name,
-          price: product.price,
-          glaze: activeGlaze,
-          size: product.size,
-          qty,
-        },
-      ];
-    });
-
-    setAddedFeedback(true);
-    setTimeout(() => {
-      setAddedFeedback(false);
-    }, 1200);
-  }
-
-  const currentThumbnail = thumbnails[activeThumbIndex] || thumbnails[0];
-  const activeImageSrc = currentThumbnail?.src || DEFAULT_THUMBNAILS[0].src;
+  const currentThumbnail =
+    DEFAULT_THUMBNAILS[activeThumbIndex] || DEFAULT_THUMBNAILS[0];
+  const activeImageSrc = resolveImg(
+    currentThumbnail?.src || product.image || product.imgSrc || product.img
+  );
   const activeImageAlt =
     currentThumbnail?.alt || `${product.name} - ${activeGlaze}`;
   const totalPrice = (product.price || 0) * qty;
+
+  function handleAddToCart() {
+    const cleanImg = resolveImg(
+      product.image || product.imgSrc || product.img || currentThumbnail?.src
+    );
+    addToCart(
+      {
+        ...product,
+        image: cleanImg,
+        imgSrc: cleanImg,
+        glaze: activeGlaze,
+      },
+      qty || 1
+    );
+    setAddedFeedback(true);
+    setTimeout(() => setAddedFeedback(false), 1200);
+  }
 
   return (
     <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
@@ -216,10 +172,12 @@ export default function MugDetails({ productId: propProductId }) {
           <span>→</span>
         </Link>
       </div>
+
       <section className="spotlight-section bg-[#F6EFE9] border border-[#EDE3DA] rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10">
         <p className="section-subtitle text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#9A4728] uppercase mb-4 sm:mb-6 leading-relaxed">
           02/FEATURED SPOTLIGHT ــــــ Signature Studio Piece
         </p>
+
         <div className="spotlight-layout grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 md:gap-12 items-start">
           <div className="spotlight-gallery min-w-0">
             <div className="main-image-box relative rounded-2xl overflow-hidden bg-white mb-3 sm:mb-4">
@@ -231,17 +189,23 @@ export default function MugDetails({ productId: propProductId }) {
                 className="main-product-image w-full h-72 sm:h-80 md:h-96 object-cover"
                 src={activeImageSrc}
                 alt={activeImageAlt}
+                onError={(e) => {
+                  if (e.currentTarget.dataset.fallbackApplied) return;
+                  e.currentTarget.dataset.fallbackApplied = "1";
+                  e.currentTarget.src = resolveImg("/img/about.png");
+                }}
               />
             </div>
 
             <div className="thumbnail-list grid grid-cols-4 gap-2 sm:gap-3">
-              {thumbnails.map((thumb, index) => {
+              {DEFAULT_THUMBNAILS.map((thumb, index) => {
                 const isSelected = index === activeThumbIndex;
+                const thumbSrc = resolveImg(thumb.src);
                 return (
                   <button
                     key={`${thumb.src}-${index}`}
                     type="button"
-                    onClick={() => handleSelectThumbnail(index)}
+                    onClick={() => setActiveThumbIndex(index)}
                     className={`rounded-xl overflow-hidden focus:outline-none ${
                       isSelected
                         ? "ring-2 ring-offset-2 ring-offset-[#F6EFE9] ring-[#9A4728]"
@@ -254,8 +218,13 @@ export default function MugDetails({ productId: propProductId }) {
                           ? "border-2 border-[#9A4728]"
                           : "border-[#E6DCD3] hover:border-[#9A4728]"
                       }`}
-                      src={thumb.src}
+                      src={thumbSrc}
                       alt={thumb.alt}
+                      onError={(e) => {
+                        if (e.currentTarget.dataset.fallbackApplied) return;
+                        e.currentTarget.dataset.fallbackApplied = "1";
+                        e.currentTarget.src = resolveImg("/img/about.png");
+                      }}
                     />
                   </button>
                 );
@@ -298,7 +267,7 @@ export default function MugDetails({ productId: propProductId }) {
                       type="button"
                       title={option.name}
                       aria-label={option.name}
-                      onClick={() => handleSelectGlaze(option.name)}
+                      onClick={() => setSelectedGlaze(option.name)}
                       className={`glaze-swatch w-7 h-7 rounded-full ${
                         option.swatchClass
                       } text-transparent overflow-hidden transition cursor-pointer ${
@@ -315,41 +284,16 @@ export default function MugDetails({ productId: propProductId }) {
             </div>
 
             <div className="specs-card bg-white border border-[#EDE3DA] rounded-2xl p-4 sm:p-5 mb-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
-              <div className="spec-item min-w-0">
-                <span className="spec-label block text-[10px] font-semibold tracking-wider text-[#9E9289] uppercase mb-1">
-                  CAPACITY
-                </span>
-                <p className="spec-value text-xs font-medium text-[#2C221E]">
-                  12 fl oz(355ml)
-                </p>
-              </div>
-
-              <div className="spec-item min-w-0">
-                <span className="space-label block text-[10px] font-semibold tracking-wider text-[#9E9289] uppercase mb-1">
-                  DIMENSIONS
-                </span>
-                <p className="spec-value text-xs font-medium text-[#2C221E]">
-                  3.75&quot;H x 3.5&quot; W
-                </p>
-              </div>
-
-              <div className="spec-item min-w-0">
-                <span className="space-label block text-[10px] font-semibold tracking-wider text-[#9E9289] uppercase mb-1">
-                  CLAY BODY
-                </span>
-                <p className="spec-value text-xs font-medium text-[#2C221E]">
-                  Iron-Rich Stoneware
-                </p>
-              </div>
-
-              <div className="spec-item min-w-0">
-                <span className="space-label block text-[10px] font-semibold tracking-wider text-[#9E9289] uppercase mb-1">
-                  CARE
-                </span>
-                <p className="spec-value text-xs font-medium text-[#2C221E]">
-                  Dishwasher &amp; Microwave Safe
-                </p>
-              </div>
+              {SPECS.map((spec) => (
+                <div key={spec.label} className="spec-item min-w-0">
+                  <span className="spec-label block text-[10px] font-semibold tracking-wider text-[#9E9289] uppercase mb-1">
+                    {spec.label}
+                  </span>
+                  <p className="spec-value text-xs font-medium text-[#2C221E]">
+                    {spec.value}
+                  </p>
+                </div>
+              ))}
             </div>
 
             <div className="purchase-bar flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -357,7 +301,7 @@ export default function MugDetails({ productId: propProductId }) {
                 <button
                   className="qty-btn text-[#7A6F67] hover:text-[#2C221E] px-1 cursor-pointer"
                   type="button"
-                  onClick={handleDecreasaQty}
+                  onClick={() => setQty((prev) => (prev > 1 ? prev - 1 : 1))}
                 >
                   -
                 </button>
@@ -365,7 +309,7 @@ export default function MugDetails({ productId: propProductId }) {
                 <button
                   className="qty-btn text-[#7A6F67] hover:text-[#2C221E] px-1 cursor-pointer"
                   type="button"
-                  onClick={handleIncreaseQty}
+                  onClick={() => setQty((prev) => prev + 1)}
                 >
                   +
                 </button>
@@ -374,10 +318,7 @@ export default function MugDetails({ productId: propProductId }) {
               <button
                 className="add-to-cart-btn flex-1 bg-[#9A4728] text-white text-xs font-medium py-3 px-6 rounded-xl flex items-center justify-center gap-2 hover:bg-[#7E381E] cursor-pointer"
                 type="button"
-                onClick={() => {
-                  handleAddToCart();
-                  addToCart({ ...product, glaze: activeGlaze }, qty || 1);
-                }}
+                onClick={handleAddToCart}
               >
                 {addedFeedback
                   ? `Added (${qty}) ✓`
