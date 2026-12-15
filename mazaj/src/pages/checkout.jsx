@@ -163,7 +163,7 @@ export default function Checkout({ onPlaceOrder }) {
                   className="flex gap-[20px] p-[20px] bg-white rounded-xl"
                 >
                   <img
-                    src={item.image}
+                    src={item.imgSrc || item.image || item.img}
                     alt={item.name}
                     className="rounded-xl w-24 h-24 object-cover"
                   />

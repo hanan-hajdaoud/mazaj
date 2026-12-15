@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { fetchProducts } from "../api/mockApi";
-import { useCart } from "../hooks/useCart";
+
+const WISHLIST_KEY = "mazaj_wishlist_items_v1";
 
 const CATEGORIES = [
   "All Pieces",
@@ -21,6 +22,14 @@ export default function Index() {
   const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All Pieces");
+  const [wishlistIds, setWishlistIds] = useState(function () {
+    try {
+      const saved = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
+      return saved.map((item) => String(item.id));
+    } catch {
+      return [];
+    }
+  });
 
   const searchQuery = (searchParams.get("search") || "").trim().toLowerCase();
 
@@ -29,6 +38,34 @@ export default function Index() {
       setProducts(data || []);
     });
   }, []);
+
+  function toggleWishlist(e, product) {
+    e.stopPropagation();
+    let saved = [];
+    try {
+      saved = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
+    } catch {
+      saved = [];
+    }
+
+    const exists = saved.some((item) => String(item.id) === String(product.id));
+    const next = exists
+      ? saved.filter((item) => String(item.id) !== String(product.id))
+      : [
+          ...saved,
+          {
+            id: product.id,
+            category: "Plates & Tableware",
+            name: product.name,
+            subtitle: product.subCategory || "Artisanal Stoneware",
+            price: product.price,
+            image: product.imgSrc || product.image,
+          },
+        ];
+
+    localStorage.setItem(WISHLIST_KEY, JSON.stringify(next));
+    setWishlistIds(next.map((item) => String(item.id)));
+  }
 
   const filteredProducts = products.filter(function (product) {
     const matchesCategory =
@@ -59,7 +96,9 @@ export default function Index() {
       <section className="flex flex-col lg:flex-row justify-between items-start gap-8 mb-10">
         <div className="max-w-xl">
           <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold tracking-wider mb-3">
-            <span className="text-[#9E3F1E]">02 / AUTUMN KILNــــــWHEEL-THROWN STONEWARE</span>
+            <span className="text-[#9E3F1E]">
+              02 / AUTUMN KILNــــــWHEEL-THROWN STONEWARE
+            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -69,7 +108,9 @@ export default function Index() {
           </div>
 
           <p className="text-sm md:text-base text-[#5C4D43] leading-relaxed">
-            Tactile stoneware fired at 1,240°C in small batches. Designed to anchor slow meals with organic rims, speckled iron-rich clay, and warm autumn glazes.
+            Tactile stoneware fired at 1,240°C in small batches. Designed to
+            anchor slow meals with organic rims, speckled iron-rich clay, and
+            warm autumn glazes.
           </p>
         </div>
 
@@ -77,8 +118,12 @@ export default function Index() {
           {SPECS.map(function (spec) {
             return (
               <div key={spec.label} className="px-6">
-                <p className="text-[10px] font-bold text-[#8C7A6B] mb-1">{spec.label}</p>
-                <p className="text-sm font-semibold text-[#2C1E16]">{spec.value}</p>
+                <p className="text-[10px] font-bold text-[#8C7A6B] mb-1">
+                  {spec.label}
+                </p>
+                <p className="text-sm font-semibold text-[#2C1E16]">
+                  {spec.value}
+                </p>
               </div>
             );
           })}
@@ -117,6 +162,8 @@ export default function Index() {
       <section className="flex flex-wrap gap-x-[2%] gap-y-8">
         {filteredProducts.map(function (product) {
           const colorsList = product.colors || [];
+          const isSaved = wishlistIds.includes(String(product.id));
+
           return (
             <article
               key={product.id}
@@ -126,6 +173,18 @@ export default function Index() {
                 <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-white text-[#2C1E16] text-[10px] font-bold">
                   {product.badge}
                 </span>
+
+                <button
+                  type="button"
+                  onClick={function (e) {
+                    toggleWishlist(e, product);
+                  }}
+                  title="Save to Wishlist"
+                  className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/95 flex items-center justify-center text-base text-[#9E3F1E] shadow-sm hover:scale-110 transition cursor-pointer"
+                >
+                  {isSaved ? "♥" : "♡"}
+                </button>
+
                 <img
                   src={product.imgSrc}
                   alt={product.alt || product.name}

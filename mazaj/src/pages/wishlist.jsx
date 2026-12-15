@@ -2,8 +2,18 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../hooks/useCart";
 
+const WISHLIST_KEY = "mazaj_wishlist_items_v1";
+
 export default function Wishlist({ items, removeItem }) {
   const { addToCart } = useCart();
+
+  const [savedItems, setSavedItems] = useState(function () {
+    try {
+      return JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  });
 
   const [localItems, setLocalItems] = useState([
     {
@@ -42,18 +52,21 @@ export default function Wishlist({ items, removeItem }) {
 
   const [message, setMessage] = useState("");
 
-  const activeItems = items || localItems;
+  const activeItems = items || [...savedItems, ...localItems];
 
   function handleRemove(id) {
     if (removeItem) {
       removeItem(id);
     } else {
-      let updatedItems = [];
-      for (let i = 0; i < localItems.length; i++) {
-        if (localItems[i].id !== id) {
-          updatedItems.push(localItems[i]);
-        }
-      }
+      const nextSaved = savedItems.filter(function (el) {
+        return String(el.id) !== String(id);
+      });
+      setSavedItems(nextSaved);
+      localStorage.setItem(WISHLIST_KEY, JSON.stringify(nextSaved));
+
+      const updatedItems = localItems.filter(function (el) {
+        return String(el.id) !== String(id);
+      });
       setLocalItems(updatedItems);
     }
   }
@@ -122,7 +135,7 @@ export default function Wishlist({ items, removeItem }) {
               >
                 <div className="relative">
                   <img
-                    src={item.image}
+                    src={item.image || item.imgSrc}
                     alt={item.name}
                     className="rounded-xl object-cover w-full h-[400px]"
                   />
