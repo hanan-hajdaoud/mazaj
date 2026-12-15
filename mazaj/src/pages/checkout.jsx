@@ -14,7 +14,7 @@ export default function Checkout({ onPlaceOrder }) {
       subtitle: "12 oz . Raw Clay Base & Satin Glaze",
       price: 38,
       quantity: 1,
-      image: "/image/mugs.png",
+      image: "/img/mugs.png",
     },
     {
       id: 2,
@@ -23,7 +23,7 @@ export default function Checkout({ onPlaceOrder }) {
       subtitle: "8.5 in . Oat Matte Interior",
       price: 46,
       quantity: 1,
-      image: "/image/Plates.png",
+      image: "/img/Plates.png",
     },
     {
       id: 3,
@@ -32,7 +32,7 @@ export default function Checkout({ onPlaceOrder }) {
       subtitle: "9 oz . 55-Hour Clean Soy Burn",
       price: 34,
       quantity: 1,
-      image: "/image/candle1.png",
+      image: "/img/candle1.png",
     },
   ]);
 

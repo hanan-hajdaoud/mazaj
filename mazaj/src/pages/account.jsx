@@ -15,7 +15,7 @@ export default function Account({ orders }) {
       status: "In Transit",
       name: "Sienna Pour-Over Set",
       details: "Qty: 1 • 118.00 ₪",
-      image: "/image/Sienna .png",
+      image: "/img/Sienna .png",
     },
     {
       id: "#HC-3910",
@@ -23,7 +23,7 @@ export default function Account({ orders }) {
       status: "Delivered",
       name: "Oatmeal Stoneware Plates",
       details: "Set of 4 • 164.00 ₪",
-      image: "/image/Stoneware .png",
+      image: "/img/Stoneware .png",
     },
     {
       id: "#HC-3744",
@@ -31,7 +31,7 @@ export default function Account({ orders }) {
       status: "Delivered",
       name: "Cedar & Fig Vessel Candle",
       details: "Qty: 2 • 76.00 ₪",
-      image: "/image/candle2.png",
+      image: "/img/candle2.png",
     },
   ];
 

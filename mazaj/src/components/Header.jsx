@@ -1,12 +1,17 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { searchProducts } from "../api/mockApi";
 import { useCart } from "../hooks/useCart";
 
 export default function Header() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
   const initialQuery = searchParams.get("search") || "";
   const [searchQuery, setSearchQuery] = useState(initialQuery);
+  const [results, setResults] = useState([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const { totalCount, clearCart } = useCart();
 
@@ -14,19 +19,109 @@ export default function Header() {
     setSearchQuery(searchParams.get("search") || "");
   }, [searchParams]);
 
-  const handleSearchSubmit = (e) => {
+  useEffect(() => {
+    const trimmed = searchQuery.trim();
+    if (!trimmed) {
+      setResults([]);
+      setIsSearching(false);
+      return;
+    }
+
+    let isCancelled = false;
+    setIsSearching(true);
+
+    searchProducts(trimmed)
+      .then((matched) => {
+        if (!isCancelled) {
+          setResults(Array.isArray(matched) ? matched : []);
+          setIsSearching(false);
+        }
+      })
+      .catch(() => {
+        if (!isCancelled) {
+          setResults([]);
+          setIsSearching(false);
+        }
+      });
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [searchQuery]);
+
+  const getCategoryPageUrl = (product, fallbackTerm = "") => {
+    const cat = String(product?.category || "").toLowerCase();
+    const id = String(product?.id || "").toLowerCase();
+    const candleIds = [
+      "cinnamon",
+      "vanilla",
+      "cedarwood",
+      "fig",
+      "amber",
+      "pillar-trio",
+    ];
+
+    const queryValue = encodeURIComponent(product?.name || fallbackTerm || "");
+
+    if (
+      cat.includes("candle") ||
+      Boolean(product?.burnTime) ||
+      candleIds.includes(id)
+    ) {
+      return `/candles?search=${queryValue}`;
+    }
+    if (cat.includes("plate")) {
+      return `/plates?search=${queryValue}`;
+    }
+    if (cat.includes("accessor")) {
+      return `/mug-accessories?search=${queryValue}`;
+    }
+    return `/mugs?search=${queryValue}`;
+  };
+
+  const goToProduct = (product) => {
+    if (!product) return;
+    setIsDropdownOpen(false);
+    navigate(getCategoryPageUrl(product, searchQuery.trim()));
+  };
+
+  const handleSearchSubmit = async (e) => {
     if (e) e.preventDefault();
     const trimmed = searchQuery.trim();
-    if (trimmed) {
-      navigate(`/mugs?search=${encodeURIComponent(trimmed)}`);
-    } else {
-      navigate("/mugs");
+    if (!trimmed) return;
+
+    setIsDropdownOpen(false);
+
+    const matched =
+      results.length > 0 ? results : await searchProducts(trimmed);
+    const safeMatched = Array.isArray(matched) ? matched : [];
+
+    if (safeMatched.length > 0) {
+      const first = safeMatched[0];
+      const allSameCategory = safeMatched.every(
+        (item) =>
+          String(item?.category || "").toLowerCase() ===
+          String(first?.category || "").toLowerCase()
+      );
+
+      if (allSameCategory) {
+        const baseUrl = getCategoryPageUrl(first, trimmed).split("?")[0];
+        navigate(`${baseUrl}?search=${encodeURIComponent(trimmed)}`);
+      } else {
+        goToProduct(first);
+      }
     }
   };
 
   const handleClearSearch = () => {
     setSearchQuery("");
-    navigate("/mugs");
+    setResults([]);
+    setIsDropdownOpen(false);
+
+    const listPages = ["/mugs", "/plates", "/candles", "/mug-accessories", "/accessories"];
+    if (listPages.includes(location.pathname)) {
+      navigate(location.pathname);
+    }
   };
 
   return (
@@ -63,6 +158,7 @@ export default function Header() {
           </Link>
         </nav>
 
+<<<<<<< HEAD
         <div className="w-full lg:w-auto flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
           <form
             onSubmit={handleSearchSubmit}
@@ -89,10 +185,85 @@ export default function Header() {
             <button
               type="submit"
               className="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm rounded-lg bg-[#3b2314] text-white hover:bg-[#573520] transition-colors cursor-pointer shrink-0"
+=======
+        <div className="flex items-center gap-3">
+          <div className="relative">
+            <form
+              onSubmit={handleSearchSubmit}
+              className="flex items-center gap-1"
+>>>>>>> b7067fe5567c812cc3c2d041a038b557c8939635
             >
-              Search
-            </button>
-          </form>
+              <input
+                type="text"
+                value={searchQuery}
+                onFocus={() => setIsDropdownOpen(true)}
+                onBlur={() => setTimeout(() => setIsDropdownOpen(false), 180)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setIsDropdownOpen(true);
+                }}
+                placeholder="Search products..."
+                aria-label="Search products"
+                className="px-3 py-1.5 text-sm rounded-lg border border-[#e0cbbd] bg-white text-[#3b2314] focus:outline-none focus:border-[#9c5a3c]"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={handleClearSearch}
+                  title="Clear search"
+                  className="px-2 py-1.5 text-xs rounded-lg border border-[#e0cbbd] bg-white text-[#6e5241] hover:bg-[#f7ece5]"
+                >
+                  ✕
+                </button>
+              )}
+              <button
+                type="submit"
+                className="px-3 py-1.5 text-sm rounded-lg bg-[#3b2314] text-white hover:bg-[#573520] transition-colors cursor-pointer"
+              >
+                Search
+              </button>
+            </form>
+
+            {isDropdownOpen && searchQuery.trim() !== "" && (
+              <div className="absolute left-0 right-0 mt-1.5 bg-white border border-[#e0cbbd] rounded-xl shadow-lg max-h-72 overflow-y-auto z-50">
+                {isSearching ? (
+                  <p className="px-3.5 py-3 text-xs text-[#6e5241]">
+                    Searching...
+                  </p>
+                ) : results.length === 0 ? (
+                  <p className="px-3.5 py-3 text-xs text-[#6e5241]">
+                    No products found for "{searchQuery.trim()}"
+                  </p>
+                ) : (
+                  <ul className="divide-y divide-[#f2e4dc]">
+                    {results.map((item) => (
+                      <li key={item.id}>
+                        <button
+                          type="button"
+                          onMouseDown={() => goToProduct(item)}
+                          className="w-full text-left px-3.5 py-2.5 hover:bg-[#fdf6f2] transition-colors flex items-center justify-between gap-2 cursor-pointer"
+                        >
+                          <div>
+                            <p className="text-xs font-semibold text-[#3b2314]">
+                              {item.name}
+                            </p>
+                            <p className="text-[11px] text-[#6e5241] capitalize">
+                              {item.subCategory || item.category}
+                            </p>
+                          </div>
+                          {item.price != null && (
+                            <span className="text-xs font-semibold text-[#9c5a3c] shrink-0">
+                              {item.price} ₪
+                            </span>
+                          )}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </div>
 
           <Link
             to="/wishlist"

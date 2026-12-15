@@ -108,28 +108,28 @@ function showReviews() {
       name: "Classic Mug",
       price: 50,
       category: "Mugs",
-      image: "images/mug1.png",
+      image: "img/mug1.png",
       description: "A simple ceramic mug for your daily coffee."
     },
     {
       name: "Cozy Mug",
       price: 65,
       category: "Mugs",
-      image: "images/mug2.png",
+      image: "img/mug2.png",
       description: "A warm and comfortable design for tea lovers."
     },
     {
       name: "Vanilla Candle",
       price: 60,
       category: "Candles",
-      image: "images/candle.png",
+      image: "img/candle.png",
       description: "A soft vanilla scent for relaxing evenings."
     },
     {
       name: "Cozy Gift Box",
       price: 115,
       category: "Gifts",
-      image: "images/gift1.png",
+      image: "img/gift1.png",
       description: "A lovely mug and candle in one special box."
     }
   ];
