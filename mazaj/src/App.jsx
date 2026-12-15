@@ -1,13 +1,4 @@
-
-import { useState, useEffect } from "react";
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  useNavigate,
-  useLocation
-} from "react-router-dom";
-
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 
 import Home from "./pages/home";
@@ -30,64 +21,18 @@ import Checkout from "./pages/checkout";
 import Wishlist from "./pages/wishlist";
 import Account from "./pages/account";
 
-function HomePage() {
-
-  const [category, setCategory] = useState("All");
-  const [search, setSearch] = useState("");
-
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  function goToPage(name) {
-    navigate(name === "home" ? "/" : "/" + name);
-  }
-
-  useEffect(() => {
-    const selected = new URLSearchParams(location.search).get("category");
-
-    if (selected) {
-      setCategory(selected);
-      setSearch("");
-    }
-
-    const section = location.hash.slice(1);
-
-    if (section === "search") {
-      document.getElementById("products")?.scrollIntoView();
-      document.querySelector("#products input")?.focus();
-    }
-    else if (section) {
-      document.getElementById(section)?.scrollIntoView();
-    }
-    else {
-      window.scrollTo(0, 0);
-    }
-
-  }, [location]);
-
-  return (
-    <Home
-      goToPage={goToPage}
-      category={category}
-      setCategory={setCategory}
-      search={search}
-      setSearch={setSearch}
-    />
-  );
-}
-
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-
         <Route path="/" element={<Layout />}>
-
-          <Route index element={<HomePage />} />
-            <Route path="home" element={<HomePage />} />
+          
+          <Route index element={<Home />} />
+          <Route path="home" element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
 
+          
           <Route path="mugs" element={<Mugs />} />
           <Route path="mug-details" element={<MugDetails />} />
           <Route path="mug-details/:id" element={<MugDetails />} />
@@ -112,16 +57,9 @@ export default function App() {
           <Route path="checkout" element={<Checkout />} />
           <Route path="cart" element={<Checkout />} />
 
-          <Route index element={<Home />} />
-          <Route path="home" element={<Home />} />
-          <Route path="about" element={<About />} />
-          <Route path="contact" element={<Contact />} />
-
           
-          <Route path="*" element={<Mugs />} />
-
+          <Route path="*" element={<Home />} />
         </Route>
-
       </Routes>
     </BrowserRouter>
   );

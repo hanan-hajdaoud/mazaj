@@ -1,6 +1,7 @@
 import { useCart } from "../hooks/useCart";
 import { useEffect, useState } from "react";
 import { fetchProductById } from "../api/mockApi";
+import { Link, useParams } from "react-router-dom";
 
 const DEFAULT_THUMBNAILS = [
   {
@@ -44,7 +45,15 @@ const DEFAULT_GLAZE_OPTIONS = [
   },
 ];
 
-export default function MugDetails({ productId = "solstice-morning-mug" }) {
+export default function MugDetails({ productId: propProductId }) {
+  const params = useParams();
+  const activeProductId =
+    params.id ||
+    params.productId ||
+    params.slug ||
+    propProductId ||
+    "solstice-morning-mug";
+
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -71,10 +80,11 @@ export default function MugDetails({ productId = "solstice-morning-mug" }) {
       try {
         setLoading(true);
         setError("");
-        const data = await fetchProductById(productId);
+        const data = await fetchProductById(activeProductId);
         if (!active) return;
         setProduct(data);
         setActiveThumbIndex(0);
+        setQty(1);
         const options = data.glazeOptions?.length
           ? data.glazeOptions
           : DEFAULT_GLAZE_OPTIONS;
@@ -90,7 +100,7 @@ export default function MugDetails({ productId = "solstice-morning-mug" }) {
     return () => {
       active = false;
     };
-  }, [productId]);
+  }, [activeProductId]);
 
   useEffect(() => {
     try {
@@ -189,6 +199,23 @@ export default function MugDetails({ productId = "solstice-morning-mug" }) {
 
   return (
     <main className="max-w-6xl mx-auto px-6 py-10">
+      <div className="flex items-center justify-between mb-6 text-sm">
+        <Link
+          to="/mugs"
+          className="inline-flex items-center gap-1.5 text-[#3b2314] hover:text-[#9c5a3c] transition-colors"
+        >
+          <span>←</span>
+          <span>Back to Mugs</span>
+        </Link>
+
+        <Link
+          to="/mug-accessories"
+          className="inline-flex items-center gap-1.5 text-[#3b2314] hover:text-[#9c5a3c] transition-colors"
+        >
+          <span>Mug Accessories</span>
+          <span>→</span>
+        </Link>
+      </div>
       <section className="spotlight-section bg-[#F6EFE9] border border-[#EDE3DA] rounded-3xl p-6 md:p-10">
         <p className="section-subtitle text-[11px] font-semibold tracking-wider text-[#9A4728] uppercase mb-6">
           02/FEATURED SPOTLIGHT ــــــSignature Studio Piece
@@ -245,7 +272,6 @@ export default function MugDetails({ productId = "solstice-morning-mug" }) {
               </h1>
               <span className="spotlight-price text-xl font-medium text-[#9A4728]">
                 {product.price + "₪"}
-
               </span>
             </div>
 
@@ -357,7 +383,7 @@ export default function MugDetails({ productId = "solstice-morning-mug" }) {
               >
                 {addedFeedback
                   ? `Added (${qty}) ✓`
-                  : `Add to Cart - $${totalPrice}`}
+                  : `Add to Cart -  ₪${totalPrice}`}
               </button>
             </div>
           </div>

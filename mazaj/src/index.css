@@ -7,3 +7,8 @@ div[class*="rounded-xl"],
 div[class*="rounded-2xl"] {
   border: 1px solid #d8cbb8 !important;
 }
+
+body {
+  background-color: #FAF4F0;
+  color: #3D251B;
+}

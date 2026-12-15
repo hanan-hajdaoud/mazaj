@@ -170,6 +170,66 @@ export default function Contact() {
 
       </section>
 
+<section className="bg-[#F7E4D9] text-center px-6 py-16 mt-10">
+
+  <p className="text-[#A33E19] text-sm font-bold mb-3">
+    A LITTLE SOMETHING FOR YOU
+  </p>
+
+  <h2 className="text-4xl font-serif font-bold text-[#3D251B] mb-4">
+    Join the MAZAJ Family
+  </h2>
+
+  <p className="text-stone-600 mb-8">
+    Be the first to discover new collections,
+    special offers and cozy moments.
+  </p>
+
+  <form
+    className="max-w-2xl mx-auto grid gap-4"
+    onSubmit={(e) => {
+      e.preventDefault();
+      alert("Thank you for subscribing! (Demo)");
+      e.target.reset();
+    }}
+  >
+
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <input
+        type="text"
+        placeholder="Your name"
+        aria-label="Your name"
+        required
+        className="bg-white border border-stone-300 rounded-lg p-4"
+      />
+
+      <input
+        type="email"
+        placeholder="Your email address"
+        aria-label="Your email address"
+        required
+        className="bg-white border border-stone-300 rounded-lg p-4"
+      />
+
+    </div>
+
+    <button
+      type="submit"
+      className="bg-[#A33E19] text-white py-4 rounded-lg hover:bg-[#803015] cursor-pointer"
+    >
+      Subscribe Now
+    </button>
+
+  </form>
+
+  <p className="text-xs text-stone-500 mt-5">
+    A little warmth, delivered to your inbox.
+  </p>
+
+</section>
+
+
     </main>
   );
 }

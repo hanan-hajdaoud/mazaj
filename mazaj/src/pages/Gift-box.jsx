@@ -3,16 +3,55 @@ import { useNavigate } from "react-router-dom";
 import { useCart } from "../hooks/useCart";
 
 const SCENTS = [
-  { id: "cinnamon", name: "Spiced Cinnamon", notes: "Warm & Spicy" },
-  { id: "vanilla", name: "Smoked Vanilla", notes: "Rich & Cozy" },
-  { id: "fig", name: "Roasted Fig", notes: "Sweet & Earthy" },
-  { id: "cedarwood", name: "Atlas Cedarwood", notes: "Woody & Fresh" },
-  { id: "amber", name: "Amber & Clove", notes: "Spiced & Warm" },
+  {
+    id: "cinnamon",
+    name: "Spiced Cinnamon",
+    notes: "Warm & Spicy",
+    image: "/images/cinnamon.jpg",
+  },
+  {
+    id: "vanilla",
+    name: "Smoked Vanilla",
+    notes: "Rich & Cozy",
+    image: "/images/vanilla.jpg",
+  },
+  {
+    id: "fig",
+    name: "Roasted Fig",
+    notes: "Sweet & Earthy",
+    image: "/images/featured-fig.jpg",
+  },
+  {
+    id: "cedarwood",
+    name: "Atlas Cedarwood",
+    notes: "Woody & Fresh",
+    image: "/images/cedarwood.jpg",
+  },
+  {
+    id: "amber",
+    name: "Amber & Clove",
+    notes: "Resinous & Deep",
+    image: "/images/amber.jpg",
+  },
 ];
 
 const RIBBONS = [
-  { id: "Terracotta", label: "Terracotta", badgeClass: "bg-[#9E4722] text-white" },
-  { id: "Sage", label: "Sage", badgeClass: "bg-[#6B7F6E] text-white" },
+  {
+    id: "Terracotta",
+    label: "Terracotta",
+    subtitle: "Raw Sienna Linen",
+    swatchClass: "bg-[#9E4722]",
+    ribbonColor: "#9E4722",
+    activeBorder: "border-2 border-terracotta text-terracotta font-semibold",
+  },
+  {
+    id: "Sage",
+    label: "Sage",
+    subtitle: "Botanical Olive",
+    swatchClass: "bg-[#5F735B]",
+    ribbonColor: "#5F735B",
+    activeBorder: "border-2 border-[#5F735B] text-[#5F735B] font-semibold",
+  },
 ];
 
 export default function GiftBox({ onAddToBag }) {
@@ -76,7 +115,7 @@ export default function GiftBox({ onAddToBag }) {
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-10">
-      <section className="py-12" id="gift-box-section">
+      <section className="py-6" id="gift-box-section">
         <div className="max-w-6xl mx-auto px-5">
           <div className="mb-6">
             <button
@@ -99,18 +138,19 @@ export default function GiftBox({ onAddToBag }) {
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7 bg-blush p-6 rounded-2xl border border-sand space-y-6">
+            
+            <div className="lg:col-span-7 bg-[#FBF1EB] p-6 md:p-7 rounded-2xl border border-[#EFE0D6] space-y-7">
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-semibold text-base text-espresso">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="font-serif font-semibold text-lg text-espresso">
                     1. Select 3 Scents
-                  </h3>
-                  <span className="text-xs font-semibold text-terracotta">
-                    {selectedScents.length} / 3 selected
+                  </h2>
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#F3DFD3] text-[#9E4722]">
+                    {selectedScents.length} / 3 Selected
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {SCENTS.map((scent) => {
                     const isSelected = selectedScents.includes(scent.name);
                     return (
@@ -120,19 +160,32 @@ export default function GiftBox({ onAddToBag }) {
                         onClick={() => toggleScent(scent.name)}
                         className={
                           isSelected
-                            ? "text-left p-4 rounded-xl bg-terracotta text-white transition"
-                            : "text-left p-4 rounded-xl bg-cream text-espresso border border-sand hover:border-terracotta transition"
+                            ? "w-full text-left px-4 py-3.5 rounded-xl bg-[#9E4722] text-white shadow-sm transition flex items-center justify-between gap-3"
+                            : "w-full text-left px-4 py-3.5 rounded-xl bg-[#FDF6F2] text-espresso border border-[#EAD7CC] hover:border-[#9E4722] transition flex items-center justify-between gap-3"
                         }
                       >
-                        <strong className="block text-sm">{scent.name}</strong>
+                        <div>
+                          <strong className="block text-sm font-semibold">
+                            {scent.name}
+                          </strong>
+                          <span
+                            className={
+                              isSelected
+                                ? "block text-xs text-white/85 mt-0.5"
+                                : "block text-xs text-mocha mt-0.5"
+                            }
+                          >
+                            {scent.notes}
+                          </span>
+                        </div>
                         <span
                           className={
                             isSelected
-                              ? "text-xs opacity-90"
-                              : "text-xs text-mocha"
+                              ? "w-5 h-5 rounded-full border border-white/80 flex items-center justify-center text-[11px] shrink-0"
+                              : "w-5 h-5 rounded-full border border-[#C8B0A2] text-mocha flex items-center justify-center text-xs shrink-0"
                           }
                         >
-                          {scent.notes}
+                          {isSelected ? "✓" : "+"}
                         </span>
                       </button>
                     );
@@ -140,24 +193,19 @@ export default function GiftBox({ onAddToBag }) {
                 </div>
 
                 {limitNotice && (
-                  <p className="mt-3 text-xs font-medium text-terracotta">
+                  <p className="mt-3 text-xs font-medium text-[#9E4722]">
                     {limitNotice}
                   </p>
                 )}
               </div>
 
               <div>
-                <h3 className="font-semibold text-base text-espresso mb-3">
+                <h2 className="font-serif font-semibold text-lg text-espresso mb-3.5">
                   2. Choose Linen Ribbon
-                </h3>
-                <div className="grid grid-cols-2 gap-3">
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {RIBBONS.map((item) => {
                     const isActive = ribbon === item.id;
-                    const activeClasses =
-                      item.id === "Sage"
-                        ? "p-3 rounded-xl bg-cream border-2 border-[#6B7F6E] font-semibold text-sm text-[#6B7F6E]"
-                        : "p-3 rounded-xl bg-cream border-2 border-terracotta font-semibold text-sm text-terracotta";
-
                     return (
                       <button
                         key={item.id}
@@ -168,11 +216,21 @@ export default function GiftBox({ onAddToBag }) {
                         }}
                         className={
                           isActive
-                            ? activeClasses
-                            : "p-3 rounded-xl bg-cream border border-sand text-sm text-mocha hover:border-terracotta transition"
+                            ? `p-3.5 rounded-xl bg-white ${item.activeBorder} transition flex items-center gap-3 text-left`
+                            : "p-3.5 rounded-xl bg-[#FDF6F2] border border-[#EAD7CC] hover:border-[#9E4722] transition flex items-center gap-3 text-left"
                         }
                       >
-                        {item.label}
+                        <span
+                          className={`w-5 h-5 rounded-full shrink-0 ${item.swatchClass}`}
+                        />
+                        <div>
+                          <span className="block text-sm font-semibold text-espresso">
+                            {item.label}
+                          </span>
+                          <span className="block text-xs text-mocha">
+                            {item.subtitle}
+                          </span>
+                        </div>
                       </button>
                     );
                   })}
@@ -180,53 +238,70 @@ export default function GiftBox({ onAddToBag }) {
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-blush p-6 rounded-2xl border border-sand space-y-5">
+            
+            <div className="lg:col-span-5 bg-[#FBF1EB] p-6 rounded-2xl border border-[#EFE0D6] space-y-5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold tracking-wider uppercase text-mocha">
-                  CURATED TRIO BOX
+                <span className="text-[11px] font-semibold tracking-widest uppercase text-mocha">
+                  LIVE BOX PREVIEW
                 </span>
-                <div className="text-lg font-bold text-espresso">
+                <div className="text-base font-bold text-[#9E4722]">
                   ₪ 118{" "}
-                  <span className="line-through text-sm font-normal text-mocha">
-                    ₪ 130
+                  <span className="line-through text-xs font-normal text-mocha/70 ml-1">
+                    ₪ 132
                   </span>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-xs text-mocha">
-                <span>Selected Ribbon:</span>
-                <span className={`px-2.5 py-1 rounded-full font-semibold ${activeRibbon.badgeClass}`}>
-                  {activeRibbon.label}
-                </span>
-              </div>
+              
+              <div className="relative bg-white rounded-xl border border-[#EAD7CC] p-5 min-h-60 flex flex-col items-center justify-center overflow-hidden">
+              
+                <div
+                  className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-3.5 opacity-85"
+                  style={{ backgroundColor: activeRibbon.ribbonColor }}
+                />
+                
+                <div
+                  className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-3.5 opacity-85"
+                  style={{ backgroundColor: activeRibbon.ribbonColor }}
+                />
 
-              <div className="bg-cream border-2 border-dashed border-[#D8C2B5] rounded-xl p-5 min-h-45 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
-                {selectedScents.length > 0 ? (
-                  selectedScents.map((scentName) => (
-                    <div
-                      key={scentName}
-                      className="bg-white px-3 py-2 rounded-lg shadow-sm text-sm font-semibold text-espresso"
-                    >
-                      {scentName}
-                    </div>
-                  ))
-                ) : (
-                  <p className="text-xs text-mocha text-center">
-                    No scents selected yet. Pick up to 3 scents on the left.
-                  </p>
-                )}
+                
+                <div className="relative z-10 grid grid-cols-3 gap-2.5 w-full mb-4">
+                  {[0, 1, 2].map((slotIndex) => {
+                    const scentName = selectedScents[slotIndex];
+                    return (
+                      <div
+                        key={slotIndex}
+                        className="bg-[#FDF8F5] border border-[#E7D4C8] rounded-lg px-2 py-3 text-center shadow-xs min-h-19 flex flex-col items-center justify-center"
+                      >
+                        <span className="text-sm mb-1" aria-hidden="true">
+                          🕯️
+                        </span>
+                        <span className="text-[11px] font-medium text-espresso truncate max-w-full">
+                          {scentName || "Empty Slot"}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                
+                <div className="relative z-10 bg-white/95 border border-[#E5D2C6] px-3.5 py-1 rounded-full text-[11px] font-medium text-mocha shadow-2xs">
+                  Wrapped in {activeRibbon.label} Linen
+                </div>
               </div>
 
               <button
                 type="button"
                 onClick={handleAddToBag}
-                className="w-full py-3.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm transition"
+                className="w-full py-3.5 px-4 rounded-xl bg-[#9E4722] hover:bg-[#833919] text-white font-semibold text-sm transition flex items-center justify-center gap-2"
               >
-                🛍️ Add Custom Gift Box to Bag
+                <span aria-hidden="true">🎁</span>
+                <span>Add Custom Gift Box to Bag</span>
               </button>
 
               {addedToBag && (
-                <p className="text-xs font-semibold text-espresso bg-cream border border-sand rounded-xl p-3 text-center">
+                <p className="text-xs font-semibold text-espresso bg-white border border-[#EAD7CC] rounded-xl p-3 text-center">
                   Added to bag: {selectedScents.join(" + ")} ({activeRibbon.label} ribbon)
                 </p>
               )}

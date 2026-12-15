@@ -8,7 +8,8 @@ export async function fetchProducts(category = "") {
     return PRODUCTS;
   }
   return PRODUCTS.filter(
-    (item) => item.category && item.category.toLowerCase() === category.toLowerCase()
+    (item) =>
+      item.category && item.category.toLowerCase() === category.toLowerCase(),
   );
 }
 
@@ -30,7 +31,7 @@ export async function searchProducts(query = "") {
       item.name?.toLowerCase().includes(q) ||
       item.category?.toLowerCase().includes(q) ||
       item.tailText?.toLowerCase().includes(q) ||
-      item.handleStyle?.toLowerCase().includes(q)
+      item.handleStyle?.toLowerCase().includes(q),
   );
 }
 
