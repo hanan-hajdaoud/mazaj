@@ -4,15 +4,6 @@ import { useCart } from "../hooks/useCart";
 
 const WISHLIST_KEY = "mazaj_wishlist_items_v1";
 
-function resolveImg(src) {
-  if (!src) return "/img/about.png";
-  if (typeof src !== "string") return "/img/about.png";
-  if (src.startsWith("http://") || src.startsWith("https://") || src.startsWith("/")) {
-    return src;
-  }
-  return "/" + src.replace(/^\.?\//, "");
-}
-
 export default function Wishlist({ items, removeItem }) {
   const { addToCart } = useCart();
 
@@ -62,7 +53,7 @@ export default function Wishlist({ items, removeItem }) {
 
   const [message, setMessage] = useState("");
 
-  const mergedItems =
+  const activeItems =
     items ||
     [...savedItems, ...localItems].filter(function (item, index, arr) {
       return (
@@ -91,29 +82,32 @@ export default function Wishlist({ items, removeItem }) {
 
   function handleAddToBag(product) {
     const cleanPrice =
-      Number(String(product.price ?? "").replace(/[₪$]/g, "").trim()) || 0;
-    const cleanImg = resolveImg(product.image || product.imgSrc || product.img);
+      Number(String(product.price).replace(/[₪$]/g, "").trim()) || 0;
+    const productImg = product.image || product.imgSrc || product.img || "";
 
     addToCart(
       {
         ...product,
-        image: cleanImg,
-        imgSrc: cleanImg,
+        image: productImg,
+        imgSrc: productImg,
         price: cleanPrice,
-        glaze: product.glaze || "Standard",
-        size: product.size || "Standard",
+        glaze: "Standard",
+        size: "Standard",
       },
-      1
+      1,
     );
 
     setMessage("Added " + product.name + " to Bag!");
-    setTimeout(() => setMessage(""), 3000);
+
+    setTimeout(function () {
+      setMessage("");
+    }, 3000);
   }
 
   return (
-    <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
+    <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
       {message !== "" && (
-        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 bg-[#2C1E16] text-white text-xs sm:text-sm px-4 sm:px-6 py-3 rounded-xl shadow-md text-center sm:text-left">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 bg-[#2C1E16] text-white px-6 py-3 rounded-xl text-center sm:text-left">
           {message}
         </div>
       )}
@@ -121,33 +115,30 @@ export default function Wishlist({ items, removeItem }) {
       <div className="mb-3">
         <Link
           to="/account"
-          className="text-xs sm:text-sm text-[#2C1E16] hover:text-[#A23E18]"
+          className="text-sm text-[#2C1E16] hover:text-[#A23E18]"
         >
           ← Account
         </Link>
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1.5 mb-6 sm:mb-[25px]">
-        <p className="font-serif font-bold text-[#2C1E16] text-2xl sm:text-3xl md:text-[36px]">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 mb-6 sm:mb-[25px]">
+        <p className="font-serif font-bold text-[#2C1E16] text-2xl sm:text-[36px]">
           Saved Wishlist
         </p>
-        <p className="text-[#6E5D55] text-xs sm:text-[14px]">
-          Curated for your table
-        </p>
+        <p className="text-[#6E5D55] text-[14px]">Curated for your table</p>
       </div>
 
-      {mergedItems.length === 0 ? (
-        <p className="text-center text-[#6E5D55] text-base sm:text-[20px] py-12 sm:py-16">
+      {activeItems.length === 0 ? (
+        <p className="text-center text-[#6E5D55] text-lg sm:text-[20px] py-16">
           Your wishlist is currently empty.
         </p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-[30px]">
-          {mergedItems.map((item) => {
+          {activeItems.map(function (item) {
             const displayPrice =
               typeof item.price === "number"
                 ? `${item.price.toFixed(2)} ₪`
-                : String(item.price ?? "").replace(/\$/g, "") + " ₪";
-            const imgSrc = resolveImg(item.image || item.imgSrc || item.img);
+                : String(item.price).replace(/\$/g, "") + " ₪";
 
             return (
               <div
@@ -156,35 +147,34 @@ export default function Wishlist({ items, removeItem }) {
               >
                 <div className="relative">
                   <img
-                    src={imgSrc}
+                    src={item.image || item.imgSrc}
                     alt={item.name}
-                    onError={(e) => {
-                      if (e.currentTarget.dataset.fallbackApplied) return;
-                      e.currentTarget.dataset.fallbackApplied = "1";
-                      e.currentTarget.src = "/img/about.png";
-                    }}
-                    className="rounded-xl object-cover w-full h-64 sm:h-80 md:h-[400px]"
+                    className="rounded-xl object-cover w-full h-64 sm:h-[400px]"
                   />
                   <button
                     type="button"
-                    onClick={() => handleRemove(item.id)}
-                    className="absolute top-3 right-3 bg-white rounded-full w-11 h-11 sm:w-14 sm:h-14 flex justify-center items-center text-xl sm:text-[26px] cursor-pointer hover:bg-[#FCEEE8] shadow-xs"
+                    onClick={function () {
+                      handleRemove(item.id);
+                    }}
+                    className="absolute top-3 right-3 bg-white rounded-full w-11 h-11 sm:w-14 sm:h-14 flex justify-center items-center text-xl sm:text-[26px] cursor-pointer hover:bg-[#FCEEE8]"
                   >
                     ♡
                   </button>
                 </div>
 
                 <div className="flex flex-col gap-[6px] min-w-0">
-                  <p className="text-[#2C1E16] font-bold text-xl sm:text-2xl md:text-[30px] leading-snug">
+                  <p className="text-[#2C1E16] font-bold text-xl sm:text-[30px]">
                     {item.name}
                   </p>
-                  <div className="flex flex-wrap justify-between items-center gap-2 mt-1">
+                  <div className="flex justify-between items-center gap-2">
                     <p className="text-[#6E5D55] text-base sm:text-[20px]">
                       {displayPrice}
                     </p>
                     <button
                       type="button"
-                      onClick={() => handleAddToBag(item)}
+                      onClick={function () {
+                        handleAddToBag(item);
+                      }}
                       className="text-[#A23E18] font-medium text-sm sm:text-[16px] hover:underline cursor-pointer shrink-0"
                     >
                       Add to Bag
