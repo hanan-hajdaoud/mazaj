@@ -34,7 +34,7 @@ export default function About() {
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center px-16 py-16">
 
-        <img src="images/about.png" alt="Our Story"
+        <img src="img/about.png" alt="Our Story"
           className="w-full h-96 object-cover rounded-xl" />
 
         <div>
