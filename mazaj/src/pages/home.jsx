@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 
 export default function Mugs({
@@ -11,6 +10,18 @@ export default function Mugs({
 
   const [cart, setCart] = useState([]);
   const [reviewIndex, setReviewIndex] = useState(0);
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim()) return;
+    setSubmitted(true);
+    setName("");
+    setEmail("");
+  };
 
 const reviews = [
   {
@@ -405,43 +416,112 @@ function showReviews() {
         </div>
 
       </section>
+
       <section className="py-16 px-8">
 
-  <p className="text-sm text-[#A33E19] mb-2">
-    CUSTOMER REVIEWS
-  </p>
+        <p className="text-sm text-[#A33E19] mb-2">
+          CUSTOMER REVIEWS
+        </p>
 
-  <div className="flex justify-between items-center mb-8">
+        <div className="flex justify-between items-center mb-8">
 
-    <h2 className="text-3xl font-serif font-bold">
-      Loved in Homes Everywhere
-    </h2>
+          <h2 className="text-3xl font-serif font-bold">
+            Loved in Homes Everywhere
+          </h2>
 
-    <div className="flex gap-3">
+          <div className="flex gap-3">
 
-      <button
-        onClick={previousReview}
-        aria-label="Previous review"
-        className="bg-[#F7E4D9] w-10 h-10 rounded-full cursor-pointer hover:bg-[#EBCDBB]">
-        ←
-      </button>
+            <button
+              onClick={previousReview}
+              aria-label="Previous review"
+              className="bg-[#F7E4D9] w-10 h-10 rounded-full cursor-pointer hover:bg-[#EBCDBB]">
+              ←
+            </button>
 
-      <button
-        onClick={nextReview}
-        aria-label="Next review"
-        className="bg-[#F7E4D9] w-10 h-10 rounded-full cursor-pointer hover:bg-[#EBCDBB]">
-        →
-      </button>
+            <button
+              onClick={nextReview}
+              aria-label="Next review"
+              className="bg-[#F7E4D9] w-10 h-10 rounded-full cursor-pointer hover:bg-[#EBCDBB]">
+              →
+            </button>
 
-    </div>
+          </div>
 
-  </div>
+        </div>
 
-  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-    {showReviews()}
-  </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {showReviews()}
+        </div>
 
-</section>
+      </section>
+
+      <section className="bg-[#FAF4F0] py-14 px-6 border-t border-[#E6DCD2] mt-10">
+        <div className="max-w-xl mx-auto bg-white p-7 sm:p-8 rounded-xl shadow-sm border border-[#EDE4DA]">
+          <h2 className="text-2xl font-bold text-[#3D251B] text-center mb-2">
+            Leave Your Details
+          </h2>
+          <p className="text-sm text-[#3D251B]/75 text-center mb-6">
+            Add your name and email and click submit.
+          </p>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label
+                htmlFor="home-details-name"
+                className="block text-sm font-medium text-[#3D251B] mb-1"
+              >
+                Name
+              </label>
+              <input
+                id="home-details-name"
+                type="text"
+                required
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (submitted) setSubmitted(false);
+                }}
+                placeholder="Your name"
+                className="w-full px-4 py-2.5 rounded-lg border border-[#D8CFC4] bg-[#FAF4F0]/50 text-[#3D251B] focus:outline-none focus:border-[#A33E19]"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="home-details-email"
+                className="block text-sm font-medium text-[#3D251B] mb-1"
+              >
+                Email
+              </label>
+              <input
+                id="home-details-email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (submitted) setSubmitted(false);
+                }}
+                placeholder="Your email"
+                className="w-full px-4 py-2.5 rounded-lg border border-[#D8CFC4] bg-[#FAF4F0]/50 text-[#3D251B] focus:outline-none focus:border-[#A33E19]"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full bg-[#A33E19] hover:bg-[#803015] text-white font-medium py-3 rounded-lg transition cursor-pointer"
+            >
+              Submit
+            </button>
+
+            {submitted && (
+              <p className="text-center text-sm font-medium text-[#3D251B] bg-[#F7E4D9] py-2.5 rounded-lg">
+                Submitted successfully!
+              </p>
+            )}
+          </form>
+        </div>
+      </section>
 
     </main>
   );
