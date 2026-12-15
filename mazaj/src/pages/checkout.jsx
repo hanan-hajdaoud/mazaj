@@ -129,31 +129,30 @@ export default function Checkout({ onPlaceOrder }) {
   }
 
   return (
-    <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
+    <main className="max-w-6xl mx-auto px-6 py-10">
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-wrap justify-between items-center gap-2 mb-2 text-xs sm:text-sm">
+        <div className="flex justify-between items-center mb-2">
           <p className="text-[#2C1E16]">
             01/BAG ● <span className="text-[#A23E18]">02/CHECKOUT</span>
           </p>
           <Link
             to="/account"
-            className="text-xs sm:text-sm text-[#390C00] hover:text-[#A23E18]"
+            className="text-sm text-[#390C00] hover:text-[#A23E18]"
           >
             Account →
           </Link>
         </div>
 
-        <div className="flex flex-col sm:flex-row text-[#390C00] justify-between sm:items-end gap-2 mb-6">
-          <h1 className="text-2xl sm:text-3xl md:text-[36px] font-bold font-serif">
-            Your Studio Bag
-          </h1>
-          <p className="text-xs sm:text-sm text-[#5C4D43]">
+        <div className="flex text-[#390C00] justify-between items-end">
+          <h1 className="text-[36px] font-bold font-serif">Your Studio Bag</h1>
+          <p>
             Small-batch ceramics packed in 100% plastic-free honeycomb kraft.
           </p>
         </div>
+        <br />
 
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-[30px] items-start">
-          <div className="flex flex-col gap-4 sm:gap-[20px] w-full lg:w-[60%] min-w-0">
+        <div className="flex gap-[30px] items-start">
+          <div className="flex flex-col gap-[20px] w-[60%]">
             {displayItems.map(function (item) {
               const qty = Number(item.quantity) || 1;
               const price = Number(item.price) || 0;
@@ -161,16 +160,16 @@ export default function Checkout({ onPlaceOrder }) {
               return (
                 <div
                   key={item.id}
-                  className="flex gap-3 sm:gap-[20px] p-4 sm:p-[20px] bg-white rounded-xl min-w-0"
+                  className="flex gap-[20px] p-[20px] bg-white rounded-xl"
                 >
                   <img
-                    src={item.image}
+                    src={item.imgSrc || item.image || item.img}
                     alt={item.name}
-                    className="rounded-xl w-20 h-20 sm:w-24 sm:h-24 object-cover shrink-0"
+                    className="rounded-xl w-24 h-24 object-cover"
                   />
-                  <div className="flex flex-col w-full min-w-0">
-                    <div className="flex justify-between items-start gap-2">
-                      <p className="text-xs sm:text-sm text-[#A23E18] truncate">
+                  <div className="flex flex-col w-full">
+                    <div className="flex justify-between items-end">
+                      <p className="text-[#A23E18]">
                         {item.category || "Handcrafted Ceramic"}
                       </p>
                       <button
@@ -178,22 +177,20 @@ export default function Checkout({ onPlaceOrder }) {
                         onClick={function () {
                           removeItem(item.id);
                         }}
-                        className="cursor-pointer hover:text-[#A23E18] text-lg leading-none shrink-0"
+                        className="cursor-pointer hover:text-[#A23E18]"
                       >
                         ×
                       </button>
                     </div>
-                    <p className="font-bold text-base sm:text-[20px] leading-snug">
-                      {item.name}
-                    </p>
-                    <p className="text-xs sm:text-[14px] text-[#6E6259]">
+                    <p className="font-bold text-[20px]">{item.name}</p>
+                    <p className="text-[14px]">
                       {item.subtitle ||
                         (item.size
                           ? `${item.size} • ${item.glaze}`
                           : "Small-batch Studio Piece")}
                     </p>
-                    <div className="flex flex-wrap justify-between items-center gap-2 mt-2">
-                      <div className="flex items-center gap-[10px] border rounded-xl px-[12px] py-[2px]">
+                    <div className="flex justify-between items-center">
+                      <div className="flex items-center gap-[10px] border rounded-xl px-[12px] py-[2px] mt-[5px]">
                         <button
                           type="button"
                           onClick={function () {
@@ -214,29 +211,27 @@ export default function Checkout({ onPlaceOrder }) {
                           +
                         </button>
                       </div>
-                      <p className="font-bold text-sm sm:text-base">
-                        {(price * qty).toFixed(2)} ₪
-                      </p>
+                      <p className="font-bold">{(price * qty).toFixed(2)} ₪</p>
                     </div>
                   </div>
                 </div>
               );
             })}
 
-            <div className="border rounded-xl bg-[#F6E6DF] p-4 sm:p-[20px] min-w-0">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex gap-3 sm:gap-[15px] min-w-0">
-                  <span className="rounded-full bg-[#DCE8C5] w-10 h-10 flex items-center justify-center shrink-0">
+            <div className="border rounded-xl bg-[#F6E6DF] p-[20px]">
+              <div className="flex justify-between">
+                <div className="flex gap-[15px]">
+                  <span className="rounded-full bg-[#DCE8C5] w-10 h-10 flex items-center justify-center">
                     🎁
                   </span>
-                  <div className="flex flex-col min-w-0">
-                    <p className="font-bold text-sm sm:text-base">
+                  <div className="flex flex-col">
+                    <p className="inline-block font-bold">
                       Artisanal Gift Wrapping{" "}
-                      <span className="inline-block rounded-xl bg-[#DCE8C5] px-2 py-0.5 text-xs">
+                      <span className="rounded-xl bg-[#DCE8C5] px-[5px] py-[.5px]">
                         +6.00 ₪
                       </span>
                     </p>
-                    <p className="text-xs sm:text-sm text-[#4A3B35] mt-1">
+                    <p>
                       Hand-wrapped in textured kraft paper, linen twine, and a
                       sprig of dried eucalyptus.
                     </p>
@@ -248,17 +243,17 @@ export default function Checkout({ onPlaceOrder }) {
                     setGiftWrap(!giftWrap);
                   }}
                   className={
-                    (giftWrap
+                    giftWrap
                       ? "rounded-full w-11 h-6 bg-[#A23E18] p-[4px] flex items-center justify-end cursor-pointer"
-                      : "rounded-full w-11 h-6 bg-[#EAD5CC] p-[4px] flex items-center justify-start cursor-pointer") +
-                    " shrink-0"
+                      : "rounded-full w-11 h-6 bg-[#EAD5CC] p-[4px] flex items-center justify-start cursor-pointer"
                   }
                 >
                   <span className="rounded-full bg-white w-4 h-4"></span>
                 </button>
               </div>
 
-              <div className="flex justify-between items-center mt-5 mb-1.5 text-xs sm:text-sm">
+              <br />
+              <div className="flex justify-between">
                 <label className="font-bold">Custom Gift Note</label>
                 <p>{giftNote.length} / 180</p>
               </div>
@@ -270,20 +265,20 @@ export default function Checkout({ onPlaceOrder }) {
                   setGiftNote(e.target.value);
                 }}
                 placeholder="Write a warm, personal message to be handwritten on our cotton-rag studio card..."
-                className="w-full rounded-xl p-[12px] bg-white text-sm"
+                className="w-full rounded-xl p-[12px] m-[3px] bg-white"
               ></textarea>
             </div>
           </div>
 
-          <div className="flex flex-col gap-5 sm:gap-[20px] w-full lg:w-[40%] min-w-0">
-            <div className="flex flex-col rounded-xl bg-[#FAF0EC] p-4 sm:p-[20px] gap-4 sm:gap-[20px] min-w-0">
-              <div className="flex justify-between items-center gap-2">
-                <p className="font-serif font-bold text-xl sm:text-2xl md:text-[28px] text-[#390C00]">
+          <div className="flex flex-col gap-[20px] w-[40%]">
+            <div className="flex flex-col rounded-xl bg-[#FAF0EC] p-[20px] gap-[20px]">
+              <div className="flex justify-between">
+                <p className="font-serif font-bold text-[28px] text-[#390C00]">
                   Shipping Estimator
                 </p>
-                <span className="text-[20px] shrink-0">🚚</span>
+                <span className="text-[20px]">🚚</span>
               </div>
-              <div className="flex flex-col sm:flex-row justify-between gap-2.5 sm:gap-[12px]">
+              <div className="flex justify-between gap-[12px]">
                 <input
                   type="text"
                   value={zipCode}
@@ -291,19 +286,19 @@ export default function Checkout({ onPlaceOrder }) {
                     setZipCode(e.target.value);
                   }}
                   placeholder="Enter ZIP / Postal Code"
-                  className="rounded-xl p-[10px] w-full min-w-0 bg-white text-sm"
+                  className="rounded-xl p-[10px] w-full bg-white"
                 />
                 <button
                   type="button"
                   onClick={handleEstimate}
-                  className="w-full sm:w-auto bg-[#EAD5CC] rounded-xl py-[10px] px-[20px] text-sm text-[#2C1E16] font-medium cursor-pointer shrink-0"
+                  className="bg-[#EAD5CC] rounded-xl py-[10px] px-[20px] text-[#2C1E16] font-medium cursor-pointer"
                 >
                   Estimate
                 </button>
               </div>
 
               {zipMsg !== "" && (
-                <p className="text-[#7A6A63] text-[13px] -mt-[6px]">
+                <p className="text-[#7A6A63] text-[13px] -mt-[10px]">
                   {zipMsg}
                 </p>
               )}
@@ -312,56 +307,52 @@ export default function Checkout({ onPlaceOrder }) {
                 onClick={function () {
                   setShippingMethod("standard");
                 }}
-                className="flex rounded-xl justify-between items-center gap-3 bg-white p-4 sm:p-[20px] cursor-pointer"
+                className="flex rounded-xl justify-between bg-white p-[20px] cursor-pointer"
               >
-                <div className="flex gap-[8px] items-center min-w-0">
+                <div className="flex gap-[8px] items-center">
                   <input
                     type="radio"
                     name="choice"
-                    className="accent-[#A23E18] shrink-0"
+                    className="accent-[#A23E18]"
                     checked={shippingMethod === "standard"}
                     readOnly
                   />
-                  <div className="flex flex-col text-[#390C00] min-w-0">
-                    <span className="font-bold text-sm sm:text-base">
-                      Standard Ground
-                    </span>
-                    <p className="text-xs sm:text-sm">4-6 business days</p>
+                  <div className="flex flex-col text-[#390C00]">
+                    <span className="font-bold">Standard Ground</span>
+                    <p>4-6 business days</p>
                   </div>
                 </div>
-                <p className="text-[#7A6A63] text-sm shrink-0">Free</p>
+                <p className="text-[#7A6A63]">Free</p>
               </div>
 
               <div
                 onClick={function () {
                   setShippingMethod("express");
                 }}
-                className="flex rounded-xl justify-between items-center gap-3 bg-white p-4 sm:p-[20px] cursor-pointer"
+                className="flex rounded-xl justify-between bg-white p-[20px] cursor-pointer"
               >
-                <div className="flex gap-[8px] items-center min-w-0">
+                <div className="flex gap-[8px] items-center">
                   <input
                     type="radio"
                     name="choice"
-                    className="accent-[#A23E18] shrink-0"
+                    className="accent-[#A23E18]"
                     checked={shippingMethod === "express"}
                     readOnly
                   />
-                  <div className="flex flex-col text-[#390C00] min-w-0">
-                    <span className="font-bold text-sm sm:text-base">
-                      Express Studio Air
-                    </span>
-                    <p className="text-xs sm:text-sm">2 business days</p>
+                  <div className="flex flex-col text-[#390C00]">
+                    <span className="font-bold">Express Studio Air</span>
+                    <p>2 business days</p>
                   </div>
                 </div>
-                <p className="text-sm shrink-0">14.00 ₪</p>
+                <p>14.00 ₪</p>
               </div>
             </div>
 
-            <div className="flex flex-col rounded-xl bg-[#F6E6DF] p-4 sm:p-[20px] gap-3 min-w-0">
-              <p className="font-serif font-bold text-xl sm:text-2xl md:text-[28px] text-[#390C00]">
+            <div className="flex flex-col rounded-xl bg-[#F6E6DF] p-[20px] gap-[10px]">
+              <p className="font-serif font-bold text-[28px] text-[#390C00]">
                 Order Summary
               </p>
-              <div className="flex flex-col sm:flex-row justify-between gap-2.5 sm:gap-[12px]">
+              <div className="flex justify-between gap-[12px]">
                 <input
                   type="text"
                   value={promoInput}
@@ -369,12 +360,12 @@ export default function Checkout({ onPlaceOrder }) {
                     setPromoInput(e.target.value);
                   }}
                   placeholder="PROMO CODE (TRY HEARTH10)"
-                  className="w-full min-w-0 rounded-lg p-[10px] bg-white text-sm"
+                  className="w-full rounded-lg p-[10px] bg-white"
                 />
                 <button
                   type="button"
                   onClick={handleApplyPromo}
-                  className="w-full sm:w-auto bg-[#EAD5CC] rounded-lg py-[10px] px-[20px] text-sm font-medium text-[#2C1E16] cursor-pointer shrink-0"
+                  className="bg-[#EAD5CC] rounded-lg py-[10px] px-[20px] font-medium text-[#2C1E16] cursor-pointer"
                 >
                   Apply
                 </button>
@@ -392,36 +383,36 @@ export default function Checkout({ onPlaceOrder }) {
                 </p>
               )}
 
-              <div className="flex justify-between text-sm text-[#4A3B35] mt-2">
+              <div className="flex justify-between text-[#4A3B35] mt-[10px]">
                 <p>Subtotal</p>
                 <p>{currentSubtotal.toFixed(2)} ₪</p>
               </div>
 
               {discountRate > 0 && (
-                <div className="flex justify-between text-sm text-[#2D5A3C]">
+                <div className="flex justify-between text-[#2D5A3C]">
                   <p>Discount (10%)</p>
                   <p>-{discountAmount.toFixed(2)} ₪</p>
                 </div>
               )}
 
               {giftWrap && (
-                <div className="flex justify-between text-sm text-[#4A3B35]">
-                  <p>Kraft &amp; Botanical Gift Wrap</p>
+                <div className="flex justify-between text-[#4A3B35]">
+                  <p>Kraft & Botanical Gift Wrap</p>
                   <p>6.00 ₪</p>
                 </div>
               )}
 
-              <div className="flex justify-between text-sm text-[#4A3B35]">
+              <div className="flex justify-between text-[#4A3B35]">
                 <p>Shipping</p>
                 <p>{shippingCost === 0 ? "Free" : "14.00 ₪"}</p>
               </div>
-              <div className="flex justify-between text-sm text-[#4A3B35]">
+              <div className="flex justify-between text-[#4A3B35]">
                 <p>Estimated Tax</p>
                 <p>{tax.toFixed(2)} ₪</p>
               </div>
-              <div className="flex justify-between bg-[#FAF0EC] font-bold p-4 sm:p-[20px] rounded-b-xl items-center -mx-4 sm:-mx-[20px] -mb-4 sm:-mb-[20px] mt-1">
+              <div className="flex justify-between bg-[#FAF0EC] font-bold p-[20px] rounded-b-xl items-center -mx-[20px] -mb-[20px]">
                 <p className="text-[#2C1E16]">Total</p>
-                <p className="text-[#A23E18] font-serif text-xl sm:text-[25px]">
+                <p className="text-[#A23E18] font-serif text-[25px]">
                   {total.toFixed(2)} ₪
                 </p>
               </div>
@@ -429,15 +420,13 @@ export default function Checkout({ onPlaceOrder }) {
 
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col bg-white rounded-xl p-4 sm:p-[20px] gap-4 sm:gap-[20px] min-w-0"
+              className="flex flex-col bg-white rounded-xl p-[20px] gap-[20px]"
             >
-              <div className="flex flex-wrap justify-between items-center gap-2">
-                <p className="font-serif font-bold text-xl sm:text-2xl md:text-[28px] text-[#390C00]">
+              <div className="flex justify-between items-center">
+                <p className="font-serif font-bold text-[28px] text-[#390C00]">
                   Secure Payment
                 </p>
-                <p className="text-[#7A6A63] text-xs sm:text-[14px] shrink-0">
-                  🔒 256-bit SSL
-                </p>
+                <p className="text-[#7A6A63] text-[14px]">🔒 256-bit SSL</p>
               </div>
 
               <div className="flex bg-[#FAF0EC] rounded-xl p-[6px]">
@@ -449,8 +438,8 @@ export default function Checkout({ onPlaceOrder }) {
                   }}
                   className={
                     paymentMethod === "card"
-                      ? "w-[50%] bg-white rounded-lg font-medium text-sm text-[#390C00] py-[8px] cursor-pointer"
-                      : "w-[50%] rounded-xl font-medium text-sm text-[#7A6A63] py-[8px] cursor-pointer"
+                      ? "w-[50%] bg-white rounded-lg font-medium text-[#390C00] py-[8px] cursor-pointer"
+                      : "w-[50%] rounded-xl font-medium text-[#7A6A63] py-[8px] cursor-pointer"
                   }
                 >
                   💳 Card
@@ -463,8 +452,8 @@ export default function Checkout({ onPlaceOrder }) {
                   }}
                   className={
                     paymentMethod === "apple"
-                      ? "w-[50%] bg-white rounded-lg font-medium text-sm text-[#390C00] py-[8px] cursor-pointer"
-                      : "w-[50%] rounded-xl font-medium text-sm text-[#7A6A63] py-[8px] cursor-pointer"
+                      ? "w-[50%] bg-white rounded-lg font-medium text-[#390C00] py-[8px] cursor-pointer"
+                      : "w-[50%] rounded-xl font-medium text-[#7A6A63] py-[8px] cursor-pointer"
                   }
                 >
                   📱 Apple Pay
@@ -474,7 +463,7 @@ export default function Checkout({ onPlaceOrder }) {
               {paymentMethod === "card" ? (
                 <>
                   <div>
-                    <label className="block text-[14px] font-medium text-[#2C1E16] mb-1">
+                    <label className="text-[14px] font-medium text-[#2C1E16]">
                       Card Number
                     </label>
                     <input
@@ -485,14 +474,15 @@ export default function Checkout({ onPlaceOrder }) {
                         setCardNumber(e.target.value);
                       }}
                       placeholder="4242•••• ••••4242"
-                      className="w-full bg-[#FAF0EC] rounded-xl p-[10px] text-sm"
+                      className="w-full bg-[#FAF0EC] rounded-xl p-[10px]"
                     />
                   </div>
                   <div className="flex gap-[10px] justify-between">
-                    <div className="w-[50%] min-w-0">
-                      <label className="block text-[14px] font-medium text-[#2C1E16] mb-1">
+                    <div className="w-[50%]">
+                      <label className="text-[14px] font-medium text-[#2C1E16]">
                         Expiry
                       </label>
+                      <br />
                       <input
                         type="text"
                         required
@@ -501,13 +491,14 @@ export default function Checkout({ onPlaceOrder }) {
                           setExpiry(e.target.value);
                         }}
                         placeholder="MM / YY"
-                        className="rounded-xl bg-[#FAF0EC] p-[10px] w-full text-sm"
+                        className="rounded-xl bg-[#FAF0EC] p-[10px] w-full"
                       />
                     </div>
-                    <div className="w-[50%] min-w-0">
-                      <label className="block text-[14px] font-medium text-[#2C1E16] mb-1">
+                    <div className="w-[50%]">
+                      <label className="text-[14px] font-medium text-[#2C1E16]">
                         CVC
                       </label>
+                      <br />
                       <input
                         type="text"
                         required
@@ -516,7 +507,7 @@ export default function Checkout({ onPlaceOrder }) {
                           setCvc(e.target.value);
                         }}
                         placeholder="123"
-                        className="rounded-xl bg-[#FAF0EC] p-[10px] w-full text-sm"
+                        className="rounded-xl bg-[#FAF0EC] p-[10px] w-full"
                       />
                     </div>
                   </div>
@@ -540,10 +531,10 @@ export default function Checkout({ onPlaceOrder }) {
 
               {orderConfirmed && (
                 <div className="flex items-start gap-[12px] bg-[#DCE8C5] rounded-xl p-[15px]">
-                  <span className="text-[#2D5A3C] font-bold text-[18px] shrink-0">
+                  <span className="text-[#2D5A3C] font-bold text-[18px]">
                     ✔
                   </span>
-                  <div className="min-w-0">
+                  <div>
                     <p className="text-[#2C1E16] font-bold text-[14px]">
                       Order Confirmed!
                     </p>
