@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useCart } from "../hooks/useCart";
 
 export default function Checkout({ onPlaceOrder }) {
@@ -130,9 +131,18 @@ export default function Checkout({ onPlaceOrder }) {
   return (
     <main className="max-w-6xl mx-auto px-6 py-10">
       <div className="mx-auto max-w-7xl">
-        <p className="text-[#2C1E16]">
-          01/BAG ● <span className="text-[#A23E18]">02/CHECKOUT</span>
-        </p>
+        <div className="flex justify-between items-center mb-2">
+          <p className="text-[#2C1E16]">
+            01/BAG ● <span className="text-[#A23E18]">02/CHECKOUT</span>
+          </p>
+          <Link
+            to="/account"
+            className="text-sm text-[#390C00] hover:text-[#A23E18]"
+          >
+            Account →
+          </Link>
+        </div>
+
         <div className="flex text-[#390C00] justify-between items-end">
           <h1 className="text-[36px] font-bold font-serif">Your Studio Bag</h1>
           <p>
@@ -201,7 +211,7 @@ export default function Checkout({ onPlaceOrder }) {
                           +
                         </button>
                       </div>
-                      <p className="font-bold">${(price * qty).toFixed(2)}</p>
+                      <p className="font-bold">{(price * qty).toFixed(2)} ₪</p>
                     </div>
                   </div>
                 </div>
@@ -218,7 +228,7 @@ export default function Checkout({ onPlaceOrder }) {
                     <p className="inline-block font-bold">
                       Artisanal Gift Wrapping{" "}
                       <span className="rounded-xl bg-[#DCE8C5] px-[5px] py-[.5px]">
-                        +$6.00
+                        +6.00 ₪
                       </span>
                     </p>
                     <p>
@@ -334,7 +344,7 @@ export default function Checkout({ onPlaceOrder }) {
                     <p>2 business days</p>
                   </div>
                 </div>
-                <p>$14.00</p>
+                <p>14.00 ₪</p>
               </div>
             </div>
 
@@ -375,35 +385,35 @@ export default function Checkout({ onPlaceOrder }) {
 
               <div className="flex justify-between text-[#4A3B35] mt-[10px]">
                 <p>Subtotal</p>
-                <p>${currentSubtotal.toFixed(2)}</p>
+                <p>{currentSubtotal.toFixed(2)} ₪</p>
               </div>
 
               {discountRate > 0 && (
                 <div className="flex justify-between text-[#2D5A3C]">
                   <p>Discount (10%)</p>
-                  <p>-${discountAmount.toFixed(2)}</p>
+                  <p>-{discountAmount.toFixed(2)} ₪</p>
                 </div>
               )}
 
               {giftWrap && (
                 <div className="flex justify-between text-[#4A3B35]">
                   <p>Kraft & Botanical Gift Wrap</p>
-                  <p>$6.00</p>
+                  <p>6.00 ₪</p>
                 </div>
               )}
 
               <div className="flex justify-between text-[#4A3B35]">
                 <p>Shipping</p>
-                <p>{shippingCost === 0 ? "Free" : "$14.00"}</p>
+                <p>{shippingCost === 0 ? "Free" : "14.00 ₪"}</p>
               </div>
               <div className="flex justify-between text-[#4A3B35]">
                 <p>Estimated Tax</p>
-                <p>${tax.toFixed(2)}</p>
+                <p>{tax.toFixed(2)} ₪</p>
               </div>
               <div className="flex justify-between bg-[#FAF0EC] font-bold p-[20px] rounded-b-xl items-center -mx-[20px] -mb-[20px]">
                 <p className="text-[#2C1E16]">Total</p>
                 <p className="text-[#A23E18] font-serif text-[25px]">
-                  ${total.toFixed(2)}
+                  {total.toFixed(2)} ₪
                 </p>
               </div>
             </div>
@@ -529,8 +539,8 @@ export default function Checkout({ onPlaceOrder }) {
                       Order Confirmed!
                     </p>
                     <p className="text-[#2D5A3C] text-[13px]">
-                      Thank you for supporting Hearth & Clay. Your confirmation
-                      #HC-4092 is on its way.
+                      Thank you for supporting mazaj. Your confirmation #HC-4092
+                      is on its way.
                     </p>
                   </div>
                 </div>

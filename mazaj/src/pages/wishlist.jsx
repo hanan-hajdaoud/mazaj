@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useCart } from "../hooks/useCart";
 
 export default function Wishlist({ items, removeItem }) {
@@ -58,7 +59,8 @@ export default function Wishlist({ items, removeItem }) {
   }
 
   function handleAddToBag(product) {
-    const cleanPrice = Number(String(product.price).replace("$", "")) || 0;
+    const cleanPrice =
+      Number(String(product.price).replace(/[₪$]/g, "").trim()) || 0;
 
     addToCart(
       {
@@ -85,6 +87,15 @@ export default function Wishlist({ items, removeItem }) {
         </div>
       )}
 
+      <div className="mb-3">
+        <Link
+          to="/account"
+          className="text-sm text-[#2C1E16] hover:text-[#A23E18]"
+        >
+          ← Account
+        </Link>
+      </div>
+
       <div className="flex justify-between items-center mb-[25px]">
         <p className="font-serif font-bold text-[#2C1E16] text-[36px]">
           Saved Wishlist
@@ -101,8 +112,8 @@ export default function Wishlist({ items, removeItem }) {
           {activeItems.map(function (item) {
             const displayPrice =
               typeof item.price === "number"
-                ? "$" + item.price.toFixed(2)
-                : item.price;
+                ? `${item.price.toFixed(2)} ₪`
+                : String(item.price).replace(/\$/g, "") + " ₪";
 
             return (
               <div

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function Account({ orders }) {
   const [showTracking, setShowTracking] = useState(false);
@@ -9,7 +10,7 @@ export default function Account({ orders }) {
       date: "Oct 18",
       status: "In Transit",
       name: "Sienna Pour-Over Set",
-      details: "Qty: 1 • $118.00",
+      details: "Qty: 1 • 118.00 ₪",
       image: "/image/Sienna .png",
     },
     {
@@ -17,7 +18,7 @@ export default function Account({ orders }) {
       date: "Sep 04",
       status: "Delivered",
       name: "Oatmeal Stoneware Plates",
-      details: "Set of 4 • $164.00",
+      details: "Set of 4 • 164.00 ₪",
       image: "/image/Stoneware .png",
     },
     {
@@ -25,7 +26,7 @@ export default function Account({ orders }) {
       date: "Jul 22",
       status: "Delivered",
       name: "Cedar & Fig Vessel Candle",
-      details: "Qty: 2 • $76.00",
+      details: "Qty: 2 • 76.00 ₪",
       image: "/image/candle2.png",
     },
   ];
@@ -34,6 +35,21 @@ export default function Account({ orders }) {
 
   return (
     <main className="max-w-6xl mx-auto px-6 py-10">
+      <div className="flex justify-between items-center mb-6">
+        <Link
+          to="/checkout"
+          className="text-sm text-[#2C1E16] hover:text-[#A23E18]"
+        >
+          ← Checkout
+        </Link>
+        <Link
+          to="/wishlist"
+          className="text-sm text-[#2C1E16] hover:text-[#A23E18]"
+        >
+          Wishlist →
+        </Link>
+      </div>
+
       <div className="flex flex-col mb-10">
         <p className="text-[#A23E18] text-[16px] font-medium">
           COLLECTOR PORTAL & STUDIO
