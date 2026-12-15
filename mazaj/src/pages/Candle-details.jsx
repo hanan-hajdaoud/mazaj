@@ -140,8 +140,8 @@ export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) 
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-10">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-5 sm:mb-6">
         <Link
           to="/candles"
           className="text-xs font-semibold text-mocha hover:text-terracotta transition"
@@ -156,17 +156,20 @@ export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) 
         </Link>
       </div>
 
-      <section className="py-16 bg-[#F5EAE4] rounded-2xl" id="details-section">
-        <div className="max-w-6xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-5">
+      <section
+        className="py-8 sm:py-12 md:py-16 bg-[#F5EAE4] rounded-2xl"
+        id="details-section"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-5 min-w-0">
             <img
               src={current.image}
               alt={current.alt}
-              className="w-full h-96 object-cover rounded-2xl shadow-sm"
+              className="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-2xl shadow-sm"
             />
           </div>
 
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-5 min-w-0">
             <div>
               <div className="flex flex-wrap gap-2 mb-3">
                 {DETAILS_ITEMS.map((item) => (
@@ -176,45 +179,45 @@ export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) 
                     onClick={() => handleSelectTab(item.id)}
                     className={
                       item.id === current.id
-                        ? "px-3 py-1.5 rounded-full text-xs font-medium bg-terracotta text-white transition"
-                        : "px-3 py-1.5 rounded-full text-xs font-medium bg-cream text-mocha border border-sand hover:border-terracotta transition"
+                        ? "px-3 py-1.5 rounded-full text-xs font-medium bg-terracotta text-white transition cursor-pointer"
+                        : "px-3 py-1.5 rounded-full text-xs font-medium bg-cream text-mocha border border-sand hover:border-terracotta transition cursor-pointer"
                     }
                   >
                     {item.name}
                   </button>
                 ))}
               </div>
-              <span className="block text-xs font-semibold tracking-widest uppercase text-terracotta mb-1">
+              <span className="block text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-terracotta mb-1">
                 02 / ANATOMY OF A POUR — {current.name}
               </span>
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <h1 className="font-serif text-3xl md:text-4xl text-espresso">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl text-espresso min-w-0">
                   60 Hours of Slow-Burn Craft
                 </h1>
                 <button
                   type="button"
                   onClick={handleAddCurrent}
-                  className="bg-terracotta hover:opacity-90 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition"
+                  className="w-full sm:w-auto bg-terracotta hover:opacity-90 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition cursor-pointer shrink-0"
                 >
                   {added ? "✓ Added" : `🛍️ Add to Bag — ${current.price}`}
                 </button>
               </div>
             </div>
 
-            <div className="bg-cream p-4 rounded-xl border border-sand flex flex-col sm:flex-row items-center gap-5">
+            <div className="bg-cream p-4 rounded-xl border border-sand flex flex-col sm:flex-row items-center gap-4 sm:gap-5">
               <div className="w-16 h-16 rounded-full border-4 border-terracotta flex items-center justify-center font-bold text-sm shrink-0">
                 60h
               </div>
-              <div className="grid grid-cols-3 gap-4 w-full text-xs">
-                <div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 w-full text-xs text-center sm:text-left">
+                <div className="min-w-0">
                   <span className="text-mocha block">First Light</span>
                   <strong className="text-espresso">{current.firstLight}</strong>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="text-mocha block">Wax Pool</span>
                   <strong className="text-espresso">{current.waxPool}</strong>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="text-mocha block">Scent Throw</span>
                   <strong className="text-espresso">{current.scentThrow}</strong>
                 </div>
@@ -222,7 +225,7 @@ export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) 
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="bg-cream p-4 rounded-xl border border-sand">
+              <div className="bg-cream p-4 rounded-xl border border-sand min-w-0">
                 <span className="text-[10px] font-bold tracking-wider uppercase text-mocha">
                   TOP NOTES
                 </span>
@@ -231,7 +234,7 @@ export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) 
                 </h3>
                 <p className="text-xs text-mocha mt-1">{current.topNote.desc}</p>
               </div>
-              <div className="bg-cream p-4 rounded-xl border border-sand">
+              <div className="bg-cream p-4 rounded-xl border border-sand min-w-0">
                 <span className="text-[10px] font-bold tracking-wider uppercase text-mocha">
                   HEART NOTES
                 </span>
@@ -240,7 +243,7 @@ export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) 
                 </h3>
                 <p className="text-xs text-mocha mt-1">{current.heartNote.desc}</p>
               </div>
-              <div className="bg-cream p-4 rounded-xl border border-sand">
+              <div className="bg-cream p-4 rounded-xl border border-sand min-w-0">
                 <span className="text-[10px] font-bold tracking-wider uppercase text-mocha">
                   BASE NOTES
                 </span>
@@ -256,7 +259,9 @@ export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) 
                 ♻️ Reusable Ceramic Vessel Care
               </h3>
               <p className="text-xs text-mocha leading-relaxed">
-                Once 1/4 of wax remains, pour warm water into the vessel to lift the remaining wax disc, wash with mild soap, and repurpose your vessel.
+                Once 1/4 of wax remains, pour warm water into the vessel to lift
+                the remaining wax disc, wash with mild soap, and repurpose your
+                vessel.
               </p>
             </div>
           </div>

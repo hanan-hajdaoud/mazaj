@@ -92,17 +92,17 @@ export default function Index() {
   }
 
   return (
-    <main className="max-w-6xl mx-auto px-6 py-10">
-      <section className="flex flex-col lg:flex-row justify-between items-start gap-8 mb-10">
-        <div className="max-w-xl">
-          <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold tracking-wider mb-3">
+    <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
+      <section className="flex flex-col lg:flex-row justify-between items-start gap-6 sm:gap-8 mb-8 sm:mb-10">
+        <div className="max-w-xl min-w-0">
+          <div className="flex flex-wrap items-center gap-3 text-[10px] sm:text-[11px] font-bold tracking-wider mb-3 leading-relaxed">
             <span className="text-[#9E3F1E]">
-              02 / AUTUMN KILNــــــWHEEL-THROWN STONEWARE
+              02 / AUTUMN KILN ــــــ WHEEL-THROWN STONEWARE
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <h1 className="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-[#2C1E16]">
+            <h1 className="font-['Playfair_Display'] text-3xl sm:text-4xl md:text-5xl font-bold text-[#2C1E16]">
               Plates & Tableware
             </h1>
           </div>
@@ -114,10 +114,13 @@ export default function Index() {
           </p>
         </div>
 
-        <div className="bg-[#F5ECE1] border border-[#E5D7C6] rounded-2xl py-4 flex items-center divide-x divide-[#E5D7C6]">
+        <div className="w-full lg:w-auto bg-[#F5ECE1] border border-[#E5D7C6] rounded-2xl py-2 sm:py-4 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E5D7C6]">
           {SPECS.map(function (spec) {
             return (
-              <div key={spec.label} className="px-6">
+              <div
+                key={spec.label}
+                className="px-4 sm:px-6 py-2.5 sm:py-0 min-w-0"
+              >
                 <p className="text-[10px] font-bold text-[#8C7A6B] mb-1">
                   {spec.label}
                 </p>
@@ -130,8 +133,8 @@ export default function Index() {
         </div>
       </section>
 
-      <section className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
-        <div className="flex flex-wrap items-center gap-2.5">
+      <section className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 sm:mb-10">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           {CATEGORIES.map(function (category) {
             const isActive = selectedCategory === category;
             return (
@@ -142,7 +145,7 @@ export default function Index() {
                   setSelectedCategory(category);
                 }}
                 className={
-                  "px-5 py-2 rounded-full text-xs transition " +
+                  "px-4 sm:px-5 py-2 rounded-full text-xs transition cursor-pointer " +
                   (isActive
                     ? "font-semibold bg-[#9E3F1E] text-white"
                     : "font-medium bg-[#F5ECE1] text-[#2C1E16] hover:bg-[#EBDCCB]")
@@ -154,12 +157,12 @@ export default function Index() {
           })}
         </div>
 
-        <span className="text-[14px] font-semibold text-[#8C7A6B]">
+        <span className="text-xs sm:text-[14px] font-semibold text-[#8C7A6B] shrink-0">
           {"Showing " + filteredProducts.length + " Artisanal Pieces"}
         </span>
       </section>
 
-      <section className="flex flex-wrap gap-x-[2%] gap-y-8">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredProducts.map(function (product) {
           const colorsList = product.colors || [];
           const isSaved = wishlistIds.includes(String(product.id));
@@ -167,12 +170,14 @@ export default function Index() {
           return (
             <article
               key={product.id}
-              className="w-full md:w-[48%] lg:w-[32%] bg-white border border-[#EDE2D5] rounded-2xl overflow-hidden flex flex-col justify-between"
+              className="w-full bg-white border border-[#EDE2D5] rounded-2xl overflow-hidden flex flex-col justify-between min-w-0"
             >
-              <div className="relative h-60 bg-[#F3E9DD] group overflow-hidden">
-                <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-white text-[#2C1E16] text-[10px] font-bold">
-                  {product.badge}
-                </span>
+              <div className="relative h-56 sm:h-60 bg-[#F3E9DD] group overflow-hidden">
+                {product.badge && (
+                  <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-white text-[#2C1E16] text-[10px] font-bold max-w-[calc(100%-5rem)] truncate">
+                    {product.badge}
+                  </span>
+                )}
 
                 <button
                   type="button"
@@ -192,20 +197,20 @@ export default function Index() {
                 />
               </div>
 
-              <div className="flex items-baseline justify-between gap-2 px-5 pt-5 mb-2">
-                <h3 className="font-['Playfair_Display'] text-lg font-bold text-[#2C1E16]">
+              <div className="flex items-baseline justify-between gap-2 px-4 sm:px-5 pt-4 sm:pt-5 mb-2">
+                <h3 className="font-['Playfair_Display'] text-base sm:text-lg font-bold text-[#2C1E16] min-w-0">
                   {product.name}
                 </h3>
-                <span className="text-sm font-bold text-[#9E3F1E]">
+                <span className="text-sm font-bold text-[#9E3F1E] shrink-0">
                   {product.price + "₪"}
                 </span>
               </div>
 
-              <p className="px-5 pb-4 text-xs text-[#6E6259] leading-relaxed">
+              <p className="px-4 sm:px-5 pb-4 text-xs text-[#6E6259] leading-relaxed">
                 {product.description}
               </p>
 
-              <div className="mt-auto px-5 py-4 border-t border-[#F3E9DD] flex items-center justify-between">
+              <div className="mt-auto px-4 sm:px-5 py-3.5 sm:py-4 border-t border-[#F3E9DD] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
                   {colorsList.map(function (color) {
                     return (

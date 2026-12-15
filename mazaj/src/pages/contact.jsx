@@ -1,28 +1,54 @@
-import { useState } from 'react';
+import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
 
 export default function Contact() {
+  const { user, login, logout } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
+    if (!cleanName || !cleanEmail) return;
+
+    const result = login({ name: cleanName, email: cleanEmail });
+    if (!result.ok) return;
+
     setSubmitted(true);
     setName("");
     setEmail("");
   };
 
   return (
-    <main className="max-w-6xl mx-auto px-6 py-10">
-      <section className="bg-[#FAF4F0] py-14 px-6 border-t border-[#E6DCD2] mt-10">
-        <div className="max-w-xl mx-auto bg-white p-7 sm:p-8 rounded-xl shadow-sm border border-[#EDE4DA]">
-          <h2 className="text-2xl font-bold text-[#3D251B] text-center mb-2">
+    <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
+      <section className="bg-[#FAF4F0] py-10 sm:py-14 px-4 sm:px-6 border-t border-[#E6DCD2] mt-4 sm:mt-10 rounded-xl">
+        <div className="max-w-xl mx-auto bg-white p-5 sm:p-8 rounded-xl shadow-sm border border-[#EDE4DA]">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#3D251B] text-center mb-2">
             Leave Your Details
           </h2>
-          <p className="text-sm text-[#3D251B]/75 text-center mb-6">
+          <p className="text-xs sm:text-sm text-[#3D251B]/75 text-center mb-6">
             Add your name and email and click submit.
           </p>
+
+          {user && (
+            <div className="mb-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3 bg-[#FAF4F0] border border-[#E6DCD2] px-4 py-2.5 rounded-lg text-xs text-[#3D251B]">
+              <span className="break-all">
+                Signed in as <strong>{user.name}</strong> ({user.email})
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  logout();
+                  setSubmitted(false);
+                }}
+                className="underline font-medium text-[#A33E19] hover:text-[#803015] cursor-pointer shrink-0"
+              >
+                Sign out
+              </button>
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>

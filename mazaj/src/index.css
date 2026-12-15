@@ -12,3 +12,16 @@ body {
   background-color: #FAF4F0;
   color: #3D251B;
 }
+
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
