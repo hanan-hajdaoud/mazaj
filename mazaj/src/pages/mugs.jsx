@@ -3,6 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { fetchProducts } from "../api/mockApi";
 import { useCart } from "../hooks/useCart";
 
+const WISHLIST_KEY = "mazaj_wishlist_items_v1";
+
 const FILTER_GROUPS = [
   { key: "size", title: "SIZE", items: ["8oz", "12oz", "16oz"].map((n) => ({ name: n })) },
   {
@@ -28,7 +30,7 @@ const fixUrl = (src) => encodeURI((src || "/img/about.png").trim());
 
 const readWishlist = () => {
   try {
-    return JSON.parse(localStorage.getItem("mazaj_wishlist") || "[]");
+    return JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
   } catch {
     return [];
   }
@@ -89,12 +91,12 @@ export default function Mugs() {
 
   function handleToggleWishlist(mug, activeGlaze) {
     const rawImg = mug.imgSrc || mug.image;
-    const exists = wishlist.some((w) => w.id === mug.id);
+    const exists = wishlist.some((w) => String(w.id) === String(mug.id));
     const updated = exists
-      ? wishlist.filter((w) => w.id !== mug.id)
+      ? wishlist.filter((w) => String(w.id) !== String(mug.id))
       : [...wishlist, { ...mug, image: rawImg, imgSrc: rawImg, glaze: activeGlaze }];
     setWishlist(updated);
-    try { localStorage.setItem("mazaj_wishlist", JSON.stringify(updated)); } catch {}
+    try { localStorage.setItem(WISHLIST_KEY, JSON.stringify(updated)); } catch {}
   }
 
   const filteredMugs = mugsData.filter((mug) => {
@@ -174,7 +176,7 @@ export default function Mugs() {
         <section className="product-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {filteredMugs.map((mug) => {
             const activeGlaze = cardGlazes?.[mug.id] || mug.glazeOptions?.[0]?.name;
-            const isWished = wishlist.some((w) => w.id === mug.id);
+            const isWished = wishlist.some((w) => String(w.id) === String(mug.id));
 
             return (
               <article key={mug.id} className="product-card bg-white border border-[#EFE7DF] rounded-2xl p-3 flex flex-col justify-between min-w-0">

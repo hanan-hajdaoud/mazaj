@@ -4,17 +4,19 @@ import { useCart } from "../hooks/useCart";
 
 const WISHLIST_KEY = "mazaj_wishlist_items_v1";
 
+function loadSavedWishlist() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 export default function Wishlist({ items, removeItem }) {
   const { addToCart } = useCart();
 
-  const [savedItems, setSavedItems] = useState(function () {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  });
+  const [savedItems, setSavedItems] = useState(loadSavedWishlist);
 
   const [localItems, setLocalItems] = useState([
     {
