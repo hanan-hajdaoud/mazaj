@@ -75,11 +75,6 @@ export default function Mugs() {
   function handleResetFilters(e) {
     e.preventDefault();
     setFilters({ size: null, glaze: null, handle: null });
-    if (searchParams.has("search")) {
-      const next = new URLSearchParams(searchParams);
-      next.delete("search");
-      setSearchParams(next);
-    }
   }
 
   function handleQuickAdd(mug, activeGlaze) {
@@ -104,8 +99,7 @@ export default function Mugs() {
     if (filters.glaze && !mug.glazeOptions?.some((opt) => opt.name.trim() === filters.glaze.trim())) return false;
     if (filters.handle && mug.handleStyle !== filters.handle) return false;
     if (!searchQuery) return true;
-    const fields = [mug.name, mug.description, mug.category, mug.handleStyle, mug.size, mug.tailText, ...(mug.glazeOptions?.map((o) => o.name) || [])];
-    return fields.some((f) => f && String(f).toLowerCase().includes(searchQuery));
+    return String(mug.name || "").toLowerCase().includes(searchQuery);
   });
 
   const statusText = loading ? "Loading mugs..." : error || (filteredMugs.length === 0 ? "NO mugs match the selected filters." : "");
