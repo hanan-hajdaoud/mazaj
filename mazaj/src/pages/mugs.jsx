@@ -134,11 +134,6 @@ export default function Mugs() {
             <span className="pieces-count bg-white border border-[#E6DCD3] text-[#7A6F67] text-[10px] px-2 py-0.5 rounded-full">
               {filteredMugs.length} {filteredMugs.length === 1 ? "piece" : "pieces"}
             </span>
-            {searchQuery && (
-              <span className="bg-white border border-[#E6DCD3] text-[#2C221E] text-[10px] px-2.5 py-0.5 rounded-full break-all">
-                Search: &quot;{searchParams.get("search")}&quot;
-              </span>
-            )}
           </div>
           <a href="#reset-filters" className="reset-link text-[11px] text-[#9A4728] hover:underline shrink-0" onClick={handleResetFilters}>
             ↻ Reset Filters
