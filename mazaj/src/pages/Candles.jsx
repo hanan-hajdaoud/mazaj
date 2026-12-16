@@ -11,7 +11,9 @@ const SCENT_FILTERS = [
   "Atlas Cedarwood",
   "Roasted Fig",
   "Amber & Clove",
+  "Fluted Pillar Trio",
 ];
+
 
 const CANDLES = [
   {
