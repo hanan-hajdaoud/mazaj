@@ -21,7 +21,7 @@ export default function Account({ orders }) {
   const displayEmail = user?.email || "clara.vance@example.com";
   const avatarSrc = resolveAccountImg(
     user?.avatar || user?.photoURL || user?.image || "/img/clara.png",
-    "/img/about.png"
+    "/img/about.png",
   );
 
   const defaultOrders = [
@@ -125,7 +125,9 @@ export default function Account({ orders }) {
               <p className="font-serif text-xl sm:text-[24px] font-bold text-[#2C1E16]">
                 2
               </p>
-              <p className="text-[#6E5D55] text-xs sm:text-[15px]">In Transit</p>
+              <p className="text-[#6E5D55] text-xs sm:text-[15px]">
+                In Transit
+              </p>
             </div>
             <div className="min-w-0">
               <p className="font-serif text-xl sm:text-[24px] font-bold text-[#4A6B53]">
