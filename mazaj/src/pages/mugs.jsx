@@ -6,7 +6,7 @@ import { useCart } from "../hooks/useCart";
 const WISHLIST_KEY = "mazaj_wishlist_items_v1";
 
 const FILTER_GROUPS = [
-  { key: "size", title: "SIZE", items: ["8oz", "12oz", "16oz"].map((n) => ({ name: n })) },
+  { key: "size", title: "SIZE", items: ["8oz", "12oz", "16oz"].map((name) => ({ name })) },
   {
     key: "glaze",
     title: "GLAZE",
@@ -18,7 +18,7 @@ const FILTER_GROUPS = [
       { name: "Espresso Matte", dotClass: "bg-[#2B211D]" },
     ],
   },
-  { key: "handle", title: "HANDLE STYLE", items: ["Classic Loop", "Thumb-Rest", "Handleless"].map((n) => ({ name: n })) },
+  { key: "handle", title: "HANDLE STYLE", items: ["Classic Loop", "Thumb-Rest", "Handleless"].map((name) => ({ name })) },
 ];
 
 const PILL = {
@@ -108,8 +108,17 @@ export default function Mugs() {
     return fields.some((f) => f && String(f).toLowerCase().includes(searchQuery));
   });
 
+  const statusText = loading ? "Loading mugs..." : error || (filteredMugs.length === 0 ? "NO mugs match the selected filters." : "");
+
   return (
     <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
+      <div className="flex justify-end mb-4 text-xs sm:text-sm">
+        <Link to="/mug-accessories" className="inline-flex items-center gap-1.5 text-[#3b2314] hover:text-[#9c5a3c] transition-colors">
+          <span>Mug Accessories</span>
+          <span>→</span>
+        </Link>
+      </div>
+
       <section className="hero-section flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-8">
         <div className="hero-heading min-w-0">
           <p className="kicker text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#9A4728] uppercase mb-2 leading-relaxed">
@@ -119,11 +128,9 @@ export default function Mugs() {
             Mugs &amp; Drinkware
           </h1>
         </div>
-        <div className="max-w-md text-xs sm:text-sm leading-relaxed text-[#6E6259] min-w-0">
-          <p>
-            Shaped on the wheel from iron-rich stoneware and finished in tactile, food-safe glazes. Designed to hold warmth in your palms through unhurried morning rituals.
-          </p>
-        </div>
+        <p className="max-w-md text-xs sm:text-sm leading-relaxed text-[#6E6259] min-w-0">
+          Shaped on the wheel from iron-rich stoneware and finished in tactile, food-safe glazes. Designed to hold warmth in your palms through unhurried morning rituals.
+        </p>
       </section>
 
       <section className="filter-section bg-[#F6EFE9] border border-[#EDE3DA] rounded-2xl p-4 sm:p-5 mb-6 sm:mb-8">
@@ -166,12 +173,8 @@ export default function Mugs() {
         </div>
       </section>
 
-      {loading ? (
-        <p className="text-sm text-[#6E6259] py-8 text-center">Loading mugs...</p>
-      ) : error ? (
-        <p className="text-sm text-red-600 py-8 text-center">{error}</p>
-      ) : filteredMugs.length === 0 ? (
-        <p className="text-sm text-[#6E6259] py-8 text-center">NO mugs match the selected filters.</p>
+      {statusText ? (
+        <p className={`text-sm py-8 text-center ${error ? "text-red-600" : "text-[#6E6259]"}`}>{statusText}</p>
       ) : (
         <section className="product-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {filteredMugs.map((mug) => {
@@ -195,11 +198,7 @@ export default function Mugs() {
                     >
                       {isWished ? "♥" : "♡"}
                     </button>
-                    <img
-                      src={fixUrl(mug.imgSrc || mug.image)}
-                      alt={mug.name}
-                      className="w-full h-56 sm:h-64 object-cover"
-                    />
+                    <img src={fixUrl(mug.imgSrc || mug.image)} alt={mug.name} className="w-full h-56 sm:h-64 object-cover" />
                     <div className="glaze-dots absolute bottom-3 right-3 bg-white/90 px-2 py-1 rounded-full flex items-center gap-1.5">
                       {mug.glazeOptions?.map((option) => (
                         <button
