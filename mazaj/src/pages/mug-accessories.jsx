@@ -49,8 +49,8 @@ export default function MugAccessories() {
   return (
     <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
       <div className="mb-5 sm:mb-6 text-xs sm:text-sm">
-        <Link to="/mug-details/solstice-morning-mug" className="inline-flex items-center gap-1.5 text-[#3b2314] hover:text-[#9c5a3c] transition-colors">
-          <span>←</span><span>Back to Mug Details</span>
+        <Link to="/mugs" className="inline-flex items-center gap-1.5 text-[#3b2314] hover:text-[#9c5a3c] transition-colors">
+          <span>←</span><span>Back to Mugs</span>
         </Link>
       </div>
       <section className="accessories">
@@ -72,11 +72,11 @@ export default function MugAccessories() {
               return (
                 <article key={item.id} className="accessory-card bg-white border border-[#EFE7DF] rounded-2xl p-4 flex flex-col justify-between min-w-0">
                   <div>
-                    <div className="accessory-media relative rounded-xl overflow-hidden mb-4">
-                      <button type="button" aria-label="Toggle wishlist" onClick={() => handleToggleWishlist(item)} className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#9A4728] flex items-center justify-center text-sm hover:bg-white cursor-pointer">
+                    <div className="accessory-media group relative rounded-xl overflow-hidden mb-4">
+                      <button type="button" aria-label="Toggle wishlist" onClick={() => handleToggleWishlist(item)} className="z-10 absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#9A4728] flex items-center justify-center text-sm hover:bg-white cursor-pointer">
                         {isWished ? "♥" : "♡"}
                       </button>
-                      <img className="accessory-image w-full h-48 sm:h-52 object-cover" src={item.imgSrc} alt={item.name} />
+                      <img className="accessory-image w-full h-48 sm:h-52 object-cover transition-transform duration-300 ease-out group-hover:scale-105" src={item.imgSrc} alt={item.name} />
                     </div>
                     <p className="accessory-category text-[10px] font-semibold tracking-wider text-[#9A4728] uppercase mb-1.5">
                       <span>{item.tag || item.subtitle || item.category}</span>

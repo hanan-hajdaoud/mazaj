@@ -184,9 +184,9 @@ export default function Mugs() {
             return (
               <article key={mug.id} className="product-card bg-white border border-[#EFE7DF] rounded-2xl p-3 flex flex-col justify-between min-w-0">
                 <div>
-                  <div className="product-media relative rounded-xl overflow-hidden mb-3">
+                  <div className="product-media group relative rounded-xl overflow-hidden mb-3">
                     {mug.badge && (
-                      <span className="product-badge absolute top-3 left-3 bg-[#4A4E3B] text-white text-[10px] font-medium px-2.5 py-0.5 rounded-full">
+                      <span className="product-badge z-10 absolute top-3 left-3 bg-[#4A4E3B] text-white text-[10px] font-medium px-2.5 py-0.5 rounded-full">
                         {mug.badge}
                       </span>
                     )}
@@ -194,12 +194,16 @@ export default function Mugs() {
                       type="button"
                       aria-label="Toggle wishlist"
                       onClick={() => handleToggleWishlist(mug, activeGlaze)}
-                      className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#9A4728] flex items-center justify-center text-sm hover:bg-white cursor-pointer"
+                      className="z-10 absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#9A4728] flex items-center justify-center text-sm hover:bg-white cursor-pointer"
                     >
                       {isWished ? "♥" : "♡"}
                     </button>
-                    <img src={fixUrl(mug.imgSrc || mug.image)} alt={mug.name} className="w-full h-56 sm:h-64 object-cover" />
-                    <div className="glaze-dots absolute bottom-3 right-3 bg-white/90 px-2 py-1 rounded-full flex items-center gap-1.5">
+                    <img
+                      src={fixUrl(mug.imgSrc || mug.image)}
+                      alt={mug.name}
+                      className="w-full h-56 sm:h-64 object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                    />
+                    <div className="glaze-dots z-10 absolute bottom-3 right-3 bg-white/90 px-2 py-1 rounded-full flex items-center gap-1.5">
                       {mug.glazeOptions?.map((option) => (
                         <button
                           key={option.name}

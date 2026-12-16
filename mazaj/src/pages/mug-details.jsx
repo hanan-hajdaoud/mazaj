@@ -127,12 +127,12 @@ export default function MugDetails({ productId: propProductId }) {
 
         <div className="spotlight-layout grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 md:gap-12 items-start">
           <div className="spotlight-gallery min-w-0">
-            <div className="main-image-box relative rounded-2xl overflow-hidden bg-white mb-3 sm:mb-4">
-              <span className="batch-badge absolute top-3 left-3 sm:top-4 sm:left-4 bg-white/95 text-[#2C221E] text-[10px] sm:text-[11px] font-medium px-2.5 sm:px-3 py-1 rounded-full border border-[#EAE0D6] max-w-[calc(100%-1.5rem)] truncate">
+            <div className="main-image-box group relative rounded-2xl overflow-hidden bg-white mb-3 sm:mb-4">
+              <span className="batch-badge z-10 absolute top-3 left-3 sm:top-4 sm:left-4 bg-white/95 text-[#2C221E] text-[10px] sm:text-[11px] font-medium px-2.5 sm:px-3 py-1 rounded-full border border-[#EAE0D6] max-w-[calc(100%-1.5rem)] truncate">
                 {product.badge || "Batch #42 . Signed by Maker"}
               </span>
               <img
-                className="main-product-image w-full h-72 sm:h-80 md:h-96 object-cover"
+                className="main-product-image w-full h-72 sm:h-80 md:h-96 object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                 src={activeImageSrc}
                 alt={activeImageAlt}
                 onError={applyImgFallback}
