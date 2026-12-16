@@ -53,7 +53,6 @@ export default function Mugs() {
     let active = true;
     (async () => {
       try {
-        setLoading(true);
         setError("");
         const data = await fetchProducts("mugs");
         if (!active) return;
@@ -102,7 +101,7 @@ export default function Mugs() {
     return String(mug.name || "").toLowerCase().includes(searchQuery);
   });
 
-  const statusText = loading ? "Loading mugs..." : error || (filteredMugs.length === 0 ? "NO mugs match the selected filters." : "");
+  const statusText = error || (!loading && filteredMugs.length === 0 ? "NO mugs match the selected filters." : "");
 
   return (
     <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">

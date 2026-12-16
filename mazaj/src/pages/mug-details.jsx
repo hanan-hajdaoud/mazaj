@@ -57,7 +57,6 @@ export default function MugDetails({ productId: propProductId }) {
     let active = true;
     (async () => {
       try {
-        setLoading(true);
         setError("");
         const data = await fetchProductById(activeProductId);
         if (!active) return;
@@ -78,9 +77,9 @@ export default function MugDetails({ productId: propProductId }) {
     const isErrorState = Boolean(error) || (!loading && !product);
     return (
       <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
-        <p className={`text-sm py-12 text-center ${isErrorState ? "text-red-600" : "text-[#6E6259]"}`}>
-          {loading ? "Loading product details..." : error || "Product not found."}
-        </p>
+        {isErrorState && (
+          <p className="text-sm py-12 text-center text-red-600">{error || "Product not found."}</p>
+        )}
       </main>
     );
   }
