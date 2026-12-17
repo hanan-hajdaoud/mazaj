@@ -53,7 +53,6 @@ export default function Mugs() {
     let active = true;
     (async () => {
       try {
-        setLoading(true);
         setError("");
         const data = await fetchProducts("mugs");
         if (!active) return;
@@ -75,11 +74,6 @@ export default function Mugs() {
   function handleResetFilters(e) {
     e.preventDefault();
     setFilters({ size: null, glaze: null, handle: null });
-    if (searchParams.has("search")) {
-      const next = new URLSearchParams(searchParams);
-      next.delete("search");
-      setSearchParams(next);
-    }
   }
 
   function handleQuickAdd(mug, activeGlaze) {
@@ -104,11 +98,10 @@ export default function Mugs() {
     if (filters.glaze && !mug.glazeOptions?.some((opt) => opt.name.trim() === filters.glaze.trim())) return false;
     if (filters.handle && mug.handleStyle !== filters.handle) return false;
     if (!searchQuery) return true;
-    const fields = [mug.name, mug.description, mug.category, mug.handleStyle, mug.size, mug.tailText, ...(mug.glazeOptions?.map((o) => o.name) || [])];
-    return fields.some((f) => f && String(f).toLowerCase().includes(searchQuery));
+    return String(mug.name || "").toLowerCase().includes(searchQuery);
   });
 
-  const statusText = loading ? "Loading mugs..." : error || (filteredMugs.length === 0 ? "NO mugs match the selected filters." : "");
+  const statusText = error || (!loading && filteredMugs.length === 0 ? "NO mugs match the selected filters." : "");
 
   return (
     <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
@@ -140,11 +133,6 @@ export default function Mugs() {
             <span className="pieces-count bg-white border border-[#E6DCD3] text-[#7A6F67] text-[10px] px-2 py-0.5 rounded-full">
               {filteredMugs.length} {filteredMugs.length === 1 ? "piece" : "pieces"}
             </span>
-            {searchQuery && (
-              <span className="bg-white border border-[#E6DCD3] text-[#2C221E] text-[10px] px-2.5 py-0.5 rounded-full break-all">
-                Search: &quot;{searchParams.get("search")}&quot;
-              </span>
-            )}
           </div>
           <a href="#reset-filters" className="reset-link text-[11px] text-[#9A4728] hover:underline shrink-0" onClick={handleResetFilters}>
             ↻ Reset Filters

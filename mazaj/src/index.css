@@ -7,7 +7,13 @@ div[class*="rounded-xl"],
 div[class*="rounded-2xl"] {
   border: 1px solid #d8cbb8 !important;
 }
-
+@theme {
+  --color-terracotta: #9E4722;
+  --color-cream: #FBF1EB;
+  --color-mocha: #6E5649;
+  --color-sand: #EAD7CC;
+  --color-espresso: #2C1E16;
+}
 body {
   background-color: #FAF4F0;
   color: #3D251B;

@@ -20,7 +20,6 @@ export default function MugAccessories() {
     let active = true;
     (async () => {
       try {
-        setLoading(true);
         const data = await fetchProducts("mug-accessories");
         if (active) setItems(data);
       } catch (err) {
@@ -63,8 +62,8 @@ export default function MugAccessories() {
             Thoughtful tactile pairings crafted to retain heat, protect surfaces, and elevate your daily brew.
           </p>
         </div>
-        {loading || error ? (
-          <p className={`text-sm py-8 text-center ${error ? "text-red-600" : "text-[#6E6259]"}`}>{loading ? "Loading accessories..." : error}</p>
+        {error ? (
+          <p className="text-sm py-8 text-center text-red-600">{error}</p>
         ) : (
           <div className="accessories-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {items.map((item) => {

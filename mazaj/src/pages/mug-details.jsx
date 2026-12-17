@@ -30,9 +30,8 @@ const RING_CLASS = "ring-2 ring-offset-2 ring-offset-[#F6EFE9] ring-[#9A4728]";
 function resolveImg(src, fallback = "/img/mugs.png") {
   const raw = src || fallback;
   if (raw.startsWith("http") || raw.startsWith("data:")) return raw;
-  const withSlash = raw.startsWith("/") ? raw : `/${raw}`;
-  const inImg = withSlash.startsWith("/img/") ? withSlash : `/img/${withSlash.replace(/^\/+/, "")}`;
-  return encodeURI(inImg);
+  const fixed = (raw.startsWith("/") ? raw : `/${raw}`).replace(/^\/(?:img\/)+/, "/img/");
+  return encodeURI(fixed.startsWith("/img/") ? fixed : `/img/${fixed.slice(1)}`);
 }
 
 function applyImgFallback(e) {
@@ -48,7 +47,6 @@ export default function MugDetails({ productId: propProductId }) {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [activeThumbIndex, setActiveThumbIndex] = useState(0);
   const [selectedGlaze, setSelectedGlaze] = useState("");
   const [qty, setQty] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
@@ -59,12 +57,10 @@ export default function MugDetails({ productId: propProductId }) {
     let active = true;
     (async () => {
       try {
-        setLoading(true);
         setError("");
         const data = await fetchProductById(activeProductId);
         if (!active) return;
         setProduct(data);
-        setActiveThumbIndex(0);
         setQty(1);
         const options = data.glazeOptions?.length ? data.glazeOptions : GLAZE_OPTIONS;
         setSelectedGlaze(options[0]?.name || "");
@@ -78,11 +74,12 @@ export default function MugDetails({ productId: propProductId }) {
   }, [activeProductId]);
 
   if (loading || error || !product) {
+    const isErrorState = Boolean(error) || (!loading && !product);
     return (
       <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
-        <p className={`text-sm py-12 text-center ${error || !product ? "text-red-600" : "text-[#6E6259]"}`}>
-          {loading ? "Loading product details..." : error || "Product not found."}
-        </p>
+        {isErrorState && (
+          <p className="text-sm py-12 text-center text-red-600">{error || "Product not found."}</p>
+        )}
       </main>
     );
   }
@@ -95,13 +92,11 @@ export default function MugDetails({ productId: propProductId }) {
     : GLAZE_OPTIONS;
 
   const activeGlaze = selectedGlaze || glazeOptions[0]?.name || "";
-  const currentThumb = THUMBNAILS[activeThumbIndex] || THUMBNAILS[0];
-  const activeImageSrc = resolveImg(currentThumb?.src || product.image || product.imgSrc || product.img);
-  const activeImageAlt = currentThumb?.alt || `${product.name} - ${activeGlaze}`;
+  const fixedThumb = THUMBNAILS[0];
   const totalPrice = (product.price || 0) * qty;
 
   function handleAddToCart() {
-    const cleanImg = resolveImg(product.image || product.imgSrc || product.img || currentThumb?.src);
+    const cleanImg = resolveImg(product.image || product.imgSrc || product.img || fixedThumb.src);
     addToCart({ ...product, image: cleanImg, imgSrc: cleanImg, glaze: activeGlaze }, qty || 1);
     setAddedFeedback(true);
     setTimeout(() => setAddedFeedback(false), 1200);
@@ -111,12 +106,10 @@ export default function MugDetails({ productId: propProductId }) {
     <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-5 sm:mb-6 text-xs sm:text-sm">
         <Link to="/mugs" className="inline-flex items-center gap-1.5 text-[#3b2314] hover:text-[#9c5a3c] transition-colors">
-          <span>←</span>
-          <span>Back to Mugs</span>
+          <span>←</span><span>Back to Mugs</span>
         </Link>
         <Link to="/mug-accessories" className="inline-flex items-center gap-1.5 text-[#3b2314] hover:text-[#9c5a3c] transition-colors">
-          <span>Mug Accessories</span>
-          <span>→</span>
+          <span>Mug Accessories</span><span>→</span>
         </Link>
       </div>
 
@@ -133,33 +126,23 @@ export default function MugDetails({ productId: propProductId }) {
               </span>
               <img
                 className="main-product-image w-full h-72 sm:h-80 md:h-96 object-cover transition-transform duration-300 ease-out group-hover:scale-105"
-                src={activeImageSrc}
-                alt={activeImageAlt}
+                src={resolveImg(fixedThumb.src)}
+                alt={fixedThumb.alt}
                 onError={applyImgFallback}
               />
             </div>
 
             <div className="thumbnail-list grid grid-cols-4 gap-2 sm:gap-3">
-              {THUMBNAILS.map((thumb, index) => {
-                const isSelected = index === activeThumbIndex;
-                return (
-                  <button
-                    key={`${thumb.src}-${index}`}
-                    type="button"
-                    onClick={() => setActiveThumbIndex(index)}
-                    className={`rounded-xl overflow-hidden focus:outline-none ${isSelected ? RING_CLASS : "opacity-85 hover:opacity-100"}`}
-                  >
-                    <img
-                      className={`thumbnail-image w-full h-16 sm:h-20 object-cover rounded-xl border cursor-pointer ${
-                        isSelected ? "border-2 border-[#9A4728]" : "border-[#E6DCD3] hover:border-[#9A4728]"
-                      }`}
-                      src={resolveImg(thumb.src)}
-                      alt={thumb.alt}
-                      onError={applyImgFallback}
-                    />
-                  </button>
-                );
-              })}
+              {THUMBNAILS.map((thumb) => (
+                <div key={thumb.src} className="rounded-xl overflow-hidden bg-white">
+                  <img
+                    className="thumbnail-image w-full h-16 sm:h-20 object-cover transition-transform duration-300 ease-out hover:scale-105"
+                    src={resolveImg(thumb.src)}
+                    alt={thumb.alt}
+                    onError={applyImgFallback}
+                  />
+                </div>
+              ))}
             </div>
           </div>
 
