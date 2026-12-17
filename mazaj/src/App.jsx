@@ -12,8 +12,8 @@ import MugDetails from "./pages/mug-details";
 import MugAccessories from "./pages/mug-accessories";
 
 import Candles from "./pages/Candles";
-import CandleDetails from "./pages/candle-details";
-import GiftBox from "./pages/gift-box";
+import CandleDetails from "./pages/Candle-details";
+import GiftBox from "./pages/Gift-box";
 
 import PlatesIndex from "./pages/index";
 import SiennaHearthSet from "./pages/sienna-hearth-set";
