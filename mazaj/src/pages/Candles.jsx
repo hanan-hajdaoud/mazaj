@@ -86,13 +86,13 @@ const parsePrice = (priceVal) => {
 };
 
 function readWishlistStorage() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
+  const saved = localStorage.getItem(WISHLIST_KEY);
+  if (saved) {
+    return JSON.parse(saved);
   }
+  return [];
 }
+
 
 function writeWishlistStorage(items) {
   try {
@@ -107,12 +107,19 @@ function Candles({ onAddToBag, onSelectCandle, items, onToggleWishlist }) {
   const [selectedScent, setSelectedScent] = useState("All Scents");
   const [addedId, setAddedId] = useState("");
   const [likedIds, setLikedIds] = useState(() => {
-    const source = Array.isArray(items) ? items : readWishlistStorage();
-    return source
-      .map((entry) => (typeof entry === "string" ? entry : entry?.id))
-      .filter(Boolean)
-      .map(String);
+    const savedItems = Array.isArray(items) ? items : readWishlistStorage();
+    const ids = [];
+
+    for (const item of savedItems) {
+      const id = typeof item === "string" ? item : item && item.id;
+      if (id) {
+        ids.push(String(id));
+      }
+    }
+
+    return ids;
   });
+
 
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -141,12 +148,8 @@ function Candles({ onAddToBag, onSelectCandle, items, onToggleWishlist }) {
   const searchQuery = (searchParams.get("search") || "").trim().toLowerCase();
 
   const visibleCandles = CANDLES.filter((candle) => {
-    const matchesScent =
-      selectedScent === "All Scents" || candle.name === selectedScent;
-    const matchesSearch =
-      !searchQuery ||
-      candle.name.toLowerCase().includes(searchQuery) ||
-      candle.notes.toLowerCase().includes(searchQuery);
+    const matchesScent = selectedScent === "All Scents" || candle.name === selectedScent;
+    const matchesSearch = !searchQuery || candle.name.toLowerCase().includes(searchQuery) ||candle.notes.toLowerCase().includes(searchQuery);
     return matchesScent && matchesSearch;
   });
 
@@ -164,22 +167,14 @@ function Candles({ onAddToBag, onSelectCandle, items, onToggleWishlist }) {
     const alreadyLiked = likedIds.includes(candleIdStr);
 
     const wishlistItem = {
-      id: candle.id,
-      category: "Scented Candles",
-      name: candle.name,
-      subtitle: `${candle.size} • ${candle.burnTime}`,
-      price: parsePrice(candle.price),
-      image: candle.image,
-      scent: candle.name,
-      size: candle.size,
-    };
+  id: candle.id,
+  name: candle.name,
+  price: parsePrice(candle.price),
+  image: candle.image,
+};
 
     const currentSaved = readWishlistStorage();
-    const nextSaved = alreadyLiked
-      ? currentSaved.filter((entry) => String(entry?.id) !== candleIdStr)
-      : [
-          wishlistItem,
-          ...currentSaved.filter((entry) => String(entry?.id) !== candleIdStr),
+    const nextSaved = alreadyLiked ? currentSaved.filter((entry) => String(entry?.id) !== candleIdStr): [ wishlistItem, ...currentSaved.filter((entry) => String(entry?.id) !== candleIdStr),
         ];
 
     writeWishlistStorage(nextSaved);
@@ -313,12 +308,6 @@ function Candles({ onAddToBag, onSelectCandle, items, onToggleWishlist }) {
 
                         <button
                           type="button"
-                          aria-label={
-                            isLiked
-                              ? `Remove ${candle.name} from wishlist`
-                              : `Add ${candle.name} to wishlist`
-                          }
-                          aria-pressed={isLiked}
                           onClick={(e) => handleToggleHeart(e, candle)}
                           className={`absolute top-3 right-3 z-10 w-9 h-9 rounded-full flex items-center justify-center shadow-xs transition cursor-pointer ${
                             isLiked

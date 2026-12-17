@@ -1,170 +1,108 @@
-import { useState, useEffect } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import { useCart } from "../hooks/useCart";
+
+const COMMON = {
+  size: "8 oz / 225g",
+  firstLight: "3-4 hrs",
+  waxPool: "Edge-to-Edge",
+  scentThrow: "400 sq ft",
+};
+
+const NOTE_LABELS = ["TOP NOTES", "HEART NOTES", "BASE NOTES"];
 
 const DETAILS_ITEMS = [
   {
-    id: "fig",
-    name: "Roasted Fig",
-    price: "₪ 40",
-    size: "8 oz / 225g",
-    image: "/img/featured-fig.jpg",
-    alt: "Roasted Fig & Sandalwood",
-    firstLight: "3-4 hrs",
-    waxPool: "Edge-to-Edge",
-    scentThrow: "400 sq ft",
-    topNote: { title: "Crushed Fig Leaf", desc: "Bright, green, and dew-kissed" },
-    heartNote: { title: "Roasted Mission Fig", desc: "Honeyed, jammy warmth" },
-    baseNote: { title: "Mysore Sandalwood", desc: "Creamy, grounded cedar" },
+    ...COMMON, id: "fig", name: "Roasted Fig", price: 40,
+    image: "/img/featured-fig.jpg", alt: "Roasted Fig & Sandalwood",
+    notes: [
+      ["Crushed Fig Leaf", "Bright, green, and dew-kissed"],
+      ["Roasted Mission Fig", "Honeyed, jammy warmth"],
+      ["Mysore Sandalwood", "Creamy, grounded cedar"],
+    ],
   },
   {
-    id: "cinnamon",
-    name: "Spiced Cinnamon",
-    price: "₪ 35",
-    size: "8 oz / 225g",
-    image: "/img/cinnamon.jpg",
-    alt: "Spiced Cinnamon Candle",
-    firstLight: "3-4 hrs",
-    waxPool: "Edge-to-Edge",
-    scentThrow: "400 sq ft",
-    topNote: { title: "Ceylon Bark", desc: "Warm, sweet, and aromatic spice" },
-    heartNote: { title: "Crushed Cardamom", desc: "Cozy, slightly citrusy warmth" },
-    baseNote: { title: "Warm Amber", desc: "Soft, resinous evening glow" },
+    ...COMMON, id: "cinnamon", name: "Spiced Cinnamon", price: 35,
+    image: "/img/cinnamon.jpg", alt: "Spiced Cinnamon Candle",
+    notes: [
+      ["Ceylon Bark", "Warm, sweet, and aromatic spice"],
+      ["Crushed Cardamom", "Cozy, slightly citrusy warmth"],
+      ["Warm Amber", "Soft, resinous evening glow"],
+    ],
   },
   {
-    id: "vanilla",
-    name: "Smoked Vanilla",
-    price: "₪ 30",
-    size: "8 oz / 225g",
-    image: "/img/vanilla.jpg",
-    alt: "Smoked Vanilla Candle",
-    firstLight: "3-4 hrs",
-    waxPool: "Edge-to-Edge",
-    scentThrow: "400 sq ft",
-    topNote: { title: "Madagascar Bean", desc: "Rich, creamy sweetness" },
-    heartNote: { title: "Charred Birch", desc: "Gentle hearth smoke nuance" },
-    baseNote: { title: "Tonka Bean", desc: "Velvety, warm finish" },
+    ...COMMON, id: "vanilla", name: "Smoked Vanilla", price: 30,
+    image: "/img/vanilla.jpg", alt: "Smoked Vanilla Candle",
+    notes: [
+      ["Madagascar Bean", "Rich, creamy sweetness"],
+      ["Charred Birch", "Gentle hearth smoke nuance"],
+      ["Tonka Bean", "Velvety, warm finish"],
+    ],
   },
   {
-    id: "cedarwood",
-    name: "Atlas Cedarwood",
-    price: "₪ 50",
-    size: "8 oz / 225g",
-    image: "/img/cedarwood.jpg",
-    alt: "Atlas Cedarwood Candle",
-    firstLight: "3-4 hrs",
-    waxPool: "Edge-to-Edge",
+    ...COMMON, id: "cedarwood", name: "Atlas Cedarwood", price: 50,
+    image: "/img/cedarwood.jpg", alt: "Atlas Cedarwood Candle",
     scentThrow: "450 sq ft",
-    topNote: { title: "Moroccan Cedar", desc: "Crisp, dry wood scent" },
-    heartNote: { title: "Wild Vetiver", desc: "Earthy, fresh green touch" },
-    baseNote: { title: "Smoked Moss", desc: "Calm, woody base" },
+    notes: [
+      ["Moroccan Cedar", "Crisp, dry wood scent"],
+      ["Wild Vetiver", "Earthy, fresh green touch"],
+      ["Smoked Moss", "Calm, woody base"],
+    ],
   },
   {
-    id: "amber",
-    name: "Amber & Clove",
-    price: "₪ 65",
-    size: "8 oz / 225g",
-    image: "/img/amber.jpg",
-    alt: "Amber & Clove Candle",
-    firstLight: "3-4 hrs",
-    waxPool: "Edge-to-Edge",
+    ...COMMON, id: "amber", name: "Amber & Clove", price: 65,
+    image: "/img/amber.jpg", alt: "Amber & Clove Candle",
     scentThrow: "450 sq ft",
-    topNote: { title: "Clove Bud", desc: "Warm, spiced opening" },
-    heartNote: { title: "Warm Spice", desc: "Balanced autumn blend" },
-    baseNote: { title: "Golden Amber", desc: "Rich, cozy warmth" },
+    notes: [
+      ["Clove Bud", "Warm, spiced opening"],
+      ["Warm Spice", "Balanced autumn blend"],
+      ["Golden Amber", "Rich, cozy warmth"],
+    ],
   },
   {
-    id: "pillar-trio",
-    name: "Fluted Pillar Trio",
-    price: "₪ 70",
-    size: "8 oz / 225g",
-    image: "/img/pillar-trio.jpg",
-    alt: "Fluted Pillar Trio Candle",
-    firstLight: "3-4 hrs",
-    waxPool: "Edge-to-Edge",
+    ...COMMON, id: "pillar-trio", name: "Fluted Pillar Trio", price: 70,
+    image: "/img/pillar-trio.jpg", alt: "Fluted Pillar Trio Candle",
     scentThrow: "450 sq ft",
-    topNote: { title: "Warm Beeswax", desc: "Soft honeyed wax note" },
-    heartNote: { title: "Soft Vanilla", desc: "Creamy comforting heart" },
-    baseNote: { title: "Cedar Mist", desc: "Subtle woody finish" },
+    notes: [
+      ["Warm Beeswax", "Soft honeyed wax note"],
+      ["Soft Vanilla", "Creamy comforting heart"],
+      ["Cedar Mist", "Subtle woody finish"],
+    ],
   },
 ];
-
-const parsePrice = (priceVal) => {
-  if (typeof priceVal === "number") return priceVal;
-  return Number(String(priceVal).replace(/[^\d.]/g, "")) || 0;
-};
 
 export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) {
   const { id } = useParams();
   const navigate = useNavigate();
   const { addToCart } = useCart();
-  const initialId = id || selectedCandleId || "fig";
-
-  const [activeId, setActiveId] = useState(initialId);
   const [added, setAdded] = useState(false);
 
-  useEffect(() => {
-    const nextId = id || selectedCandleId;
-    if (nextId) {
-      setActiveId(nextId);
-    }
-  }, [id, selectedCandleId]);
-
+  const activeId = id || selectedCandleId;
   const current =
     DETAILS_ITEMS.find((item) => item.id === activeId) || DETAILS_ITEMS[0];
 
-  const handleSelectTab = (itemId) => {
-    setActiveId(itemId);
-    navigate(`/candle-details/${itemId}`);
-  };
-
   const handleAddCurrent = () => {
-    const itemPayload = {
+    const payload = {
       id: current.id,
       name: current.name,
-      price: parsePrice(current.price),
+      price: current.price,
       scent: current.name,
       size: current.size,
       image: current.image,
     };
-
-    if (addToCart) {
-      addToCart(itemPayload, 1);
-    }
-    if (onAddToBag) {
-      onAddToBag(itemPayload, 1);
-    }
-
+    addToCart?.(payload, 1);
+    onAddToBag?.(payload, 1);
     setAdded(true);
     setTimeout(() => setAdded(false), 900);
   };
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-5 sm:mb-6">
-        <Link
-          to="/candles"
-          className="text-xs font-semibold text-mocha hover:text-terracotta transition"
-        >
-          ← Back to Candles
-        </Link>
-        <Link
-          to="/gift-box"
-          className="text-xs font-semibold text-terracotta hover:underline"
-        >
-          Build Autumn Gift Box →
-        </Link>
-      </div>
-
-      <section
-        className="py-8 sm:py-12 md:py-16 bg-[#F5EAE4] rounded-2xl"
-        id="details-section"
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
+      <section className="w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           <div className="lg:col-span-5 min-w-0">
             <img
-              src={current.image}
-              alt={current.alt}
+              src={current.image} alt={current.alt}
               className="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-2xl shadow-sm"
             />
           </div>
@@ -176,12 +114,8 @@ export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) 
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => handleSelectTab(item.id)}
-                    className={
-                      item.id === current.id
-                        ? "px-3 py-1.5 rounded-full text-xs font-medium bg-terracotta text-white transition cursor-pointer"
-                        : "px-3 py-1.5 rounded-full text-xs font-medium bg-cream text-mocha border border-sand hover:border-terracotta transition cursor-pointer"
-                    }
+                    onClick={() => navigate(`/candle-details/${item.id}`)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${item.id === current.id? "bg-terracotta text-white" : "bg-cream text-mocha border border-sand hover:border-terracotta" }`}
                   >
                     {item.name}
                   </button>
@@ -199,7 +133,7 @@ export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) 
                   onClick={handleAddCurrent}
                   className="w-full sm:w-auto bg-terracotta hover:opacity-90 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition cursor-pointer shrink-0"
                 >
-                  {added ? "✓ Added" : `🛍️ Add to Bag — ${current.price}`}
+                  {added ? "✓ Added" : `🛍️ Add to Bag — ₪ ${current.price}`}
                 </button>
               </div>
             </div>
@@ -209,49 +143,29 @@ export default function CandleDetails({ selectedCandleId = "fig", onAddToBag }) 
                 60h
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 w-full text-xs text-center sm:text-left">
-                <div className="min-w-0">
-                  <span className="text-mocha block">First Light</span>
-                  <strong className="text-espresso">{current.firstLight}</strong>
-                </div>
-                <div className="min-w-0">
-                  <span className="text-mocha block">Wax Pool</span>
-                  <strong className="text-espresso">{current.waxPool}</strong>
-                </div>
-                <div className="min-w-0">
-                  <span className="text-mocha block">Scent Throw</span>
-                  <strong className="text-espresso">{current.scentThrow}</strong>
-                </div>
+                {[
+                  ["First Light", current.firstLight],
+                  ["Wax Pool", current.waxPool],
+                  ["Scent Throw", current.scentThrow],
+                ].map(([label, value]) => (
+                  <div key={label} className="min-w-0">
+                    <span className="text-mocha block">{label}</span>
+                    <strong className="text-espresso">{value}</strong>
+                  </div>
+                ))}
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="bg-cream p-4 rounded-xl border border-sand min-w-0">
-                <span className="text-[10px] font-bold tracking-wider uppercase text-mocha">
-                  TOP NOTES
-                </span>
-                <h3 className="font-semibold text-sm text-espresso mt-1">
-                  {current.topNote.title}
-                </h3>
-                <p className="text-xs text-mocha mt-1">{current.topNote.desc}</p>
-              </div>
-              <div className="bg-cream p-4 rounded-xl border border-sand min-w-0">
-                <span className="text-[10px] font-bold tracking-wider uppercase text-mocha">
-                  HEART NOTES
-                </span>
-                <h3 className="font-semibold text-sm text-espresso mt-1">
-                  {current.heartNote.title}
-                </h3>
-                <p className="text-xs text-mocha mt-1">{current.heartNote.desc}</p>
-              </div>
-              <div className="bg-cream p-4 rounded-xl border border-sand min-w-0">
-                <span className="text-[10px] font-bold tracking-wider uppercase text-mocha">
-                  BASE NOTES
-                </span>
-                <h3 className="font-semibold text-sm text-espresso mt-1">
-                  {current.baseNote.title}
-                </h3>
-                <p className="text-xs text-mocha mt-1">{current.baseNote.desc}</p>
-              </div>
+              {current.notes.map(([title, desc], i) => (
+                <div key={NOTE_LABELS[i]} className="bg-cream p-4 rounded-xl border border-sand min-w-0">
+                  <span className="text-[10px] font-bold tracking-wider uppercase text-mocha">
+                    {NOTE_LABELS[i]}
+                  </span>
+                  <h3 className="font-semibold text-sm text-espresso mt-1">{title}</h3>
+                  <p className="text-xs text-mocha mt-1">{desc}</p>
+                </div>
+              ))}
             </div>
 
             <div className="bg-cream p-4 rounded-xl border border-sand">
