@@ -88,9 +88,7 @@ function removeIdFromStoredWishlist(key, targetId) {
     );
 
     localStorage.setItem(key, JSON.stringify(updatedItems));
-  } catch {
-    // Keep working if localStorage is unavailable.
-  }
+  } catch {}
 }
 
 function mergeWishlistItems(...lists) {
