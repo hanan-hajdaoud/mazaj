@@ -1,7 +1,6 @@
 import { useState } from 'react';
 
 export default function About() {
-
   const [showMore, setShowMore] = useState(false);
 
   function readMore() {
@@ -33,7 +32,7 @@ export default function About() {
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center px-2 sm:px-6 md:px-12 lg:px-16 py-10 sm:py-16">
 
-        <img src="images/about.png" alt="Our Story"
+        <img src="/img/about.png" alt="Our Story"
           className="w-full h-64 sm:h-80 md:h-96 object-cover rounded-xl" />
 
         <div className="min-w-0">
@@ -66,9 +65,7 @@ export default function About() {
             type="button"
             onClick={readMore}
             className="w-full sm:w-auto bg-[#A33E19] text-white px-6 py-3 rounded-lg mt-6 hover:bg-[#803015] cursor-pointer">
-
             {showMore ? "Read Less" : "Read More"}
-
           </button>
 
         </div>
