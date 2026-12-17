@@ -11,7 +11,7 @@ import Mugs from "./pages/mugs";
 import MugDetails from "./pages/mug-details";
 import MugAccessories from "./pages/mug-accessories";
 
-import Candles from "./pages/candles";
+import Candles from "./pages/Candles";
 import CandleDetails from "./pages/candle-details";
 import GiftBox from "./pages/gift-box";
 
